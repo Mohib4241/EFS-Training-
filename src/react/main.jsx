@@ -1,0 +1,10 @@
+import {StrictMode} from 'react';
+import {createRoot} from 'react-dom/client';
+import {App} from './App.jsx';
+import {initLook} from '../look/look.js';
+import {registerInstallSupport} from './services/pwa.service.js';
+import '../styles.css';
+import './react.css';
+initLook();
+registerInstallSupport();
+createRoot(document.getElementById('root')).render(<StrictMode><App/></StrictMode>);

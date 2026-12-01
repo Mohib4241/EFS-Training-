@@ -1,0 +1,2 @@
+/* React mounts into one element; it must not become a box of its own, so the shared layout rules apply unchanged. */
+#root{display:contents}
