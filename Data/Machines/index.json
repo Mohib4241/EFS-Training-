@@ -1,0 +1,94 @@
+{
+  "machines": [
+    {
+      "id": "junior-103",
+      "department": "soft",
+      "name": "Junior 103",
+      "short": "Junior 103",
+      "brand": "CleanTech",
+      "category": "Dry",
+      "route": "#/soft-services/equipment/junior-103",
+      "maintenanceRoute": "#/soft-services/maintenance/junior-103"
+    },
+    {
+      "id": "junior-429",
+      "department": "soft",
+      "name": "Junior 429",
+      "short": "Junior 429",
+      "brand": "CleanTech",
+      "category": "Wet",
+      "route": "#/soft-services/equipment/junior-429",
+      "maintenanceRoute": "#/soft-services/maintenance/junior-429"
+    },
+    {
+      "id": "hyper-2000b",
+      "department": "soft",
+      "name": "HYPER 2000B",
+      "short": "HYPER 2000B",
+      "brand": "Lavor",
+      "category": "Scrubber Dryer",
+      "route": "#/soft-services/equipment/hyper-2000b",
+      "maintenanceRoute": "#/soft-services/maintenance/hyper-2000b"
+    },
+    {
+      "id": "motor-1ph",
+      "department": "hard",
+      "name": "Single-phase induction motor",
+      "short": "1 Phase",
+      "brand": "WEG",
+      "category": "Motors · Induction",
+      "route": "#/hard-services/equipment/motor-1ph",
+      "maintenanceRoute": "#/hard-services/maintenance/motor-1ph"
+    },
+    {
+      "id": "motor-3ph",
+      "department": "hard",
+      "name": "Three-phase induction motor",
+      "short": "3 Phase",
+      "brand": "ABB",
+      "category": "Motors · Induction",
+      "route": "#/hard-services/equipment/motor-3ph",
+      "maintenanceRoute": "#/hard-services/maintenance/motor-3ph"
+    },
+    {
+      "id": "alternator",
+      "department": "hard",
+      "name": "Brushless synchronous alternator",
+      "short": "Alternator",
+      "brand": "STAMFORD",
+      "category": "Motors · Alternator",
+      "route": "#/hard-services/equipment/alternator",
+      "maintenanceRoute": "#/hard-services/maintenance/alternator"
+    },
+    {
+      "id": "megger",
+      "department": "hard",
+      "name": "Insulation resistance tester",
+      "short": "Megger",
+      "brand": "Megger",
+      "category": "Instruments",
+      "route": "#/hard-services/equipment/megger",
+      "maintenanceRoute": "#/hard-services/maintenance/megger"
+    },
+    {
+      "id": "multimeter",
+      "department": "hard",
+      "name": "Digital multimeter",
+      "short": "Multimeter",
+      "brand": "Fluke",
+      "category": "Instruments",
+      "route": "#/hard-services/equipment/multimeter",
+      "maintenanceRoute": "#/hard-services/maintenance/multimeter"
+    },
+    {
+      "id": "cascade",
+      "department": "hard",
+      "name": "HVAC cascade control",
+      "short": "Cascade",
+      "brand": "Mitsubishi Electric",
+      "category": "HVAC",
+      "route": "#/hard-services/equipment/cascade",
+      "maintenanceRoute": "#/hard-services/maintenance/cascade"
+    }
+  ]
+}

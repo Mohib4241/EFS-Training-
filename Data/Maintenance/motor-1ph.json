@@ -1,0 +1,233 @@
+{
+  "machineId": "motor-1ph",
+  "tasks": [
+    {
+      "id": "motor-1ph-1",
+      "kind": "inspection",
+      "rule": "hard-inspection",
+      "title": "Enclosure, cooling and mounting",
+      "summary": "The first things seen on a walk-round: the fan guard, the mounting and the capacitor enclosure.",
+      "isolate": {
+        "title": "Isolate before observing",
+        "body": "Identify the energy sources, stop and isolate the virtual equipment. On real plant, use the authorised task-specific isolation and verification procedure.",
+        "buttonLabel": "Isolate virtual equipment",
+        "note": "Virtual isolation recorded. Identify the first highlighted part."
+      },
+      "checks": [
+        {
+          "part": "cowl",
+          "title": "Inspect the fan guard",
+          "body": "Look for damage and restricted cooling passages. A running shaft does not prove adequate cooling."
+        },
+        {
+          "part": "feet",
+          "title": "Observe the mounting",
+          "body": "Notice a secure-looking base; a visual model cannot establish bolt torque or alignment."
+        },
+        {
+          "part": "capacitors",
+          "title": "Observe the capacitor enclosure",
+          "body": "Look at the marked housing without opening a real capacitor enclosure.",
+          "finding": "A damaged capacitor housing is represented by the amber marker. Isolate and report; stored energy requires competent handling."
+        }
+      ],
+      "report": {
+        "title": "Recognise and report the concern",
+        "body": "A damaged capacitor housing is represented by the amber marker. Isolate and report; stored energy requires competent handling.",
+        "options": [
+          {
+            "id": "report",
+            "label": "Remove from use & report",
+            "hint": "Keep it out of use until a competent person assesses it",
+            "action": {
+              "type": "report",
+              "choice": "report"
+            }
+          },
+          {
+            "id": "clear",
+            "label": "No concern · return to use",
+            "hint": "Put it back into use",
+            "action": {
+              "type": "report",
+              "choice": "clear"
+            }
+          }
+        ],
+        "doneTitle": "Concern recognised and reported.",
+        "doneBody": "The virtual observation sequence is complete. It does not establish real equipment condition. This is not a maintenance certificate."
+      },
+      "limits": "A visual, power-isolated observation exercise on a teaching model. It shows what to look at and why. It never allows opening, testing, tightening or repairing real equipment, and it carries no measured limits, torques or intervals: those come from the exact manual and site procedure.",
+      "sources": [
+        {
+          "title": "WEG · W22 single-phase construction",
+          "url": "https://www.weg.net/catalog/weg/DO/en/WMO_MOTORS_COM_SP_W22_BR?productCodeForRestriction=14018469"
+        },
+        {
+          "title": "Nidec · induction speed and slip",
+          "url": "https://www.nidec.com/en/products/small-precision-motors/contents/technology/motor/basic/00027/"
+        },
+        {
+          "title": "DOE · electrical science, AC machines",
+          "url": "https://www.energy.gov/sites/default/files/2026-04/DOE-HDBK-1011-92_VOL4.pdf"
+        },
+        {
+          "title": "Fluke · starting-circuit and stored-charge explanation",
+          "url": "https://www.fluke.com/en-ca/learn/blog/motors-drives-pumps-compressors/centrifugal-thermal-and-capacitor-switches-cause-most-single-phase-motor-malfunctions"
+        }
+      ]
+    },
+    {
+      "id": "motor-1ph-2",
+      "kind": "inspection",
+      "rule": "hard-inspection",
+      "title": "Shaft, bearings and drive end",
+      "summary": "Where a rotating machine first shows wear: the shaft, its key and the two bearing areas.",
+      "isolate": {
+        "title": "Isolate before observing",
+        "body": "Identify the energy sources, stop and isolate the virtual equipment. On real plant, use the authorised task-specific isolation and verification procedure.",
+        "buttonLabel": "Isolate virtual equipment",
+        "note": "Virtual isolation recorded. Identify the first highlighted part."
+      },
+      "checks": [
+        {
+          "part": "shaft",
+          "title": "Observe the shaft and key",
+          "body": "Identify the shaft extension and its key, and the guard that must cover it when coupled. A picture cannot show wear, alignment or balance."
+        },
+        {
+          "part": "de-bearing",
+          "title": "Identify the drive-end bearing area",
+          "body": "Note where noise, heat or grease leakage would be looked for on real equipment. Bearing condition cannot be judged by appearance alone."
+        },
+        {
+          "part": "nde-bearing",
+          "title": "Recognise a bearing concern",
+          "body": "Observe the marked non-drive-end bearing area.",
+          "finding": "The amber marker represents grease leakage and discoloured paint at the non-drive-end bearing. Keep the motor out of use and report it for competent assessment."
+        }
+      ],
+      "report": {
+        "title": "Recognise and report the concern",
+        "body": "The amber marker represents grease leakage and discoloured paint at the non-drive-end bearing. Keep the motor out of use and report it for competent assessment.",
+        "options": [
+          {
+            "id": "report",
+            "label": "Remove from use & report",
+            "hint": "Keep it out of use until a competent person assesses it",
+            "action": {
+              "type": "report",
+              "choice": "report"
+            }
+          },
+          {
+            "id": "clear",
+            "label": "No concern · return to use",
+            "hint": "Put it back into use",
+            "action": {
+              "type": "report",
+              "choice": "clear"
+            }
+          }
+        ],
+        "doneTitle": "Concern recognised and reported.",
+        "doneBody": "The virtual observation sequence is complete. It does not establish real equipment condition. This is not a maintenance certificate."
+      },
+      "limits": "A visual, power-isolated observation exercise on a teaching model. It shows what to look at and why. It never allows opening, testing, tightening or repairing real equipment, and it carries no measured limits, torques or intervals: those come from the exact manual and site procedure.",
+      "sources": [
+        {
+          "title": "WEG · W22 single-phase construction",
+          "url": "https://www.weg.net/catalog/weg/DO/en/WMO_MOTORS_COM_SP_W22_BR?productCodeForRestriction=14018469"
+        },
+        {
+          "title": "Nidec · induction speed and slip",
+          "url": "https://www.nidec.com/en/products/small-precision-motors/contents/technology/motor/basic/00027/"
+        },
+        {
+          "title": "DOE · electrical science, AC machines",
+          "url": "https://www.energy.gov/sites/default/files/2026-04/DOE-HDBK-1011-92_VOL4.pdf"
+        },
+        {
+          "title": "Fluke · starting-circuit and stored-charge explanation",
+          "url": "https://www.fluke.com/en-ca/learn/blog/motors-drives-pumps-compressors/centrifugal-thermal-and-capacitor-switches-cause-most-single-phase-motor-malfunctions"
+        }
+      ]
+    },
+    {
+      "id": "motor-1ph-3",
+      "kind": "inspection",
+      "rule": "hard-inspection",
+      "title": "Earth, terminals and starting circuit",
+      "summary": "The connection and starting side of a capacitor-start motor, observed with the supply isolated.",
+      "isolate": {
+        "title": "Isolate before observing",
+        "body": "Identify the energy sources, stop and isolate the virtual equipment. On real plant, use the authorised task-specific isolation and verification procedure.",
+        "buttonLabel": "Isolate virtual equipment",
+        "note": "Virtual isolation recorded. Identify the first highlighted part."
+      },
+      "checks": [
+        {
+          "part": "earth",
+          "title": "Observe the protective earth point",
+          "body": "Identify the earth connection and why it must be present and visibly secure. A model cannot verify continuity."
+        },
+        {
+          "part": "terminal-box",
+          "title": "Observe the terminal-box cover and entry",
+          "body": "Notice the cover, its seal and the cable entry without opening a real terminal box."
+        },
+        {
+          "part": "start-switch",
+          "title": "Recognise a starting-circuit concern",
+          "body": "Observe the marked centrifugal start switch.",
+          "finding": "The amber marker represents a start switch that may be sticking, which on real equipment shows as a motor that hums without speeding up. Isolate it and report it; the starting circuit is tested only by a competent person."
+        }
+      ],
+      "report": {
+        "title": "Recognise and report the concern",
+        "body": "The amber marker represents a start switch that may be sticking, which on real equipment shows as a motor that hums without speeding up. Isolate it and report it; the starting circuit is tested only by a competent person.",
+        "options": [
+          {
+            "id": "report",
+            "label": "Remove from use & report",
+            "hint": "Keep it out of use until a competent person assesses it",
+            "action": {
+              "type": "report",
+              "choice": "report"
+            }
+          },
+          {
+            "id": "clear",
+            "label": "No concern · return to use",
+            "hint": "Put it back into use",
+            "action": {
+              "type": "report",
+              "choice": "clear"
+            }
+          }
+        ],
+        "doneTitle": "Concern recognised and reported.",
+        "doneBody": "The virtual observation sequence is complete. It does not establish real equipment condition. This is not a maintenance certificate."
+      },
+      "limits": "A visual, power-isolated observation exercise on a teaching model. It shows what to look at and why. It never allows opening, testing, tightening or repairing real equipment, and it carries no measured limits, torques or intervals: those come from the exact manual and site procedure.",
+      "sources": [
+        {
+          "title": "WEG · W22 single-phase construction",
+          "url": "https://www.weg.net/catalog/weg/DO/en/WMO_MOTORS_COM_SP_W22_BR?productCodeForRestriction=14018469"
+        },
+        {
+          "title": "Nidec · induction speed and slip",
+          "url": "https://www.nidec.com/en/products/small-precision-motors/contents/technology/motor/basic/00027/"
+        },
+        {
+          "title": "DOE · electrical science, AC machines",
+          "url": "https://www.energy.gov/sites/default/files/2026-04/DOE-HDBK-1011-92_VOL4.pdf"
+        },
+        {
+          "title": "Fluke · starting-circuit and stored-charge explanation",
+          "url": "https://www.fluke.com/en-ca/learn/blog/motors-drives-pumps-compressors/centrifugal-thermal-and-capacitor-switches-cause-most-single-phase-motor-malfunctions"
+        }
+      ]
+    }
+  ]
+}

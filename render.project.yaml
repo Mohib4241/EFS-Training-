@@ -1,0 +1,42 @@
+# Render blueprint for the Project frontend (branch PROJECT). NOT used yet: the live site is still deployed from render.yaml (the older app on main).
+services:
+  - type: web
+    name: efs-training
+    runtime: static
+    branch: main
+    buildCommand: npm ci --include=dev && npm run build:project
+    staticPublishPath: ./dist-project
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+    headers:
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
+      - path: /*
+        name: Content-Security-Policy
+        value: "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'"
+      # The app uses no camera, microphone or location.
+      - path: /*
+        name: Permissions-Policy
+        value: camera=(), microphone=(), geolocation=()
+      # Files under /static/ and the guide audio carry a content hash in their name, so they can be cached for a year.
+      - path: /static/*
+        name: Cache-Control
+        value: public, max-age=31536000, immutable
+      - path: /Assets/Audio/*
+        name: Cache-Control
+        value: public, max-age=31536000, immutable
+      # The HTML and the data files are not hashed, so they must always be revalidated.
+      - path: /
+        name: Cache-Control
+        value: no-cache
+      - path: /index.html
+        name: Cache-Control
+        value: no-cache
+      - path: /Data/*
+        name: Cache-Control
+        value: no-cache

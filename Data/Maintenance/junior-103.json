@@ -1,0 +1,677 @@
+{
+  "machineId": "junior-103",
+  "tasks": [
+    {
+      "id": "filter",
+      "kind": "lesson",
+      "title": "Weekly textile filter wash",
+      "summary": "Wash the textile basket filter once a week: watch the lesson, then practise it.",
+      "rule": "filter",
+      "cadence": {
+        "label": "Weekly",
+        "days": 7,
+        "source": "User-provided site training schedule; not an OEM interval"
+      },
+      "steps": [
+        {
+          "id": "isolate",
+          "label": "Switch off & unplug"
+        },
+        {
+          "id": "release",
+          "label": "Release both clips"
+        },
+        {
+          "id": "open",
+          "label": "Lift head to its rest"
+        },
+        {
+          "id": "remove",
+          "label": "Lift the filter to the tray"
+        },
+        {
+          "id": "inspect",
+          "label": "Check media & washability"
+        },
+        {
+          "id": "wash",
+          "label": "Turn on water & rinse filter"
+        },
+        {
+          "id": "drain",
+          "label": "Tap off, move to drying rack"
+        },
+        {
+          "id": "dry",
+          "label": "Air-drying preview"
+        },
+        {
+          "id": "check-dry",
+          "label": "Confirm completely dry"
+        },
+        {
+          "id": "fit",
+          "label": "Refit the same clean filter"
+        },
+        {
+          "id": "close",
+          "label": "Return the head"
+        },
+        {
+          "id": "secure",
+          "label": "Secure both clips"
+        }
+      ],
+      "frames": [
+        {
+          "id": "isolate-before-weekly-filter-care",
+          "title": "Isolate before weekly filter care",
+          "body": "Switch off and unplug. Keep the motor head away from the wash area.",
+          "durationMs": 1600,
+          "action": {
+            "type": "isolate"
+          }
+        },
+        {
+          "id": "release-the-first-clip",
+          "title": "Release the first clip",
+          "body": "Release the left retaining clip.",
+          "durationMs": 1100,
+          "action": {
+            "type": "unclip",
+            "clip": "left"
+          }
+        },
+        {
+          "id": "release-the-second-clip",
+          "title": "Release the second clip",
+          "body": "Both clips must be free before lifting the head.",
+          "durationMs": 1100,
+          "action": {
+            "type": "unclip",
+            "clip": "right"
+          }
+        },
+        {
+          "id": "park-the-motor-head",
+          "title": "Park the motor head",
+          "body": "Hold the handle and move the head to its dry rest.",
+          "durationMs": 2300,
+          "action": {
+            "type": "open"
+          }
+        },
+        {
+          "id": "lift-this-filter-by-its-rim",
+          "title": "Lift this filter by its rim",
+          "body": "Lift the textile basket filter to its inspection tray.",
+          "durationMs": 2300,
+          "action": {
+            "type": "remove"
+          }
+        },
+        {
+          "id": "confirm-washable-media",
+          "title": "Confirm washable media",
+          "body": "Check the media, rim and seal. Only an approved washable removable filter is rinsed in this scenario; never paper media.",
+          "durationMs": 2600,
+          "action": {
+            "type": "inspect",
+            "choice": "washable"
+          }
+        },
+        {
+          "id": "turn-on-clean-water",
+          "title": "Turn on clean water",
+          "body": "Use the tap. Only the removed filter goes into the wash area.",
+          "durationMs": 1500,
+          "action": {
+            "type": "tap"
+          }
+        },
+        {
+          "id": "rinse-the-same-filter",
+          "title": "Rinse the same filter",
+          "body": "Hold the filter and move it under the stream. Keep water away from the motor head and electrical parts.",
+          "durationMs": 2500,
+          "action": {
+            "type": "wash"
+          }
+        },
+        {
+          "id": "turn-the-tap-off",
+          "title": "Turn the tap off",
+          "body": "Stop the water before moving the rinsed filter to the rack.",
+          "durationMs": 1400,
+          "action": {
+            "type": "tap"
+          }
+        },
+        {
+          "id": "place-it-on-the-air-drying-rack",
+          "title": "Place it on the air-drying rack",
+          "body": "Move this same filter to the drying rack.",
+          "durationMs": 2300,
+          "action": {
+            "type": "rack"
+          }
+        },
+        {
+          "id": "air-drying-preview",
+          "title": "Air-drying preview",
+          "body": "This short animation illustrates air drying. It does not represent the real drying time.",
+          "durationMs": 2200,
+          "action": {
+            "type": "dry"
+          }
+        },
+        {
+          "id": "check-that-it-is-completely-dry",
+          "title": "Check that it is completely dry",
+          "body": "Do not refit damp media. Confirm a completely dry, undamaged filter before continuing.",
+          "durationMs": 2400,
+          "action": {
+            "type": "confirm-dry",
+            "choice": "dry"
+          }
+        },
+        {
+          "id": "refit-the-same-clean-filter",
+          "title": "Refit the same clean filter",
+          "body": "Hold it on the rack and seat its rim in the tank without trapping the seal.",
+          "durationMs": 2300,
+          "action": {
+            "type": "fit"
+          }
+        },
+        {
+          "id": "return-the-head",
+          "title": "Return the head",
+          "body": "Return the dry motor head without disturbing the seated filter.",
+          "durationMs": 2300,
+          "action": {
+            "type": "close"
+          }
+        },
+        {
+          "id": "secure-the-first-clip",
+          "title": "Secure the first clip",
+          "body": "Lock the left retaining clip.",
+          "durationMs": 1000,
+          "action": {
+            "type": "secure",
+            "clip": "left"
+          }
+        },
+        {
+          "id": "secure-the-second-clip",
+          "title": "Secure the second clip",
+          "body": "Lock the right clip. Weekly is the site training schedule; the machine stays isolated.",
+          "durationMs": 1500,
+          "action": {
+            "type": "secure",
+            "clip": "right"
+          }
+        }
+      ],
+      "instructions": {
+        "isolate": {
+          "title": "Isolate before filter care.",
+          "body": "Switch off and unplug. Keep the motor head away from the washing area."
+        },
+        "release": {
+          "title": "Release both clips.",
+          "body": "Both retaining clips must be released before lifting the head."
+        },
+        "open": {
+          "title": "Park the head on its rest.",
+          "body": "Hold the handle and move the head onto the stool, away from the water."
+        },
+        "remove": {
+          "title": "Lift the filter to the tray.",
+          "body": "Remove the reusable filter by its rim. The dust bag is a separate task."
+        },
+        "inspect": {
+          "title": "Check the filter before water.",
+          "body": "Inspect media, rim and seal. Continue only with a verified washable filter; paper and unsuitable media must not be rinsed."
+        },
+        "wash": {
+          "title": "Turn water on and rinse.",
+          "body": "Use the tap control, then hold this filter and move it under the clean-water stream."
+        },
+        "drain": {
+          "title": "Tap off, then move to the rack.",
+          "body": "Turn off the tap and move the rinsed filter to the drying rack beside the sink."
+        },
+        "dry": {
+          "title": "Air dry before refitting.",
+          "body": "Play the drying preview. Real drying has no fixed duration in this lesson."
+        },
+        "check-dry": {
+          "title": "Check: completely dry?",
+          "body": "Damp media can restrict airflow and allow moisture toward the motor. Confirm the completely dry training condition before refitting."
+        },
+        "fit": {
+          "title": "Refit this same clean filter.",
+          "body": "Hold it on the drying rack and seat it in the tank, without trapping the seal."
+        },
+        "close": {
+          "title": "Return the head.",
+          "body": "Move the parked head back onto the tank."
+        },
+        "secure": {
+          "title": "Secure both clips.",
+          "body": "Lock both clips. The virtual machine stays isolated."
+        },
+        "done": {
+          "title": "Weekly filter wash practised.",
+          "body": "The same washable filter was removed, rinsed, air-drying checked and refitted. Weekly is your site training schedule."
+        }
+      },
+      "choices": {
+        "inspect": [
+          {
+            "id": "washable",
+            "label": "Confirmed washable filter",
+            "hint": "Approved washable textile, rim and seal intact",
+            "action": {
+              "type": "inspect",
+              "choice": "washable"
+            }
+          },
+          {
+            "id": "paper",
+            "label": "Paper media / washability unknown",
+            "hint": "Never rinse it",
+            "action": {
+              "type": "inspect",
+              "choice": "paper"
+            }
+          }
+        ],
+        "dry": [
+          {
+            "id": "dry",
+            "label": "Play the air-drying preview",
+            "hint": "A short illustration, not the real drying time",
+            "action": {
+              "type": "dry"
+            }
+          }
+        ],
+        "check-dry": [
+          {
+            "id": "dry",
+            "label": "Completely dry & undamaged",
+            "hint": "Ready to refit",
+            "action": {
+              "type": "confirm-dry",
+              "choice": "dry"
+            }
+          },
+          {
+            "id": "wet",
+            "label": "Still damp",
+            "hint": "Leave it to air dry",
+            "action": {
+              "type": "confirm-dry",
+              "choice": "wet"
+            }
+          }
+        ]
+      },
+      "limits": "Weekly is the user-provided site schedule, not a verified OEM interval. The two filter shapes are schematic references; exact fitment, media and wet rating remain unverified. Rinse only removable media confirmed washable for the exact unit. Never wash paper media or the motor head. A washed filter must air dry thoroughly before refitting; the short preview is not a physical drying-time model. For liquid pickup, use the exact approved wet configuration.",
+      "sources": [
+        {
+          "title": "IPC generic filter-care guidance (not an exact Junior manual)",
+          "url": "https://www.ipcworldwide.com/us/wp-content/uploads/sites/7/2017/11/Wet-Dry-Vacuum-Parts-Operating-Instructions-1-2020-1.pdf"
+        }
+      ]
+    },
+    {
+      "id": "bag",
+      "kind": "lesson",
+      "title": "Change the dust bag",
+      "summary": "Change the dust bag when it is full: watch the lesson, then practise it.",
+      "rule": "bag",
+      "cadence": null,
+      "scenario": {
+        "fillPercent": 80,
+        "triggerPercent": 70
+      },
+      "steps": [
+        {
+          "id": "isolate",
+          "label": "Switch off & unplug"
+        },
+        {
+          "id": "release",
+          "label": "Release both clips"
+        },
+        {
+          "id": "open",
+          "label": "Lift head to its rest"
+        },
+        {
+          "id": "remove",
+          "label": "Lift bag to the tray"
+        },
+        {
+          "id": "seal",
+          "label": "Seal the used bag"
+        },
+        {
+          "id": "dispose",
+          "label": "Put sealed bag in bin"
+        },
+        {
+          "id": "fit",
+          "label": "Fit the clean bag"
+        },
+        {
+          "id": "close",
+          "label": "Return the head"
+        },
+        {
+          "id": "secure",
+          "label": "Secure both clips"
+        }
+      ],
+      "frames": [
+        {
+          "id": "isolate-the-machine",
+          "title": "Isolate the machine",
+          "body": "Switch off and unplug before touching the clips or opening the cleaner.",
+          "durationMs": 1800,
+          "action": {
+            "type": "isolate"
+          }
+        },
+        {
+          "id": "release-the-left-clip",
+          "title": "Release the left clip",
+          "body": "The retaining clips hold the head on the tank. Release the first clip.",
+          "durationMs": 1200,
+          "action": {
+            "type": "unclip",
+            "clip": "left"
+          }
+        },
+        {
+          "id": "release-the-right-clip",
+          "title": "Release the right clip",
+          "body": "Release the second clip before lifting the head.",
+          "durationMs": 1200,
+          "action": {
+            "type": "unclip",
+            "clip": "right"
+          }
+        },
+        {
+          "id": "lift-and-park-the-head",
+          "title": "Lift and park the head",
+          "body": "Hold the handle, lift the head away and place it on the marked head rest.",
+          "durationMs": 2600,
+          "action": {
+            "type": "open"
+          }
+        },
+        {
+          "id": "lift-out-the-used-bag",
+          "title": "Lift out the used bag",
+          "body": "Hold the bag and lift it onto the removal tray without emptying its contents.",
+          "durationMs": 2300,
+          "action": {
+            "type": "remove"
+          }
+        },
+        {
+          "id": "seal-the-opening",
+          "title": "Seal the opening",
+          "body": "Contain the dust before moving the used bag to the waste bin.",
+          "durationMs": 1400,
+          "action": {
+            "type": "seal"
+          }
+        },
+        {
+          "id": "move-the-sealed-bag-to-the-bin",
+          "title": "Move the sealed bag to the bin",
+          "body": "Hold the sealed bag, move it to the bin and release it there.",
+          "durationMs": 2500,
+          "action": {
+            "type": "dispose",
+            "item": "used"
+          }
+        },
+        {
+          "id": "fit-a-clean-bag",
+          "title": "Fit a clean bag",
+          "body": "Take the clean bag from the shelf and place it in the open tank.",
+          "durationMs": 2500,
+          "action": {
+            "type": "fit",
+            "item": "new"
+          }
+        },
+        {
+          "id": "return-the-head",
+          "title": "Return the head",
+          "body": "Pick up the parked head and return it to the top of the tank.",
+          "durationMs": 2600,
+          "action": {
+            "type": "close"
+          }
+        },
+        {
+          "id": "secure-the-left-clip",
+          "title": "Secure the left clip",
+          "body": "Secure the first retaining clip after the head has been seated.",
+          "durationMs": 1200,
+          "action": {
+            "type": "secure",
+            "clip": "left"
+          }
+        },
+        {
+          "id": "secure-the-right-clip",
+          "title": "Secure the right clip",
+          "body": "Secure the other clip. This practice finishes with the power still isolated.",
+          "durationMs": 1200,
+          "action": {
+            "type": "secure",
+            "clip": "right"
+          }
+        }
+      ],
+      "instructions": {
+        "isolate": {
+          "title": "Switch off and unplug first.",
+          "body": "Pull the plug out of the wall socket. Never open real equipment while it is connected."
+        },
+        "release": {
+          "title": "Release both retaining clips.",
+          "body": "Press each clip on the side of the tank. Both must be open before the head can be lifted."
+        },
+        "open": {
+          "title": "Lift the head onto the stool.",
+          "body": "Hold the head by its handle and carry it to the stool. Let go over the amber ring."
+        },
+        "remove": {
+          "title": "Lift the used bag out.",
+          "body": "The training bag is 80% full. Lift it out of the tank and put it on the tray."
+        },
+        "seal": {
+          "title": "Seal the bag opening.",
+          "body": "Press the tape roll beside the tray so the dust stays inside the bag."
+        },
+        "dispose": {
+          "title": "Put the sealed bag in the bin.",
+          "body": "Carry the sealed bag to the green bin and let go over it."
+        },
+        "fit": {
+          "title": "Fit the clean bag.",
+          "body": "Take the clean bag from the shelf and lower it into the open tank."
+        },
+        "close": {
+          "title": "Return the head.",
+          "body": "Carry the head from the stool back onto the tank."
+        },
+        "secure": {
+          "title": "Secure both clips.",
+          "body": "Press both clips closed. The machine stays unplugged at the end of this practice."
+        },
+        "done": {
+          "title": "Dust bag changed.",
+          "body": "The used bag is sealed and binned, the clean bag is fitted, the head is clipped on and the power stays isolated."
+        }
+      },
+      "choices": {},
+      "limits": "The 70% trigger was supplied for this training exercise; it is not a verified service limit. The correct manual, fitted collection system and site waste procedure take precedence.",
+      "sources": [
+        {
+          "title": "Junior 103 · product listing",
+          "url": "https://www.cleantech-gulf.com/product/junior-103-made-in-italy/"
+        },
+        {
+          "title": "Junior 103 · technical sheet",
+          "url": "https://www.cleantech-gulf.com/wp-content/uploads/2022/09/Junior-103.pdf"
+        }
+      ]
+    },
+    {
+      "id": "terminals",
+      "kind": "lesson",
+      "title": "Inspect the connector",
+      "summary": "Look at the plug and cable with the machine isolated, then choose the safe response.",
+      "rule": "terminals",
+      "cadence": null,
+      "steps": [
+        {
+          "id": "isolate",
+          "label": "Switch off & unplug"
+        },
+        {
+          "id": "inspect",
+          "label": "Inspect three areas"
+        },
+        {
+          "id": "decide",
+          "label": "Choose the safe response"
+        }
+      ],
+      "frames": [
+        {
+          "id": "isolate-before-checking",
+          "title": "Isolate before checking",
+          "body": "Switch off and unplug before this external visual observation.",
+          "durationMs": 1800,
+          "action": {
+            "type": "isolate"
+          }
+        },
+        {
+          "id": "look-at-the-pins-and-casing",
+          "title": "Look at the pins and casing",
+          "body": "Check for visible damage. Appearance does not prove terminal tightness or electrical safety.",
+          "durationMs": 1800,
+          "action": {
+            "type": "inspect",
+            "area": "pins"
+          }
+        },
+        {
+          "id": "look-at-the-cable-entry",
+          "title": "Look at the cable entry",
+          "body": "Notice sheath damage or exposed conductors. Internal work needs task-appropriate competence.",
+          "durationMs": 1800,
+          "action": {
+            "type": "inspect",
+            "area": "cable"
+          }
+        },
+        {
+          "id": "recognise-the-heat-mark",
+          "title": "Recognise the heat mark",
+          "body": "Dark staining is a visible warning sign. Do not treat the illustrated defect as a clear check.",
+          "durationMs": 2200,
+          "action": {
+            "type": "inspect",
+            "area": "heat"
+          }
+        },
+        {
+          "id": "remove-from-use-and-report",
+          "title": "Remove from use and report",
+          "body": "Keep the equipment out of use and report the concern. This lesson does not teach live testing or repair.",
+          "durationMs": 1900,
+          "action": {
+            "type": "decide",
+            "choice": "report"
+          }
+        }
+      ],
+      "instructions": {
+        "isolate": {
+          "title": "Switch off and unplug first.",
+          "body": "Pull the plug out of the wall socket and lay it on the inspection mat. This is an external visual check only: no live testing."
+        },
+        "inspect": {
+          "title": "Inspect all three marked areas.",
+          "body": "Touch (or click) each numbered marker: 1 pins and casing, 2 cable entry, 3 heat mark."
+        },
+        "decide": {
+          "title": "A visible concern needs a clear response.",
+          "body": "The connector shows heat staining. Choose what should happen to the equipment next."
+        },
+        "done": {
+          "title": "Fault recognised and reported.",
+          "body": "Keep equipment with visible damage out of use until an authorised competent person assesses it. Appearance alone cannot certify electrical safety."
+        }
+      },
+      "choices": {
+        "decide": [
+          {
+            "id": "report",
+            "label": "Remove from use & report",
+            "hint": "Keep it out of use until a competent person assesses it",
+            "action": {
+              "type": "decide",
+              "choice": "report"
+            }
+          },
+          {
+            "id": "clear",
+            "label": "No visible concern",
+            "hint": "Put it back into use",
+            "action": {
+              "type": "decide",
+              "choice": "clear"
+            }
+          }
+        ]
+      },
+      "areas": [
+        {
+          "id": "pins",
+          "label": "Pins and casing"
+        },
+        {
+          "id": "cable",
+          "label": "Cable entry"
+        },
+        {
+          "id": "heat",
+          "label": "Heat mark"
+        }
+      ],
+      "limits": "External visual checks only. No live test, wiring, tightening or repair is taught. Internal terminal inspection requires an authorised person with task-appropriate competence and the correct manual.",
+      "sources": [
+        {
+          "title": "HSE equipment-check guidance",
+          "url": "https://www.hse.gov.uk/electricity/electricequip.htm"
+        }
+      ]
+    }
+  ]
+}

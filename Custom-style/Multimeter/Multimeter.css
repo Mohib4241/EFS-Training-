@@ -1,0 +1,68 @@
+/* Multimeter: styles for this machine only. Mobile first; the shared machine shell does the layout. */
+.mm-canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; outline-offset: -3px; }
+.mm-canvas:active { cursor: grabbing; }
+
+/* Component labels sit over the 3D view and never take the pointer. */
+.mm-labels { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.mm-label { position: absolute; transform: translate(-50%, -50%); padding: 2px 8px; border-radius: 999px; background: rgba(255, 255, 255, .88); border: 1px solid var(--line); color: var(--ink); font: 600 12px var(--font-body); white-space: nowrap; }
+.mm-label[hidden] { display: none; }
+.mm-label--selected { background: var(--teal); border-color: var(--teal); color: var(--white); }
+
+/* Name card that follows the pointer over a part. */
+.mm-hover { position: absolute; z-index: 3; display: grid; gap: 2px; max-width: 216px; padding: 8px 10px; border-radius: 10px; background: var(--night); color: var(--white); font: 400 13px/1.35 var(--font-body); pointer-events: none; box-shadow: var(--shadow); }
+.mm-hover[hidden] { display: none; }
+.mm-hover-name { font: 600 14px var(--font-body); }
+.mm-hover-text { color: rgba(255, 255, 255, .82); }
+
+/* Camera buttons in the corner of the stage. */
+.mm-camera { position: absolute; right: 8px; bottom: 8px; z-index: 2; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; max-width: calc(100% - 16px); }
+.mm-camera[hidden] { display: none; }
+.mm-camera-button { min-width: 44px; min-height: 44px; padding: 0 12px; border: 1px solid var(--line); border-radius: 999px; background: rgba(255, 255, 255, .92); color: var(--ink); font: 600 15px var(--font-body); cursor: pointer; }
+.mm-camera-button:hover:not(:disabled) { border-color: var(--teal); color: var(--teal-deep); }
+.mm-camera-button:disabled { opacity: .5; cursor: default; }
+
+/* The warning over the stage when the function, the jack and the circuit disagree. */
+.mm-flag { position: absolute; left: 8px; right: 8px; top: 8px; z-index: 2; margin: 0; padding: 8px 12px; border-radius: 10px; background: #fff3dc; border: 1px solid #c98a1a; color: #5a3b05; font: 600 14px/1.35 var(--font-body); pointer-events: none; }
+.mm-flag[hidden] { display: none; }
+
+.mm-explain { margin: 0; color: var(--ink-soft); font-size: 14px; }
+
+/* The toolbar's own toggles. */
+.mm-inside[aria-pressed='true'], .mm-inspect[aria-pressed='true'], .mm-connect[aria-pressed='true'], .mm-run[aria-pressed='true'] { background: var(--teal); border-color: var(--teal); color: var(--white); }
+
+/* Sections inside Parts & controls: native details, so everything is folded except the parts list. */
+.mm-section { border-top: 1px solid var(--line); padding: 4px 0; }
+.mm-section:first-child { border-top: 0; }
+.mm-section > summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font: 600 16px var(--font-display); color: var(--ink); }
+.mm-section-body { display: grid; gap: 12px; padding: 4px 0 12px; min-width: 0; }
+
+.mm-view { display: grid; gap: 4px; margin: 0; padding: 0; border: 0; }
+.mm-view legend { padding: 0; margin-bottom: 4px; font: 500 13px var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.mm-check { display: flex; align-items: center; gap: 10px; min-height: 44px; color: var(--ink); font: 500 15px var(--font-body); cursor: pointer; }
+.mm-check input { width: 20px; height: 20px; accent-color: var(--teal); }
+.mm-power { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.mm-facts { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 4px 12px; margin: 0; font-size: 14px; }
+.mm-facts dt { color: var(--muted); }
+.mm-facts dd { margin: 0; color: var(--ink); }
+.mm-sources { display: grid; gap: 4px; margin: 0; padding-left: 18px; font-size: 14px; }
+.mm-limits { margin: 0; color: var(--ink-soft); font-size: 13px; }
+
+.mm-inspection { display: grid; gap: 10px; min-width: 0; }
+.mm-inspection-note { margin: 0; color: var(--ink-soft); font-size: 14px; }
+.mm-inspection-choice { display: grid; gap: 4px; font-size: 14px; color: var(--ink-soft); }
+.mm-inspection-choice[hidden] { display: none; }
+.mm-inspection-select { min-height: 44px; border: 1px solid var(--line); border-radius: 10px; background: var(--white); color: var(--ink); font: 500 15px var(--font-body); padding: 0 10px; }
+
+.mm-help { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 6px 14px; margin: 0; }
+.mm-help dt { font: 600 14px var(--font-mono); color: var(--teal-deep); }
+.mm-help dd { margin: 0; }
+
+@media (max-width: 480px) {
+  .mm-facts, .mm-help { grid-template-columns: minmax(0, 1fr); }
+  .mm-camera-button { padding: 0 10px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mm-camera-button { transition: none; }
+}

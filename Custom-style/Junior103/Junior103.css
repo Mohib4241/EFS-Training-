@@ -1,0 +1,60 @@
+/* Junior 103: styles for this machine only. Layout of the shell, teardown, dock and parts comes from Shared/Machine.css. */
+.j103-canvas { display: block; width: 100%; height: 100%; cursor: grab; touch-action: none; outline-offset: -3px; }
+.j103-canvas:active { cursor: grabbing; }
+.j103-loading, .j103-fallback { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; padding: 24px; text-align: center; color: var(--ink-soft); font: 500 16px var(--font-body); pointer-events: none; }
+.j103-fallback { background: var(--paper); pointer-events: auto; }
+.j103-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* Hover card and name labels sit on top of the canvas and never take the pointer. */
+.j103-hovercard { position: absolute; z-index: 4; display: grid; gap: 2px; max-width: min(260px, calc(100% - 20px)); padding: 8px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--white); color: var(--ink); box-shadow: var(--shadow); font: 400 14px var(--font-body); pointer-events: none; }
+.j103-hovercard[hidden] { display: none; }
+.j103-hovercard strong { font: 600 15px var(--font-body); color: var(--teal-deep); }
+.j103-labels { position: absolute; inset: 0; z-index: 3; overflow: hidden; pointer-events: none; }
+.j103-label { position: absolute; padding: 2px 8px; border: 1px solid var(--line); border-radius: 999px; background: rgba(255, 255, 255, .92); color: var(--ink); font: 500 13px/1.5 var(--font-body); white-space: nowrap; }
+.j103-leaders { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.j103-leader { stroke: var(--teal); stroke-width: 1.2; opacity: .7; }
+.j103-label.is-selected { border-color: var(--teal); background: var(--teal); color: var(--white); }
+
+/* Camera buttons: small, in the corner of the stage, still 44px to touch. */
+.j103-camera { position: absolute; right: 10px; bottom: 10px; z-index: 5; display: flex; gap: 6px; }
+.j103-camera-button { min-width: 44px; min-height: 44px; padding: 0 12px; border: 1px solid var(--line); border-radius: 999px; background: rgba(255, 255, 255, .94); color: var(--ink); font: 600 15px var(--font-body); cursor: pointer; }
+.j103-camera-button:hover { border-color: var(--teal); }
+.j103-camera-button[aria-pressed='true'] { background: var(--teal); border-color: var(--teal); color: var(--white); }
+.machine-stage .part-notes { z-index: 6; }
+
+/* Step by step controls: folded until asked for. */
+.j103-steps { border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); min-width: 0; }
+.j103-steps > summary { min-height: 44px; display: flex; align-items: center; padding: 0 16px; font: 600 15px var(--font-body); color: var(--ink); cursor: pointer; }
+.j103-steps-body { display: grid; gap: 12px; padding: 4px 16px 16px; }
+.j103-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.j103-row .button[aria-pressed='true'] { border-color: var(--teal); background: var(--teal); color: var(--white); }
+.j103-badge { justify-self: start; margin: 0; padding: 4px 12px; border-radius: 999px; background: var(--paper); color: var(--ink-soft); font: 500 13px var(--font-mono); letter-spacing: .06em; text-transform: uppercase; }
+.j103-badge.is-connected { background: #fff2e4; color: #8a4a10; }
+.j103-badge.is-running { background: var(--teal); color: var(--white); }
+.j103-progress { margin: 0; color: var(--ink-soft); font-size: 14px; }
+.j103-guide { min-width: 0; }
+
+/* Reading panels inside Parts & controls. */
+.j103-info { display: grid; gap: 16px; margin-top: 16px; }
+.j103-info h3 { margin: 0 0 6px; font-size: 17px; }
+.j103-specs table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.j103-specs th, .j103-specs td { padding: 6px 8px 6px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.j103-specs th { font-weight: 600; color: var(--ink-soft); }
+.j103-specs small { color: var(--muted); }
+.j103-note { margin: 8px 0; color: var(--muted); font-size: 13px; }
+.j103-sources { margin: 0; padding-left: 18px; font-size: 14px; }
+.j103-checks { list-style: none; margin: 0 0 8px; padding: 0; display: grid; gap: 4px; }
+.j103-check { display: flex; align-items: flex-start; gap: 10px; min-height: 44px; padding: 6px 0; cursor: pointer; }
+.j103-check input { flex: none; width: 22px; height: 22px; margin-top: 2px; accent-color: var(--teal); }
+.j103-check span { display: grid; gap: 2px; }
+.j103-check small { color: var(--muted); }
+.j103-check-progress { margin: 0 0 8px; color: var(--ink-soft); font-size: 14px; }
+
+@media (max-width: 768px) {
+  .j103-camera { right: 6px; bottom: 6px; gap: 4px; }
+  .j103-camera-button { padding: 0 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .j103-canvas { scroll-behavior: auto; }
+  .j103-label, .j103-hovercard { transition: none; }
+}

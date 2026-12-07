@@ -1,0 +1,939 @@
+{
+  "machineId": "cascade",
+  "languages": [
+    "english",
+    "hinglish"
+  ],
+  "frames": {
+    "guide": {
+      "english": [
+        {
+          "id": "inside",
+          "target": "inside",
+          "gesture": "tap",
+          "en": [
+            "Step 1 · View inside",
+            "Tap View inside. The machine opens out so every part can be seen, and it keeps turning."
+          ],
+          "hi": [
+            "Step 1 · View inside",
+            "View inside dabao. Machine khul jayegi, har part dikhega aur machine ghoomti rahegi."
+          ],
+          "speech": "View inside दबाओ। Machine खुल जाएगी, हर part दिखेगा और machine घूमती रहेगी।",
+          "title": "Step 1 · View inside",
+          "caption": "Tap View inside. The machine opens out so every part can be seen, and it keeps turning.",
+          "spokenHi": "View inside दबाओ। Machine खुल जाएगी, हर part दिखेगा और machine घूमती रहेगी।",
+          "audioHi": "व्यू इनसाइड दबाओ। मशीन खुल जाएगी, हर पार्ट दिखेगा और मशीन घूमती रहेगी।",
+          "duration": 6120
+        },
+        {
+          "id": "point",
+          "target": "canvas",
+          "gesture": "point",
+          "en": [
+            "Point to a part",
+            "Move the cursor onto any part. Its name is read out, and what it does is shown beside the cursor."
+          ],
+          "hi": [
+            "Cursor part par le jao",
+            "Cursor ko kisi bhi part par le jao. Part ka naam sunai dega aur uska kaam cursor ke paas dikhega."
+          ],
+          "speech": "Cursor को किसी भी part पर ले जाओ। Part का नाम सुनाई देगा और उसका काम cursor के पास दिखेगा।",
+          "title": "Point to a part",
+          "caption": "Move the cursor onto any part. Its name is read out, and what it does is shown beside the cursor.",
+          "spokenHi": "Cursor को किसी भी part पर ले जाओ। Part का नाम सुनाई देगा और उसका काम cursor के पास दिखेगा।",
+          "audioHi": "कर्सर को किसी भी पार्ट पर ले जाओ। पार्ट का नाम सुनाई देगा और उसका काम कर्सर के पास दिखेगा।",
+          "duration": 7200
+        },
+        {
+          "id": "outside",
+          "target": "inside",
+          "gesture": "tap",
+          "en": [
+            "View outside",
+            "The same button now says View outside. Tap it to put the machine back together."
+          ],
+          "hi": [
+            "View outside",
+            "Wahi button ab View outside hai. Ise dabao, machine phir se jud jayegi."
+          ],
+          "speech": "वही button अब View outside है। इसे दबाओ, machine फिर से जुड़ जाएगी।",
+          "title": "View outside",
+          "caption": "The same button now says View outside. Tap it to put the machine back together.",
+          "spokenHi": "वही button अब View outside है। इसे दबाओ, machine फिर से जुड़ जाएगी।",
+          "audioHi": "वही बटन अब व्यू आउटसाइड है। इसे दबाओ, मशीन फिर से जुड़ जाएगी।",
+          "duration": 5400
+        },
+        {
+          "id": "connect",
+          "target": "startup",
+          "gesture": "tap",
+          "en": [
+            "Step 2 · Start the machine",
+            "Open Start the machine and tap button 1: Connect virtual supply. The badge then shows connected, still off."
+          ],
+          "hi": [
+            "Step 2 · Start the machine",
+            "Start the machine kholo aur button 1 dabao: Connect virtual supply. Badge connected dikhayega, machine abhi off hai."
+          ],
+          "speech": "Start the machine खोलो और button 1 दबाओ। Badge connected दिखाएगा, machine अभी off है।",
+          "title": "Step 2 · Start the machine",
+          "caption": "Open Start the machine and tap button 1: Connect virtual supply. The badge then shows connected, still off.",
+          "spokenHi": "Start the machine खोलो और button 1 दबाओ। Badge connected दिखाएगा, machine अभी off है।",
+          "audioHi": "स्टार्ट द मशीन खोलो और बटन एक दबाओ। बैज कनेक्टेड दिखाएगा, मशीन अभी ऑफ़ है।",
+          "duration": 6480
+        },
+        {
+          "id": "run",
+          "target": "startup",
+          "gesture": "tap",
+          "en": [
+            "Then switch it on",
+            "Tap button 2 to start it. The shell turns see-through so the working parts can be seen."
+          ],
+          "hi": [
+            "Phir machine chalao",
+            "Button 2 dabao, machine chalegi. Shell see-through ho jayega aur andar ke parts dikhenge."
+          ],
+          "speech": "Button 2 दबाओ, machine चलेगी। Shell see-through हो जाएगा और अंदर के parts दिखेंगे।",
+          "title": "Then switch it on",
+          "caption": "Tap button 2 to start it. The shell turns see-through so the working parts can be seen.",
+          "spokenHi": "Button 2 दबाओ, machine चलेगी। Shell see-through हो जाएगा और अंदर के parts दिखेंगे।",
+          "audioHi": "बटन दो दबाओ, मशीन चलेगी। शेल सी-थ्रू हो जाएगा और अंदर के पार्ट्स दिखेंगे।",
+          "duration": 6120
+        },
+        {
+          "id": "see",
+          "target": "inside",
+          "gesture": "tap",
+          "en": [
+            "See outside, see inside",
+            "While it runs, step 1 says See outside. Tap it to close the shell; the machine keeps running."
+          ],
+          "hi": [
+            "Bahar dekho, andar dekho",
+            "Chalte waqt step 1 See outside hota hai. Ise dabao, shell band hoga aur machine chalti rahegi."
+          ],
+          "speech": "चलते वक़्त step 1 See outside होता है। इसे दबाओ, shell बंद होगा और machine चलती रहेगी।",
+          "title": "See outside, see inside",
+          "caption": "While it runs, step 1 says See outside. Tap it to close the shell; the machine keeps running.",
+          "spokenHi": "चलते वक़्त step 1 See outside होता है। इसे दबाओ, shell बंद होगा और machine चलती रहेगी।",
+          "audioHi": "चलते वक़्त स्टेप एक सी आउटसाइड होता है। इसे दबाओ, शेल बंद होगा और मशीन चलती रहेगी।",
+          "duration": 6480
+        },
+        {
+          "id": "isolate",
+          "target": "startup",
+          "gesture": "tap",
+          "en": [
+            "Switch off, then disconnect",
+            "Tap button 2 to stop it first, then button 1 to disconnect."
+          ],
+          "hi": [
+            "Pehle band karo, phir disconnect",
+            "Pehle button 2 se band karo, phir button 1 se disconnect karo."
+          ],
+          "speech": "पहले button 2 से बंद करो, फिर button 1 से disconnect करो।",
+          "title": "Switch off, then disconnect",
+          "caption": "Tap button 2 to stop it first, then button 1 to disconnect.",
+          "spokenHi": "पहले button 2 से बंद करो, फिर button 1 से disconnect करो।",
+          "audioHi": "पहले बटन दो से बंद करो, फिर बटन एक से डिस्कनेक्ट करो।",
+          "duration": 5200
+        },
+        {
+          "id": "next",
+          "target": "maintenance",
+          "gesture": "point",
+          "en": [
+            "Steps 3 and 4 · Experiment, Maintenance",
+            "Experiment changes one input to show the result. Maintenance teaches the checks. Machine view brings you back."
+          ],
+          "hi": [
+            "Step 3 aur 4 · Experiment, Maintenance",
+            "Experiment mein ek input badlo aur result dekho. Maintenance mein checks seekho. Machine view se wapas aao."
+          ],
+          "speech": "Experiment में एक input बदलो और result देखो। Maintenance में checks सीखो। Machine view से वापस आओ।",
+          "audioHi": "एक्सपेरिमेंट में एक इनपुट बदलो और रिज़ल्ट देखो। मेंटेनेंस में चेक्स सीखो। मशीन व्यू से वापस आओ।",
+          "title": "Steps 3 and 4 · Experiment, Maintenance",
+          "caption": "Experiment changes one input to show the result. Maintenance teaches the checks. Machine view brings you back.",
+          "spokenHi": "Experiment में एक input बदलो और result देखो। Maintenance में checks सीखो। Machine view से वापस आओ।",
+          "duration": 6120
+        }
+      ],
+      "hinglish": [
+        {
+          "id": "inside",
+          "target": "inside",
+          "gesture": "tap",
+          "en": [
+            "Step 1 · View inside",
+            "Tap View inside. The machine opens out so every part can be seen, and it keeps turning."
+          ],
+          "hi": [
+            "Step 1 · View inside",
+            "View inside dabao. Machine khul jayegi, har part dikhega aur machine ghoomti rahegi."
+          ],
+          "speech": "View inside दबाओ। Machine खुल जाएगी, हर part दिखेगा और machine घूमती रहेगी।",
+          "title": "Step 1 · View inside",
+          "caption": "View inside dabao. Machine khul jayegi, har part dikhega aur machine ghoomti rahegi.",
+          "spokenHi": "View inside दबाओ। Machine खुल जाएगी, हर part दिखेगा और machine घूमती रहेगी।",
+          "audioHi": "व्यू इनसाइड दबाओ। मशीन खुल जाएगी, हर पार्ट दिखेगा और मशीन घूमती रहेगी।",
+          "duration": 5200
+        },
+        {
+          "id": "point",
+          "target": "canvas",
+          "gesture": "point",
+          "en": [
+            "Point to a part",
+            "Move the cursor onto any part. Its name is read out, and what it does is shown beside the cursor."
+          ],
+          "hi": [
+            "Cursor part par le jao",
+            "Cursor ko kisi bhi part par le jao. Part ka naam sunai dega aur uska kaam cursor ke paas dikhega."
+          ],
+          "speech": "Cursor को किसी भी part पर ले जाओ। Part का नाम सुनाई देगा और उसका काम cursor के पास दिखेगा।",
+          "title": "Cursor part par le jao",
+          "caption": "Cursor ko kisi bhi part par le jao. Part ka naam sunai dega aur uska kaam cursor ke paas dikhega.",
+          "spokenHi": "Cursor को किसी भी part पर ले जाओ। Part का नाम सुनाई देगा और उसका काम cursor के पास दिखेगा।",
+          "audioHi": "कर्सर को किसी भी पार्ट पर ले जाओ। पार्ट का नाम सुनाई देगा और उसका काम कर्सर के पास दिखेगा।",
+          "duration": 7200
+        },
+        {
+          "id": "outside",
+          "target": "inside",
+          "gesture": "tap",
+          "en": [
+            "View outside",
+            "The same button now says View outside. Tap it to put the machine back together."
+          ],
+          "hi": [
+            "View outside",
+            "Wahi button ab View outside hai. Ise dabao, machine phir se jud jayegi."
+          ],
+          "speech": "वही button अब View outside है। इसे दबाओ, machine फिर से जुड़ जाएगी।",
+          "title": "View outside",
+          "caption": "Wahi button ab View outside hai. Ise dabao, machine phir se jud jayegi.",
+          "spokenHi": "वही button अब View outside है। इसे दबाओ, machine फिर से जुड़ जाएगी।",
+          "audioHi": "वही बटन अब व्यू आउटसाइड है। इसे दबाओ, मशीन फिर से जुड़ जाएगी।",
+          "duration": 5200
+        },
+        {
+          "id": "connect",
+          "target": "startup",
+          "gesture": "tap",
+          "en": [
+            "Step 2 · Start the machine",
+            "Open Start the machine and tap button 1: Connect virtual supply. The badge then shows connected, still off."
+          ],
+          "hi": [
+            "Step 2 · Start the machine",
+            "Start the machine kholo aur button 1 dabao: Connect virtual supply. Badge connected dikhayega, machine abhi off hai."
+          ],
+          "speech": "Start the machine खोलो और button 1 दबाओ। Badge connected दिखाएगा, machine अभी off है।",
+          "title": "Step 2 · Start the machine",
+          "caption": "Start the machine kholo aur button 1 dabao: Connect virtual supply. Badge connected dikhayega, machine abhi off hai.",
+          "spokenHi": "Start the machine खोलो और button 1 दबाओ। Badge connected दिखाएगा, machine अभी off है।",
+          "audioHi": "स्टार्ट द मशीन खोलो और बटन एक दबाओ। बैज कनेक्टेड दिखाएगा, मशीन अभी ऑफ़ है।",
+          "duration": 6480
+        },
+        {
+          "id": "run",
+          "target": "startup",
+          "gesture": "tap",
+          "en": [
+            "Then switch it on",
+            "Tap button 2 to start it. The shell turns see-through so the working parts can be seen."
+          ],
+          "hi": [
+            "Phir machine chalao",
+            "Button 2 dabao, machine chalegi. Shell see-through ho jayega aur andar ke parts dikhenge."
+          ],
+          "speech": "Button 2 दबाओ, machine चलेगी। Shell see-through हो जाएगा और अंदर के parts दिखेंगे।",
+          "title": "Phir machine chalao",
+          "caption": "Button 2 dabao, machine chalegi. Shell see-through ho jayega aur andar ke parts dikhenge.",
+          "spokenHi": "Button 2 दबाओ, machine चलेगी। Shell see-through हो जाएगा और अंदर के parts दिखेंगे।",
+          "audioHi": "बटन दो दबाओ, मशीन चलेगी। शेल सी-थ्रू हो जाएगा और अंदर के पार्ट्स दिखेंगे।",
+          "duration": 5200
+        },
+        {
+          "id": "see",
+          "target": "inside",
+          "gesture": "tap",
+          "en": [
+            "See outside, see inside",
+            "While it runs, step 1 says See outside. Tap it to close the shell; the machine keeps running."
+          ],
+          "hi": [
+            "Bahar dekho, andar dekho",
+            "Chalte waqt step 1 See outside hota hai. Ise dabao, shell band hoga aur machine chalti rahegi."
+          ],
+          "speech": "चलते वक़्त step 1 See outside होता है। इसे दबाओ, shell बंद होगा और machine चलती रहेगी।",
+          "title": "Bahar dekho, andar dekho",
+          "caption": "Chalte waqt step 1 See outside hota hai. Ise dabao, shell band hoga aur machine chalti rahegi.",
+          "spokenHi": "चलते वक़्त step 1 See outside होता है। इसे दबाओ, shell बंद होगा और machine चलती रहेगी।",
+          "audioHi": "चलते वक़्त स्टेप एक सी आउटसाइड होता है। इसे दबाओ, शेल बंद होगा और मशीन चलती रहेगी।",
+          "duration": 6120
+        },
+        {
+          "id": "isolate",
+          "target": "startup",
+          "gesture": "tap",
+          "en": [
+            "Switch off, then disconnect",
+            "Tap button 2 to stop it first, then button 1 to disconnect."
+          ],
+          "hi": [
+            "Pehle band karo, phir disconnect",
+            "Pehle button 2 se band karo, phir button 1 se disconnect karo."
+          ],
+          "speech": "पहले button 2 से बंद करो, फिर button 1 से disconnect करो।",
+          "title": "Pehle band karo, phir disconnect",
+          "caption": "Pehle button 2 se band karo, phir button 1 se disconnect karo.",
+          "spokenHi": "पहले button 2 से बंद करो, फिर button 1 से disconnect करो।",
+          "audioHi": "पहले बटन दो से बंद करो, फिर बटन एक से डिस्कनेक्ट करो।",
+          "duration": 5200
+        },
+        {
+          "id": "next",
+          "target": "maintenance",
+          "gesture": "point",
+          "en": [
+            "Steps 3 and 4 · Experiment, Maintenance",
+            "Experiment changes one input to show the result. Maintenance teaches the checks. Machine view brings you back."
+          ],
+          "hi": [
+            "Step 3 aur 4 · Experiment, Maintenance",
+            "Experiment mein ek input badlo aur result dekho. Maintenance mein checks seekho. Machine view se wapas aao."
+          ],
+          "speech": "Experiment में एक input बदलो और result देखो। Maintenance में checks सीखो। Machine view से वापस आओ।",
+          "audioHi": "एक्सपेरिमेंट में एक इनपुट बदलो और रिज़ल्ट देखो। मेंटेनेंस में चेक्स सीखो। मशीन व्यू से वापस आओ।",
+          "title": "Step 3 aur 4 · Experiment, Maintenance",
+          "caption": "Experiment mein ek input badlo aur result dekho. Maintenance mein checks seekho. Machine view se wapas aao.",
+          "spokenHi": "Experiment में एक input बदलो और result देखो। Maintenance में checks सीखो। Machine view से वापस आओ।",
+          "duration": 6120
+        }
+      ]
+    },
+    "page": {
+      "english": [
+        {
+          "id": "inside",
+          "target": "inside",
+          "gesture": "tap",
+          "en": [
+            "Step 1 · View inside",
+            "Tap View inside. The machine opens out so every part can be seen, and it keeps turning."
+          ],
+          "hi": [
+            "Step 1 · View inside",
+            "View inside dabao. Machine khul jayegi, har part dikhega aur machine ghoomti rahegi."
+          ],
+          "speech": "View inside दबाओ। Machine खुल जाएगी, हर part दिखेगा और machine घूमती रहेगी।",
+          "title": "Step 1 · View inside",
+          "caption": "Tap View inside. The machine opens out so every part can be seen, and it keeps turning.",
+          "spokenHi": "View inside दबाओ। Machine खुल जाएगी, हर part दिखेगा और machine घूमती रहेगी।",
+          "audioHi": "व्यू इनसाइड दबाओ। मशीन खुल जाएगी, हर पार्ट दिखेगा और मशीन घूमती रहेगी।",
+          "duration": 6120
+        },
+        {
+          "id": "point",
+          "target": "canvas",
+          "gesture": "point",
+          "en": [
+            "Point to a part",
+            "Move the cursor onto any part. Its name is read out, and what it does is shown beside the cursor."
+          ],
+          "hi": [
+            "Cursor part par le jao",
+            "Cursor ko kisi bhi part par le jao. Part ka naam sunai dega aur uska kaam cursor ke paas dikhega."
+          ],
+          "speech": "Cursor को किसी भी part पर ले जाओ। Part का नाम सुनाई देगा और उसका काम cursor के पास दिखेगा।",
+          "title": "Point to a part",
+          "caption": "Move the cursor onto any part. Its name is read out, and what it does is shown beside the cursor.",
+          "spokenHi": "Cursor को किसी भी part पर ले जाओ। Part का नाम सुनाई देगा और उसका काम cursor के पास दिखेगा।",
+          "audioHi": "कर्सर को किसी भी पार्ट पर ले जाओ। पार्ट का नाम सुनाई देगा और उसका काम कर्सर के पास दिखेगा।",
+          "duration": 7200
+        },
+        {
+          "id": "outside",
+          "target": "inside",
+          "gesture": "tap",
+          "en": [
+            "View outside",
+            "The same button now says View outside. Tap it to put the machine back together."
+          ],
+          "hi": [
+            "View outside",
+            "Wahi button ab View outside hai. Ise dabao, machine phir se jud jayegi."
+          ],
+          "speech": "वही button अब View outside है। इसे दबाओ, machine फिर से जुड़ जाएगी।",
+          "title": "View outside",
+          "caption": "The same button now says View outside. Tap it to put the machine back together.",
+          "spokenHi": "वही button अब View outside है। इसे दबाओ, machine फिर से जुड़ जाएगी।",
+          "audioHi": "वही बटन अब व्यू आउटसाइड है। इसे दबाओ, मशीन फिर से जुड़ जाएगी।",
+          "duration": 5400
+        },
+        {
+          "id": "connect",
+          "target": "startup",
+          "gesture": "tap",
+          "en": [
+            "Step 2 · Start the machine",
+            "Open Start the machine and tap button 1: Connect virtual supply. The badge then shows connected, still off."
+          ],
+          "hi": [
+            "Step 2 · Start the machine",
+            "Start the machine kholo aur button 1 dabao: Connect virtual supply. Badge connected dikhayega, machine abhi off hai."
+          ],
+          "speech": "Start the machine खोलो और button 1 दबाओ। Badge connected दिखाएगा, machine अभी off है।",
+          "title": "Step 2 · Start the machine",
+          "caption": "Open Start the machine and tap button 1: Connect virtual supply. The badge then shows connected, still off.",
+          "spokenHi": "Start the machine खोलो और button 1 दबाओ। Badge connected दिखाएगा, machine अभी off है।",
+          "audioHi": "स्टार्ट द मशीन खोलो और बटन एक दबाओ। बैज कनेक्टेड दिखाएगा, मशीन अभी ऑफ़ है।",
+          "duration": 6480
+        },
+        {
+          "id": "run",
+          "target": "startup",
+          "gesture": "tap",
+          "en": [
+            "Then switch it on",
+            "Tap button 2 to start it. The shell turns see-through so the working parts can be seen."
+          ],
+          "hi": [
+            "Phir machine chalao",
+            "Button 2 dabao, machine chalegi. Shell see-through ho jayega aur andar ke parts dikhenge."
+          ],
+          "speech": "Button 2 दबाओ, machine चलेगी। Shell see-through हो जाएगा और अंदर के parts दिखेंगे।",
+          "title": "Then switch it on",
+          "caption": "Tap button 2 to start it. The shell turns see-through so the working parts can be seen.",
+          "spokenHi": "Button 2 दबाओ, machine चलेगी। Shell see-through हो जाएगा और अंदर के parts दिखेंगे।",
+          "audioHi": "बटन दो दबाओ, मशीन चलेगी। शेल सी-थ्रू हो जाएगा और अंदर के पार्ट्स दिखेंगे।",
+          "duration": 6120
+        },
+        {
+          "id": "see",
+          "target": "inside",
+          "gesture": "tap",
+          "en": [
+            "See outside, see inside",
+            "While it runs, step 1 says See outside. Tap it to close the shell; the machine keeps running."
+          ],
+          "hi": [
+            "Bahar dekho, andar dekho",
+            "Chalte waqt step 1 See outside hota hai. Ise dabao, shell band hoga aur machine chalti rahegi."
+          ],
+          "speech": "चलते वक़्त step 1 See outside होता है। इसे दबाओ, shell बंद होगा और machine चलती रहेगी।",
+          "title": "See outside, see inside",
+          "caption": "While it runs, step 1 says See outside. Tap it to close the shell; the machine keeps running.",
+          "spokenHi": "चलते वक़्त step 1 See outside होता है। इसे दबाओ, shell बंद होगा और machine चलती रहेगी।",
+          "audioHi": "चलते वक़्त स्टेप एक सी आउटसाइड होता है। इसे दबाओ, शेल बंद होगा और मशीन चलती रहेगी।",
+          "duration": 6480
+        },
+        {
+          "id": "isolate",
+          "target": "startup",
+          "gesture": "tap",
+          "en": [
+            "Switch off, then disconnect",
+            "Tap button 2 to stop it first, then button 1 to disconnect."
+          ],
+          "hi": [
+            "Pehle band karo, phir disconnect",
+            "Pehle button 2 se band karo, phir button 1 se disconnect karo."
+          ],
+          "speech": "पहले button 2 से बंद करो, फिर button 1 से disconnect करो।",
+          "title": "Switch off, then disconnect",
+          "caption": "Tap button 2 to stop it first, then button 1 to disconnect.",
+          "spokenHi": "पहले button 2 से बंद करो, फिर button 1 से disconnect करो।",
+          "audioHi": "पहले बटन दो से बंद करो, फिर बटन एक से डिस्कनेक्ट करो।",
+          "duration": 5200
+        },
+        {
+          "id": "next",
+          "target": "maintenance",
+          "gesture": "point",
+          "en": [
+            "Steps 3 and 4 · Experiment, Maintenance",
+            "Experiment changes one input to show the result. Maintenance teaches the checks. Machine view brings you back."
+          ],
+          "hi": [
+            "Step 3 aur 4 · Experiment, Maintenance",
+            "Experiment mein ek input badlo aur result dekho. Maintenance mein checks seekho. Machine view se wapas aao."
+          ],
+          "speech": "Experiment में एक input बदलो और result देखो। Maintenance में checks सीखो। Machine view से वापस आओ।",
+          "audioHi": "एक्सपेरिमेंट में एक इनपुट बदलो और रिज़ल्ट देखो। मेंटेनेंस में चेक्स सीखो। मशीन व्यू से वापस आओ।",
+          "title": "Steps 3 and 4 · Experiment, Maintenance",
+          "caption": "Experiment changes one input to show the result. Maintenance teaches the checks. Machine view brings you back.",
+          "spokenHi": "Experiment में एक input बदलो और result देखो। Maintenance में checks सीखो। Machine view से वापस आओ।",
+          "duration": 6120
+        }
+      ],
+      "hinglish": [
+        {
+          "id": "inside",
+          "target": "inside",
+          "gesture": "tap",
+          "en": [
+            "Step 1 · View inside",
+            "Tap View inside. The machine opens out so every part can be seen, and it keeps turning."
+          ],
+          "hi": [
+            "Step 1 · View inside",
+            "View inside dabao. Machine khul jayegi, har part dikhega aur machine ghoomti rahegi."
+          ],
+          "speech": "View inside दबाओ। Machine खुल जाएगी, हर part दिखेगा और machine घूमती रहेगी।",
+          "title": "Step 1 · View inside",
+          "caption": "View inside dabao. Machine khul jayegi, har part dikhega aur machine ghoomti rahegi.",
+          "spokenHi": "View inside दबाओ। Machine खुल जाएगी, हर part दिखेगा और machine घूमती रहेगी।",
+          "audioHi": "व्यू इनसाइड दबाओ। मशीन खुल जाएगी, हर पार्ट दिखेगा और मशीन घूमती रहेगी।",
+          "duration": 5200
+        },
+        {
+          "id": "point",
+          "target": "canvas",
+          "gesture": "point",
+          "en": [
+            "Point to a part",
+            "Move the cursor onto any part. Its name is read out, and what it does is shown beside the cursor."
+          ],
+          "hi": [
+            "Cursor part par le jao",
+            "Cursor ko kisi bhi part par le jao. Part ka naam sunai dega aur uska kaam cursor ke paas dikhega."
+          ],
+          "speech": "Cursor को किसी भी part पर ले जाओ। Part का नाम सुनाई देगा और उसका काम cursor के पास दिखेगा।",
+          "title": "Cursor part par le jao",
+          "caption": "Cursor ko kisi bhi part par le jao. Part ka naam sunai dega aur uska kaam cursor ke paas dikhega.",
+          "spokenHi": "Cursor को किसी भी part पर ले जाओ। Part का नाम सुनाई देगा और उसका काम cursor के पास दिखेगा।",
+          "audioHi": "कर्सर को किसी भी पार्ट पर ले जाओ। पार्ट का नाम सुनाई देगा और उसका काम कर्सर के पास दिखेगा।",
+          "duration": 7200
+        },
+        {
+          "id": "outside",
+          "target": "inside",
+          "gesture": "tap",
+          "en": [
+            "View outside",
+            "The same button now says View outside. Tap it to put the machine back together."
+          ],
+          "hi": [
+            "View outside",
+            "Wahi button ab View outside hai. Ise dabao, machine phir se jud jayegi."
+          ],
+          "speech": "वही button अब View outside है। इसे दबाओ, machine फिर से जुड़ जाएगी।",
+          "title": "View outside",
+          "caption": "Wahi button ab View outside hai. Ise dabao, machine phir se jud jayegi.",
+          "spokenHi": "वही button अब View outside है। इसे दबाओ, machine फिर से जुड़ जाएगी।",
+          "audioHi": "वही बटन अब व्यू आउटसाइड है। इसे दबाओ, मशीन फिर से जुड़ जाएगी।",
+          "duration": 5200
+        },
+        {
+          "id": "connect",
+          "target": "startup",
+          "gesture": "tap",
+          "en": [
+            "Step 2 · Start the machine",
+            "Open Start the machine and tap button 1: Connect virtual supply. The badge then shows connected, still off."
+          ],
+          "hi": [
+            "Step 2 · Start the machine",
+            "Start the machine kholo aur button 1 dabao: Connect virtual supply. Badge connected dikhayega, machine abhi off hai."
+          ],
+          "speech": "Start the machine खोलो और button 1 दबाओ। Badge connected दिखाएगा, machine अभी off है।",
+          "title": "Step 2 · Start the machine",
+          "caption": "Start the machine kholo aur button 1 dabao: Connect virtual supply. Badge connected dikhayega, machine abhi off hai.",
+          "spokenHi": "Start the machine खोलो और button 1 दबाओ। Badge connected दिखाएगा, machine अभी off है।",
+          "audioHi": "स्टार्ट द मशीन खोलो और बटन एक दबाओ। बैज कनेक्टेड दिखाएगा, मशीन अभी ऑफ़ है।",
+          "duration": 6480
+        },
+        {
+          "id": "run",
+          "target": "startup",
+          "gesture": "tap",
+          "en": [
+            "Then switch it on",
+            "Tap button 2 to start it. The shell turns see-through so the working parts can be seen."
+          ],
+          "hi": [
+            "Phir machine chalao",
+            "Button 2 dabao, machine chalegi. Shell see-through ho jayega aur andar ke parts dikhenge."
+          ],
+          "speech": "Button 2 दबाओ, machine चलेगी। Shell see-through हो जाएगा और अंदर के parts दिखेंगे।",
+          "title": "Phir machine chalao",
+          "caption": "Button 2 dabao, machine chalegi. Shell see-through ho jayega aur andar ke parts dikhenge.",
+          "spokenHi": "Button 2 दबाओ, machine चलेगी। Shell see-through हो जाएगा और अंदर के parts दिखेंगे।",
+          "audioHi": "बटन दो दबाओ, मशीन चलेगी। शेल सी-थ्रू हो जाएगा और अंदर के पार्ट्स दिखेंगे।",
+          "duration": 5200
+        },
+        {
+          "id": "see",
+          "target": "inside",
+          "gesture": "tap",
+          "en": [
+            "See outside, see inside",
+            "While it runs, step 1 says See outside. Tap it to close the shell; the machine keeps running."
+          ],
+          "hi": [
+            "Bahar dekho, andar dekho",
+            "Chalte waqt step 1 See outside hota hai. Ise dabao, shell band hoga aur machine chalti rahegi."
+          ],
+          "speech": "चलते वक़्त step 1 See outside होता है। इसे दबाओ, shell बंद होगा और machine चलती रहेगी।",
+          "title": "Bahar dekho, andar dekho",
+          "caption": "Chalte waqt step 1 See outside hota hai. Ise dabao, shell band hoga aur machine chalti rahegi.",
+          "spokenHi": "चलते वक़्त step 1 See outside होता है। इसे दबाओ, shell बंद होगा और machine चलती रहेगी।",
+          "audioHi": "चलते वक़्त स्टेप एक सी आउटसाइड होता है। इसे दबाओ, शेल बंद होगा और मशीन चलती रहेगी।",
+          "duration": 6120
+        },
+        {
+          "id": "isolate",
+          "target": "startup",
+          "gesture": "tap",
+          "en": [
+            "Switch off, then disconnect",
+            "Tap button 2 to stop it first, then button 1 to disconnect."
+          ],
+          "hi": [
+            "Pehle band karo, phir disconnect",
+            "Pehle button 2 se band karo, phir button 1 se disconnect karo."
+          ],
+          "speech": "पहले button 2 से बंद करो, फिर button 1 से disconnect करो।",
+          "title": "Pehle band karo, phir disconnect",
+          "caption": "Pehle button 2 se band karo, phir button 1 se disconnect karo.",
+          "spokenHi": "पहले button 2 से बंद करो, फिर button 1 से disconnect करो।",
+          "audioHi": "पहले बटन दो से बंद करो, फिर बटन एक से डिस्कनेक्ट करो।",
+          "duration": 5200
+        },
+        {
+          "id": "next",
+          "target": "maintenance",
+          "gesture": "point",
+          "en": [
+            "Steps 3 and 4 · Experiment, Maintenance",
+            "Experiment changes one input to show the result. Maintenance teaches the checks. Machine view brings you back."
+          ],
+          "hi": [
+            "Step 3 aur 4 · Experiment, Maintenance",
+            "Experiment mein ek input badlo aur result dekho. Maintenance mein checks seekho. Machine view se wapas aao."
+          ],
+          "speech": "Experiment में एक input बदलो और result देखो। Maintenance में checks सीखो। Machine view से वापस आओ।",
+          "audioHi": "एक्सपेरिमेंट में एक इनपुट बदलो और रिज़ल्ट देखो। मेंटेनेंस में चेक्स सीखो। मशीन व्यू से वापस आओ।",
+          "title": "Step 3 aur 4 · Experiment, Maintenance",
+          "caption": "Experiment mein ek input badlo aur result dekho. Maintenance mein checks seekho. Machine view se wapas aao.",
+          "spokenHi": "Experiment में एक input बदलो और result देखो। Maintenance में checks सीखो। Machine view से वापस आओ।",
+          "duration": 6120
+        }
+      ]
+    },
+    "machine": {
+      "english": [
+        {
+          "id": "inside",
+          "target": "inside",
+          "gesture": "tap",
+          "en": [
+            "Step 1 · View inside",
+            "Tap View inside. The machine opens out so every part can be seen, and it keeps turning."
+          ],
+          "hi": [
+            "Step 1 · View inside",
+            "View inside dabao. Machine khul jayegi, har part dikhega aur machine ghoomti rahegi."
+          ],
+          "speech": "View inside दबाओ। Machine खुल जाएगी, हर part दिखेगा और machine घूमती रहेगी।",
+          "title": "Step 1 · View inside",
+          "caption": "Tap View inside. The machine opens out so every part can be seen, and it keeps turning.",
+          "spokenHi": "View inside दबाओ। Machine खुल जाएगी, हर part दिखेगा और machine घूमती रहेगी।",
+          "audioHi": "व्यू इनसाइड दबाओ। मशीन खुल जाएगी, हर पार्ट दिखेगा और मशीन घूमती रहेगी।",
+          "duration": 6120
+        },
+        {
+          "id": "point",
+          "target": "canvas",
+          "gesture": "point",
+          "en": [
+            "Point to a part",
+            "Move the cursor onto any part. Its name is read out, and what it does is shown beside the cursor."
+          ],
+          "hi": [
+            "Cursor part par le jao",
+            "Cursor ko kisi bhi part par le jao. Part ka naam sunai dega aur uska kaam cursor ke paas dikhega."
+          ],
+          "speech": "Cursor को किसी भी part पर ले जाओ। Part का नाम सुनाई देगा और उसका काम cursor के पास दिखेगा।",
+          "title": "Point to a part",
+          "caption": "Move the cursor onto any part. Its name is read out, and what it does is shown beside the cursor.",
+          "spokenHi": "Cursor को किसी भी part पर ले जाओ। Part का नाम सुनाई देगा और उसका काम cursor के पास दिखेगा।",
+          "audioHi": "कर्सर को किसी भी पार्ट पर ले जाओ। पार्ट का नाम सुनाई देगा और उसका काम कर्सर के पास दिखेगा।",
+          "duration": 7200
+        },
+        {
+          "id": "outside",
+          "target": "inside",
+          "gesture": "tap",
+          "en": [
+            "View outside",
+            "The same button now says View outside. Tap it to put the machine back together."
+          ],
+          "hi": [
+            "View outside",
+            "Wahi button ab View outside hai. Ise dabao, machine phir se jud jayegi."
+          ],
+          "speech": "वही button अब View outside है। इसे दबाओ, machine फिर से जुड़ जाएगी।",
+          "title": "View outside",
+          "caption": "The same button now says View outside. Tap it to put the machine back together.",
+          "spokenHi": "वही button अब View outside है। इसे दबाओ, machine फिर से जुड़ जाएगी।",
+          "audioHi": "वही बटन अब व्यू आउटसाइड है। इसे दबाओ, मशीन फिर से जुड़ जाएगी।",
+          "duration": 5400
+        },
+        {
+          "id": "connect",
+          "target": "startup",
+          "gesture": "tap",
+          "en": [
+            "Step 2 · Start the machine",
+            "Open Start the machine and tap button 1: Connect virtual supply. The badge then shows connected, still off."
+          ],
+          "hi": [
+            "Step 2 · Start the machine",
+            "Start the machine kholo aur button 1 dabao: Connect virtual supply. Badge connected dikhayega, machine abhi off hai."
+          ],
+          "speech": "Start the machine खोलो और button 1 दबाओ। Badge connected दिखाएगा, machine अभी off है।",
+          "title": "Step 2 · Start the machine",
+          "caption": "Open Start the machine and tap button 1: Connect virtual supply. The badge then shows connected, still off.",
+          "spokenHi": "Start the machine खोलो और button 1 दबाओ। Badge connected दिखाएगा, machine अभी off है।",
+          "audioHi": "स्टार्ट द मशीन खोलो और बटन एक दबाओ। बैज कनेक्टेड दिखाएगा, मशीन अभी ऑफ़ है।",
+          "duration": 6480
+        },
+        {
+          "id": "run",
+          "target": "startup",
+          "gesture": "tap",
+          "en": [
+            "Then switch it on",
+            "Tap button 2 to start it. The shell turns see-through so the working parts can be seen."
+          ],
+          "hi": [
+            "Phir machine chalao",
+            "Button 2 dabao, machine chalegi. Shell see-through ho jayega aur andar ke parts dikhenge."
+          ],
+          "speech": "Button 2 दबाओ, machine चलेगी। Shell see-through हो जाएगा और अंदर के parts दिखेंगे।",
+          "title": "Then switch it on",
+          "caption": "Tap button 2 to start it. The shell turns see-through so the working parts can be seen.",
+          "spokenHi": "Button 2 दबाओ, machine चलेगी। Shell see-through हो जाएगा और अंदर के parts दिखेंगे।",
+          "audioHi": "बटन दो दबाओ, मशीन चलेगी। शेल सी-थ्रू हो जाएगा और अंदर के पार्ट्स दिखेंगे।",
+          "duration": 6120
+        },
+        {
+          "id": "see",
+          "target": "inside",
+          "gesture": "tap",
+          "en": [
+            "See outside, see inside",
+            "While it runs, step 1 says See outside. Tap it to close the shell; the machine keeps running."
+          ],
+          "hi": [
+            "Bahar dekho, andar dekho",
+            "Chalte waqt step 1 See outside hota hai. Ise dabao, shell band hoga aur machine chalti rahegi."
+          ],
+          "speech": "चलते वक़्त step 1 See outside होता है। इसे दबाओ, shell बंद होगा और machine चलती रहेगी।",
+          "title": "See outside, see inside",
+          "caption": "While it runs, step 1 says See outside. Tap it to close the shell; the machine keeps running.",
+          "spokenHi": "चलते वक़्त step 1 See outside होता है। इसे दबाओ, shell बंद होगा और machine चलती रहेगी।",
+          "audioHi": "चलते वक़्त स्टेप एक सी आउटसाइड होता है। इसे दबाओ, शेल बंद होगा और मशीन चलती रहेगी।",
+          "duration": 6480
+        },
+        {
+          "id": "isolate",
+          "target": "startup",
+          "gesture": "tap",
+          "en": [
+            "Switch off, then disconnect",
+            "Tap button 2 to stop it first, then button 1 to disconnect."
+          ],
+          "hi": [
+            "Pehle band karo, phir disconnect",
+            "Pehle button 2 se band karo, phir button 1 se disconnect karo."
+          ],
+          "speech": "पहले button 2 से बंद करो, फिर button 1 से disconnect करो।",
+          "title": "Switch off, then disconnect",
+          "caption": "Tap button 2 to stop it first, then button 1 to disconnect.",
+          "spokenHi": "पहले button 2 से बंद करो, फिर button 1 से disconnect करो।",
+          "audioHi": "पहले बटन दो से बंद करो, फिर बटन एक से डिस्कनेक्ट करो।",
+          "duration": 5200
+        },
+        {
+          "id": "next",
+          "target": "maintenance",
+          "gesture": "point",
+          "en": [
+            "Steps 3 and 4 · Experiment, Maintenance",
+            "Experiment changes one input to show the result. Maintenance teaches the checks. Machine view brings you back."
+          ],
+          "hi": [
+            "Step 3 aur 4 · Experiment, Maintenance",
+            "Experiment mein ek input badlo aur result dekho. Maintenance mein checks seekho. Machine view se wapas aao."
+          ],
+          "speech": "Experiment में एक input बदलो और result देखो। Maintenance में checks सीखो। Machine view से वापस आओ।",
+          "audioHi": "एक्सपेरिमेंट में एक इनपुट बदलो और रिज़ल्ट देखो। मेंटेनेंस में चेक्स सीखो। मशीन व्यू से वापस आओ।",
+          "title": "Steps 3 and 4 · Experiment, Maintenance",
+          "caption": "Experiment changes one input to show the result. Maintenance teaches the checks. Machine view brings you back.",
+          "spokenHi": "Experiment में एक input बदलो और result देखो। Maintenance में checks सीखो। Machine view से वापस आओ।",
+          "duration": 6120
+        }
+      ],
+      "hinglish": [
+        {
+          "id": "inside",
+          "target": "inside",
+          "gesture": "tap",
+          "en": [
+            "Step 1 · View inside",
+            "Tap View inside. The machine opens out so every part can be seen, and it keeps turning."
+          ],
+          "hi": [
+            "Step 1 · View inside",
+            "View inside dabao. Machine khul jayegi, har part dikhega aur machine ghoomti rahegi."
+          ],
+          "speech": "View inside दबाओ। Machine खुल जाएगी, हर part दिखेगा और machine घूमती रहेगी।",
+          "title": "Step 1 · View inside",
+          "caption": "View inside dabao. Machine khul jayegi, har part dikhega aur machine ghoomti rahegi.",
+          "spokenHi": "View inside दबाओ। Machine खुल जाएगी, हर part दिखेगा और machine घूमती रहेगी।",
+          "audioHi": "व्यू इनसाइड दबाओ। मशीन खुल जाएगी, हर पार्ट दिखेगा और मशीन घूमती रहेगी।",
+          "duration": 5200
+        },
+        {
+          "id": "point",
+          "target": "canvas",
+          "gesture": "point",
+          "en": [
+            "Point to a part",
+            "Move the cursor onto any part. Its name is read out, and what it does is shown beside the cursor."
+          ],
+          "hi": [
+            "Cursor part par le jao",
+            "Cursor ko kisi bhi part par le jao. Part ka naam sunai dega aur uska kaam cursor ke paas dikhega."
+          ],
+          "speech": "Cursor को किसी भी part पर ले जाओ। Part का नाम सुनाई देगा और उसका काम cursor के पास दिखेगा।",
+          "title": "Cursor part par le jao",
+          "caption": "Cursor ko kisi bhi part par le jao. Part ka naam sunai dega aur uska kaam cursor ke paas dikhega.",
+          "spokenHi": "Cursor को किसी भी part पर ले जाओ। Part का नाम सुनाई देगा और उसका काम cursor के पास दिखेगा।",
+          "audioHi": "कर्सर को किसी भी पार्ट पर ले जाओ। पार्ट का नाम सुनाई देगा और उसका काम कर्सर के पास दिखेगा।",
+          "duration": 7200
+        },
+        {
+          "id": "outside",
+          "target": "inside",
+          "gesture": "tap",
+          "en": [
+            "View outside",
+            "The same button now says View outside. Tap it to put the machine back together."
+          ],
+          "hi": [
+            "View outside",
+            "Wahi button ab View outside hai. Ise dabao, machine phir se jud jayegi."
+          ],
+          "speech": "वही button अब View outside है। इसे दबाओ, machine फिर से जुड़ जाएगी।",
+          "title": "View outside",
+          "caption": "Wahi button ab View outside hai. Ise dabao, machine phir se jud jayegi.",
+          "spokenHi": "वही button अब View outside है। इसे दबाओ, machine फिर से जुड़ जाएगी।",
+          "audioHi": "वही बटन अब व्यू आउटसाइड है। इसे दबाओ, मशीन फिर से जुड़ जाएगी।",
+          "duration": 5200
+        },
+        {
+          "id": "connect",
+          "target": "startup",
+          "gesture": "tap",
+          "en": [
+            "Step 2 · Start the machine",
+            "Open Start the machine and tap button 1: Connect virtual supply. The badge then shows connected, still off."
+          ],
+          "hi": [
+            "Step 2 · Start the machine",
+            "Start the machine kholo aur button 1 dabao: Connect virtual supply. Badge connected dikhayega, machine abhi off hai."
+          ],
+          "speech": "Start the machine खोलो और button 1 दबाओ। Badge connected दिखाएगा, machine अभी off है।",
+          "title": "Step 2 · Start the machine",
+          "caption": "Start the machine kholo aur button 1 dabao: Connect virtual supply. Badge connected dikhayega, machine abhi off hai.",
+          "spokenHi": "Start the machine खोलो और button 1 दबाओ। Badge connected दिखाएगा, machine अभी off है।",
+          "audioHi": "स्टार्ट द मशीन खोलो और बटन एक दबाओ। बैज कनेक्टेड दिखाएगा, मशीन अभी ऑफ़ है।",
+          "duration": 6480
+        },
+        {
+          "id": "run",
+          "target": "startup",
+          "gesture": "tap",
+          "en": [
+            "Then switch it on",
+            "Tap button 2 to start it. The shell turns see-through so the working parts can be seen."
+          ],
+          "hi": [
+            "Phir machine chalao",
+            "Button 2 dabao, machine chalegi. Shell see-through ho jayega aur andar ke parts dikhenge."
+          ],
+          "speech": "Button 2 दबाओ, machine चलेगी। Shell see-through हो जाएगा और अंदर के parts दिखेंगे।",
+          "title": "Phir machine chalao",
+          "caption": "Button 2 dabao, machine chalegi. Shell see-through ho jayega aur andar ke parts dikhenge.",
+          "spokenHi": "Button 2 दबाओ, machine चलेगी। Shell see-through हो जाएगा और अंदर के parts दिखेंगे।",
+          "audioHi": "बटन दो दबाओ, मशीन चलेगी। शेल सी-थ्रू हो जाएगा और अंदर के पार्ट्स दिखेंगे।",
+          "duration": 5200
+        },
+        {
+          "id": "see",
+          "target": "inside",
+          "gesture": "tap",
+          "en": [
+            "See outside, see inside",
+            "While it runs, step 1 says See outside. Tap it to close the shell; the machine keeps running."
+          ],
+          "hi": [
+            "Bahar dekho, andar dekho",
+            "Chalte waqt step 1 See outside hota hai. Ise dabao, shell band hoga aur machine chalti rahegi."
+          ],
+          "speech": "चलते वक़्त step 1 See outside होता है। इसे दबाओ, shell बंद होगा और machine चलती रहेगी।",
+          "title": "Bahar dekho, andar dekho",
+          "caption": "Chalte waqt step 1 See outside hota hai. Ise dabao, shell band hoga aur machine chalti rahegi.",
+          "spokenHi": "चलते वक़्त step 1 See outside होता है। इसे दबाओ, shell बंद होगा और machine चलती रहेगी।",
+          "audioHi": "चलते वक़्त स्टेप एक सी आउटसाइड होता है। इसे दबाओ, शेल बंद होगा और मशीन चलती रहेगी।",
+          "duration": 6120
+        },
+        {
+          "id": "isolate",
+          "target": "startup",
+          "gesture": "tap",
+          "en": [
+            "Switch off, then disconnect",
+            "Tap button 2 to stop it first, then button 1 to disconnect."
+          ],
+          "hi": [
+            "Pehle band karo, phir disconnect",
+            "Pehle button 2 se band karo, phir button 1 se disconnect karo."
+          ],
+          "speech": "पहले button 2 से बंद करो, फिर button 1 से disconnect करो।",
+          "title": "Pehle band karo, phir disconnect",
+          "caption": "Pehle button 2 se band karo, phir button 1 se disconnect karo.",
+          "spokenHi": "पहले button 2 से बंद करो, फिर button 1 से disconnect करो।",
+          "audioHi": "पहले बटन दो से बंद करो, फिर बटन एक से डिस्कनेक्ट करो।",
+          "duration": 5200
+        },
+        {
+          "id": "next",
+          "target": "maintenance",
+          "gesture": "point",
+          "en": [
+            "Steps 3 and 4 · Experiment, Maintenance",
+            "Experiment changes one input to show the result. Maintenance teaches the checks. Machine view brings you back."
+          ],
+          "hi": [
+            "Step 3 aur 4 · Experiment, Maintenance",
+            "Experiment mein ek input badlo aur result dekho. Maintenance mein checks seekho. Machine view se wapas aao."
+          ],
+          "speech": "Experiment में एक input बदलो और result देखो। Maintenance में checks सीखो। Machine view से वापस आओ।",
+          "audioHi": "एक्सपेरिमेंट में एक इनपुट बदलो और रिज़ल्ट देखो। मेंटेनेंस में चेक्स सीखो। मशीन व्यू से वापस आओ।",
+          "title": "Step 3 aur 4 · Experiment, Maintenance",
+          "caption": "Experiment mein ek input badlo aur result dekho. Maintenance mein checks seekho. Machine view se wapas aao.",
+          "spokenHi": "Experiment में एक input बदलो और result देखो। Maintenance में checks सीखो। Machine view से वापस आओ।",
+          "duration": 6120
+        }
+      ]
+    }
+  }
+}

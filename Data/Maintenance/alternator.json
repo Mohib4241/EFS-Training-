@@ -1,0 +1,221 @@
+{
+  "machineId": "alternator",
+  "tasks": [
+    {
+      "id": "alternator-1",
+      "kind": "inspection",
+      "rule": "hard-inspection",
+      "title": "Drive, enclosure and ventilation",
+      "summary": "The first things seen on a walk-round: the drive interface, the output enclosure and the air inlet.",
+      "isolate": {
+        "title": "Isolate before observing",
+        "body": "Identify the energy sources, stop and isolate the virtual equipment. On real plant, use the authorised task-specific isolation and verification procedure.",
+        "buttonLabel": "Isolate virtual equipment",
+        "note": "Virtual isolation recorded. Identify the first highlighted part."
+      },
+      "checks": [
+        {
+          "part": "coupling",
+          "title": "Observe coupling protection",
+          "body": "Identify the drive interface. This exercise does not authorise removal of a real guard."
+        },
+        {
+          "part": "terminal-box",
+          "title": "Observe terminal enclosure",
+          "body": "Notice covers and entries without working on real connections."
+        },
+        {
+          "part": "cowl",
+          "title": "Recognise restricted ventilation",
+          "body": "Inspect the marked inlet screen.",
+          "finding": "The amber marker represents obstructed ventilation. Keep the set out of use pending competent assessment."
+        }
+      ],
+      "report": {
+        "title": "Recognise and report the concern",
+        "body": "The amber marker represents obstructed ventilation. Keep the set out of use pending competent assessment.",
+        "options": [
+          {
+            "id": "report",
+            "label": "Remove from use & report",
+            "hint": "Keep it out of use until a competent person assesses it",
+            "action": {
+              "type": "report",
+              "choice": "report"
+            }
+          },
+          {
+            "id": "clear",
+            "label": "No concern · return to use",
+            "hint": "Put it back into use",
+            "action": {
+              "type": "report",
+              "choice": "clear"
+            }
+          }
+        ],
+        "doneTitle": "Concern recognised and reported.",
+        "doneBody": "The virtual observation sequence is complete. It does not establish real equipment condition. This is not a maintenance certificate."
+      },
+      "limits": "A visual, power-isolated observation exercise on a teaching model. It shows what to look at and why. It never allows opening, testing, tightening or repairing real equipment, and it carries no measured limits, torques or intervals: those come from the exact manual and site procedure.",
+      "sources": [
+        {
+          "title": "STAMFORD · UCI274H winding 17 data sheet",
+          "url": "https://www.stamford-avk.com/sites/stamfordavk/files/UCI274H-17-TD-EN_Rev_A.pdf"
+        },
+        {
+          "title": "DOE · electrical science, AC machines",
+          "url": "https://www.energy.gov/sites/default/files/2026-04/DOE-HDBK-1011-92_VOL4.pdf"
+        },
+        {
+          "title": "STAMFORD · alternator service guide",
+          "url": "https://www.stamford-avk.com/sites/stamfordavk/files/content-files/STAMFORD-AvK-Alternator-Service-Guide.pdf"
+        }
+      ]
+    },
+    {
+      "id": "alternator-2",
+      "kind": "inspection",
+      "rule": "hard-inspection",
+      "title": "Bearing, shaft and rotating rectifier",
+      "summary": "The rotating side of a brushless alternator, stopped and prevented from restarting.",
+      "isolate": {
+        "title": "Isolate before observing",
+        "body": "Identify the energy sources, stop and isolate the virtual equipment. On real plant, use the authorised task-specific isolation and verification procedure.",
+        "buttonLabel": "Isolate virtual equipment",
+        "note": "Virtual isolation recorded. Identify the first highlighted part."
+      },
+      "checks": [
+        {
+          "part": "bearing",
+          "title": "Observe the bearing support",
+          "body": "Identify the bearing support and where heat, noise or grease leakage would be looked for. Condition cannot be judged by appearance."
+        },
+        {
+          "part": "shaft",
+          "title": "Observe the shaft",
+          "body": "Identify the shaft and why alignment with the prime mover matters. A picture cannot show alignment."
+        },
+        {
+          "part": "rectifier",
+          "title": "Recognise a rotating-rectifier concern",
+          "body": "Observe the marked rotating rectifier.",
+          "finding": "The amber marker represents a scorched rotating-rectifier assembly. Isolate the set, prevent restart and report it; rotating diodes are tested only by a competent person with the set stopped."
+        }
+      ],
+      "report": {
+        "title": "Recognise and report the concern",
+        "body": "The amber marker represents a scorched rotating-rectifier assembly. Isolate the set, prevent restart and report it; rotating diodes are tested only by a competent person with the set stopped.",
+        "options": [
+          {
+            "id": "report",
+            "label": "Remove from use & report",
+            "hint": "Keep it out of use until a competent person assesses it",
+            "action": {
+              "type": "report",
+              "choice": "report"
+            }
+          },
+          {
+            "id": "clear",
+            "label": "No concern · return to use",
+            "hint": "Put it back into use",
+            "action": {
+              "type": "report",
+              "choice": "clear"
+            }
+          }
+        ],
+        "doneTitle": "Concern recognised and reported.",
+        "doneBody": "The virtual observation sequence is complete. It does not establish real equipment condition. This is not a maintenance certificate."
+      },
+      "limits": "A visual, power-isolated observation exercise on a teaching model. It shows what to look at and why. It never allows opening, testing, tightening or repairing real equipment, and it carries no measured limits, torques or intervals: those come from the exact manual and site procedure.",
+      "sources": [
+        {
+          "title": "STAMFORD · UCI274H winding 17 data sheet",
+          "url": "https://www.stamford-avk.com/sites/stamfordavk/files/UCI274H-17-TD-EN_Rev_A.pdf"
+        },
+        {
+          "title": "DOE · electrical science, AC machines",
+          "url": "https://www.energy.gov/sites/default/files/2026-04/DOE-HDBK-1011-92_VOL4.pdf"
+        },
+        {
+          "title": "STAMFORD · alternator service guide",
+          "url": "https://www.stamford-avk.com/sites/stamfordavk/files/content-files/STAMFORD-AvK-Alternator-Service-Guide.pdf"
+        }
+      ]
+    },
+    {
+      "id": "alternator-3",
+      "kind": "inspection",
+      "rule": "hard-inspection",
+      "title": "Exciter, output windings and regulator",
+      "summary": "How the field is supplied and controlled, and what a regulator concern looks like.",
+      "isolate": {
+        "title": "Isolate before observing",
+        "body": "Identify the energy sources, stop and isolate the virtual equipment. On real plant, use the authorised task-specific isolation and verification procedure.",
+        "buttonLabel": "Isolate virtual equipment",
+        "note": "Virtual isolation recorded. Identify the first highlighted part."
+      },
+      "checks": [
+        {
+          "part": "exciter-stator",
+          "title": "Observe the exciter stator",
+          "body": "Identify the stationary exciter field, which feeds the rotating exciter through the regulator. Its condition cannot be judged by eye."
+        },
+        {
+          "part": "windings",
+          "title": "Observe the output windings",
+          "body": "Identify the output windings in the opened teaching model. Real windings are assessed by insulation testing, not by appearance."
+        },
+        {
+          "part": "avr",
+          "title": "Recognise a regulator concern",
+          "body": "Observe the marked automatic voltage regulator.",
+          "finding": "The amber marker represents heat-affected, discoloured components on the regulator. Isolate the set, prevent restart and report it; regulator connections are not disturbed from this exercise."
+        }
+      ],
+      "report": {
+        "title": "Recognise and report the concern",
+        "body": "The amber marker represents heat-affected, discoloured components on the regulator. Isolate the set, prevent restart and report it; regulator connections are not disturbed from this exercise.",
+        "options": [
+          {
+            "id": "report",
+            "label": "Remove from use & report",
+            "hint": "Keep it out of use until a competent person assesses it",
+            "action": {
+              "type": "report",
+              "choice": "report"
+            }
+          },
+          {
+            "id": "clear",
+            "label": "No concern · return to use",
+            "hint": "Put it back into use",
+            "action": {
+              "type": "report",
+              "choice": "clear"
+            }
+          }
+        ],
+        "doneTitle": "Concern recognised and reported.",
+        "doneBody": "The virtual observation sequence is complete. It does not establish real equipment condition. This is not a maintenance certificate."
+      },
+      "limits": "A visual, power-isolated observation exercise on a teaching model. It shows what to look at and why. It never allows opening, testing, tightening or repairing real equipment, and it carries no measured limits, torques or intervals: those come from the exact manual and site procedure.",
+      "sources": [
+        {
+          "title": "STAMFORD · UCI274H winding 17 data sheet",
+          "url": "https://www.stamford-avk.com/sites/stamfordavk/files/UCI274H-17-TD-EN_Rev_A.pdf"
+        },
+        {
+          "title": "DOE · electrical science, AC machines",
+          "url": "https://www.energy.gov/sites/default/files/2026-04/DOE-HDBK-1011-92_VOL4.pdf"
+        },
+        {
+          "title": "STAMFORD · alternator service guide",
+          "url": "https://www.stamford-avk.com/sites/stamfordavk/files/content-files/STAMFORD-AvK-Alternator-Service-Guide.pdf"
+        }
+      ]
+    }
+  ]
+}

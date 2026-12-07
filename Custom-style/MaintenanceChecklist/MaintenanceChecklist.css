@@ -1,0 +1,93 @@
+/* Maintenance Checklist: task tabs, lesson player, practice panels. Uses the shared colours and the shared .button classes. */
+.mc { display: grid; gap: 16px; color: var(--ink); font-family: var(--font-body); }
+.mc-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.mc-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; }
+.mc-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+.mc-tab { min-height: 44px; padding: 8px 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--white); color: var(--ink); font: 600 15px var(--font-body); cursor: pointer; }
+.mc-tab:hover { border-color: var(--teal); }
+.mc-tab[aria-pressed='true'] { background: var(--teal); border-color: var(--teal); color: var(--white); }
+.mc-tab.is-done::after { content: ' ✓'; }
+.mc-progress { margin: 0; color: var(--ink-soft); font-size: 14px; }
+
+.mc-task { display: grid; gap: 14px; padding: 16px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); box-shadow: var(--shadow); }
+.mc-task-head h2 { margin: 0 0 4px; font: 700 22px var(--font-display); }
+.mc-summary, .mc-cadence, .mc-lock-hint, .mc-note, .mc-limits p { margin: 0; color: var(--ink-soft); font-size: 14px; line-height: 1.5; }
+.mc-cadence { color: var(--muted); }
+
+.mc-modes { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.mc-mode { background: var(--white); color: var(--teal-deep); border-color: var(--line); }
+.mc-mode[aria-pressed='true'] { background: var(--teal); color: var(--white); border-color: var(--teal); }
+.mc-mode.is-locked { opacity: .6; cursor: not-allowed; }
+
+.mc-stage { min-height: 120px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); overflow: hidden; }
+.mc-stage canvas { display: block; width: 100%; }
+.mc-text-stage { padding: 14px 16px; }
+.mc-text-note { margin: 0 0 8px; color: var(--muted); font-size: 13px; }
+.mc-text-steps { margin: 0; padding-left: 22px; display: grid; gap: 4px; font-size: 15px; }
+.mc-text-steps li { color: var(--muted); }
+.mc-text-steps li.is-done { color: var(--ink-soft); }
+.mc-text-steps li.is-current { color: var(--ink); font-weight: 700; }
+
+.mc-lesson { display: grid; gap: 10px; }
+.mc-lesson-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.mc-lesson-bar input[type='range'] { flex: 1 1 160px; min-width: 120px; min-height: 44px; accent-color: var(--teal); }
+.mc-lesson-bar select { min-height: 44px; padding: 0 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--white); font: 15px var(--font-body); }
+.mc-lesson-bar [hidden] { display: none; }
+.mc-stage:fullscreen { display: grid; align-content: center; background: var(--paper); }
+.mc-check { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-size: 14px; }
+.mc-meter { width: 100%; height: 8px; accent-color: var(--teal); }
+.mc-lesson-count { margin: 0; color: var(--ink-soft); font-size: 14px; }
+.mc-caption { padding: 12px 14px; border-left: 4px solid var(--orange); border-radius: 8px; background: var(--paper); font-size: 16px; line-height: 1.5; }
+.mc-caption[hidden] { display: none; }
+
+.mc-practice { display: grid; gap: 12px; }
+.mc-practice-title { margin: 0; font: 700 18px var(--font-display); }
+.mc-practice-body { margin: 0; line-height: 1.5; }
+.mc-step-count { margin: 0; color: var(--ink-soft); font-size: 14px; }
+.mc-steps { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+.mc-steps li { display: flex; align-items: center; gap: 10px; padding: 6px 10px; border-radius: 8px; color: var(--muted); }
+.mc-steps li.is-current { background: var(--paper); color: var(--ink); font-weight: 700; }
+.mc-steps li.is-done { color: var(--teal-deep); }
+.mc-step-mark { display: inline-grid; place-items: center; width: 26px; height: 26px; border: 1px solid currentColor; border-radius: 50%; font-size: 13px; flex: none; }
+.mc-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.mc-actions[hidden] { display: none; }
+.mc-action { flex-direction: column; align-items: flex-start; border-radius: 14px; text-align: left; }
+.mc-action-hint { font-weight: 400; font-size: 12px; opacity: .85; }
+.mc-action.is-done { opacity: .65; }
+.mc-finding { margin: 0; padding: 10px 12px; border-radius: 8px; background: #fff3e8; color: #6a3410; }
+.mc-finding:empty { display: none; }
+.mc-feedback { margin: 0; min-height: 1.4em; padding: 0; color: var(--ink-soft); font-size: 15px; line-height: 1.45; }
+.mc-feedback.is-refused { color: var(--danger); font-weight: 600; }
+.mc-done { padding: 12px 14px; border-radius: 8px; background: #e6f6ef; color: var(--teal-deep); }
+.mc-done[hidden], .mc-all-done[hidden] { display: none; }
+.mc-all-done { margin: 0; padding: 12px 14px; border-radius: 8px; background: #e6f6ef; color: var(--teal-deep); font-weight: 600; }
+.mc-reset { justify-self: start; }
+.mc-limits summary { cursor: pointer; font-weight: 600; min-height: 44px; display: flex; align-items: center; }
+.mc-limits ul { margin: 8px 0 0; padding-left: 20px; }
+
+/* The 3D lesson stage (Stage/VacuumStage.js). JS only sets data-layout (wide | phone), data-mode and each tile's data-status. */
+.mc-3d { display: grid; gap: 8px; width: 100%; }
+.mc-3d-view { position: relative; width: 100%; min-height: 220px; aspect-ratio: 16 / 10; background: var(--paper); }
+.mc-3d[data-layout='phone'] .mc-3d-view { aspect-ratio: 1 / 1; }
+.mc-3d-canvas { display: block; width: 100%; height: 100%; touch-action: pan-y; }
+.mc-3d[data-mode='practice'] .mc-3d-canvas { touch-action: none; }
+.mc-3d-tiles { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0 8px; list-style: none; }
+.mc-3d[data-layout='phone'] .mc-3d-tiles { flex-wrap: nowrap; overflow-x: auto; }
+.mc-3d-tile { display: inline-flex; align-items: center; gap: 6px; min-width: 28px; min-height: 28px; padding: 2px 8px; border: 1px solid var(--line); border-radius: 14px; font-size: 13px; font-weight: 400; }
+.mc-3d-tile[data-status='done'] { background: var(--paper); color: var(--ink-soft); }
+.mc-3d-tile[data-status='current'] { background: var(--teal); border-color: var(--teal); color: var(--white); font-weight: 700; }
+.mc-3d-tile[data-status='todo'] { background: transparent; color: var(--muted); }
+.mc-3d[data-layout='phone'] .mc-3d-tile-label { display: none; }
+.mc-3d-hint { min-height: 1.4em; margin: 0; padding: 0 8px; font-size: 14px; }
+.mc-3d-actions { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 8px 8px; }
+.mc-3d-actions[hidden] { display: none; }
+
+@media (max-width: 640px) {
+  .mc-task { padding: 12px; }
+  .mc-lesson-bar .button { flex: 1 1 calc(50% - 8px); }
+  .mc-action { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mc *, .mc *::before, .mc *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}

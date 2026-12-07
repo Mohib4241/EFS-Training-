@@ -1,0 +1,379 @@
+{
+  "id": "multimeter",
+  "name": "Digital multimeter",
+  "short": "Multimeter",
+  "brand": "Fluke",
+  "reference": "87V · industrial multimeter reference",
+  "path": [
+    "Instruments",
+    "Multimeter"
+  ],
+  "color": "#efc92c",
+  "symbol": "VΩA",
+  "intro": "Connect function, input jack and circuit state to a meaningful reading.",
+  "purpose": "Electrical troubleshooting across voltage, current, resistance and other supported quantities.",
+  "principle": "A voltmeter measures across a component with high input resistance. Current measurement uses a series path through a suitable current input. Resistance measurement uses the meter’s own test source and requires an isolated circuit. The scene changes the lead arrangement with the selected function.",
+  "parts": [
+    {
+      "id": "case",
+      "name": "Protective holster",
+      "group": "Enclosure",
+      "body": "The yellow holster surrounds the instrument body.",
+      "why": "Mechanical protection does not make an incorrect connection safe.",
+      "motion": "Stationary; separates to identify the main assemblies."
+    },
+    {
+      "id": "body",
+      "name": "Instrument body",
+      "group": "Enclosure",
+      "body": "The body supports the interface and insulated input system.",
+      "why": "Cracks or missing parts require attention before use.",
+      "motion": "Stationary."
+    },
+    {
+      "id": "screen",
+      "name": "Digital display",
+      "group": "Interface",
+      "body": "The display presents an ideal DC teaching result or an interlock message.",
+      "why": "True-RMS is a published 87V capability; this experiment uses only DC.",
+      "motion": "Reading follows the selected function and connection state."
+    },
+    {
+      "id": "dial",
+      "name": "Rotary function switch",
+      "group": "Interface",
+      "body": "The function switch selects the measurement path.",
+      "why": "The function, lead jack and circuit connection must agree.",
+      "motion": "Turns when V, A or Ω is selected."
+    },
+    {
+      "id": "terminals",
+      "name": "Input sockets",
+      "group": "Connections",
+      "body": "COM is the common connection; the red lead uses VΩ or A for this exercise.",
+      "why": "A current input is not a voltage-measurement input. The model rejects a mismatch.",
+      "motion": "The red lead changes sockets with the input-jack control."
+    },
+    {
+      "id": "leads",
+      "name": "Probe leads",
+      "group": "Connections",
+      "body": "Insulated leads connect the example circuit to the meter.",
+      "why": "Damaged insulation is a reason to remove the lead set from service.",
+      "motion": "Virtual voltage leads go across the resistor; current measurement inserts a series path."
+    },
+    {
+      "id": "fuses",
+      "name": "Current-input fuse blocks",
+      "group": "Internal schematic",
+      "body": "Generic fuse blocks represent protection in current measurement paths.",
+      "why": "Only the specified manufacturer fuse is suitable; this view gives no replacement rating or repair instruction.",
+      "motion": "Stationary schematic parts, not a verified PCB layout."
+    },
+    {
+      "id": "pcb",
+      "name": "Measurement circuit block",
+      "group": "Internal schematic",
+      "body": "The generic board represents dividers, shunts and conversion electronics.",
+      "why": "A real input has finite impedance and measurement uncertainty. Neither is solved here.",
+      "motion": "Stationary; revealed for functional understanding."
+    },
+    {
+      "id": "battery",
+      "name": "Instrument battery",
+      "group": "Power",
+      "body": "The battery supplies the electronics and resistance-test function.",
+      "why": "The device manual governs battery access and inspection.",
+      "motion": "Stationary."
+    },
+    {
+      "id": "back",
+      "name": "Rear cover and stand",
+      "group": "Enclosure",
+      "body": "The rear shell closes the case and supports the stand.",
+      "why": "User maintenance requires the correct manual and disconnected leads.",
+      "motion": "Separates backward in reveal mode."
+    }
+  ],
+  "facts": [
+    [
+      "Reference",
+      "Fluke 87V"
+    ],
+    [
+      "Published AC/DC voltage capability",
+      "Up to 1000 V under specified conditions"
+    ],
+    [
+      "Published current capability",
+      "10 A; use exact manual and accessory limits"
+    ],
+    [
+      "Published capability",
+      "True-RMS AC; resistance and other functions"
+    ]
+  ],
+  "inputs": [
+    {
+      "key": "sourceVoltage",
+      "label": "Virtual DC source",
+      "unit": "V",
+      "min": 12,
+      "max": 48,
+      "step": 1,
+      "value": 24,
+      "type": "range"
+    },
+    {
+      "key": "loadResistance",
+      "label": "Assumed load resistor",
+      "unit": "Ω",
+      "min": 100,
+      "max": 5000,
+      "step": 100,
+      "value": 1000,
+      "type": "range"
+    },
+    {
+      "key": "function",
+      "label": "Meter function",
+      "options": [
+        [
+          "V",
+          "DC volts — parallel"
+        ],
+        [
+          "A",
+          "DC current — series"
+        ],
+        [
+          "Ω",
+          "Resistance — isolated"
+        ]
+      ],
+      "value": "V",
+      "type": "select"
+    },
+    {
+      "key": "jack",
+      "label": "Red input jack",
+      "options": [
+        [
+          "VΩ",
+          "VΩ input"
+        ],
+        [
+          "A",
+          "A input"
+        ]
+      ],
+      "value": "VΩ",
+      "type": "select"
+    },
+    {
+      "key": "isolated",
+      "label": "Virtual circuit isolated",
+      "value": false,
+      "type": "checkbox"
+    }
+  ],
+  "equations": [
+    "V = I R",
+    "I [mA] = 1000 Vsource / Rload",
+    "Rmode = Rload only with source isolated"
+  ],
+  "variables": "V = DC voltage (V); I = DC current (A); R = resistance (Ω). The displayed current in milliamps is 1000 times the current in amps (1 A = 1000 mA). Vsource and Rload are the assumed source voltage and load resistance; Rmode is the ideal isolated-resistor result.",
+  "assumptions": "Ideal DC source, resistor and meter: infinite voltmeter input resistance, zero current-path burden, no uncertainty or frequency effects. This 12–48 V mathematical circuit is not a real instrument connection procedure. The Ω interlock and jack checks illustrate important conditions; they cannot establish real electrical safety or replace proving dead.",
+  "checks": [
+    {
+      "part": "body",
+      "title": "Observe body and markings",
+      "body": "Identify the intact-looking shell and markings; check suitability against the real task and manual."
+    },
+    {
+      "part": "terminals",
+      "title": "Observe input sockets",
+      "body": "Notice the selected jack and undamaged-looking socket surrounds."
+    },
+    {
+      "part": "leads",
+      "title": "Recognise damaged insulation",
+      "body": "Inspect the marked probe lead.",
+      "finding": "The amber marker represents damaged insulation. Remove the meter/lead set from use and report it."
+    }
+  ],
+  "quiz": {
+    "question": "Before measuring resistance on the example resistor, what must change?",
+    "answers": [
+      "Move the red lead to A and keep the source on",
+      "Isolate the source and use VΩ",
+      "Increase the voltage"
+    ],
+    "correct": 1,
+    "explanation": "Resistance mode uses an internal test source. The example must be isolated and the red lead must use the resistance-capable input."
+  },
+  "sources": [
+    {
+      "title": "Fluke · 87V specifications and manuals",
+      "url": "https://www.fluke.com/en-us/product/electrical-testing/digital-multimeters/fluke-87v"
+    }
+  ],
+  "checklists": [
+    {
+      "id": "multimeter-1",
+      "title": "Body, sockets and leads",
+      "summary": "The first things checked before a meter is used: the body, the input sockets and the probe leads.",
+      "checks": [
+        {
+          "part": "body",
+          "title": "Observe body and markings",
+          "body": "Identify the intact-looking shell and markings; check suitability against the real task and manual."
+        },
+        {
+          "part": "terminals",
+          "title": "Observe input sockets",
+          "body": "Notice the selected jack and undamaged-looking socket surrounds."
+        },
+        {
+          "part": "leads",
+          "title": "Recognise damaged insulation",
+          "body": "Inspect the marked probe lead.",
+          "finding": "The amber marker represents damaged insulation. Remove the meter/lead set from use and report it."
+        }
+      ]
+    },
+    {
+      "id": "multimeter-2",
+      "title": "Display, function switch and holster",
+      "summary": "Can the meter be read, set to the intended function and protected from knocks?",
+      "checks": [
+        {
+          "part": "screen",
+          "title": "Observe the display",
+          "body": "Identify the display and why a faint, partial or cracked display means the reading cannot be trusted."
+        },
+        {
+          "part": "case",
+          "title": "Observe the protective holster",
+          "body": "Identify the holster and that it protects the body from knocks and drops. It does not make a damaged meter safe to use."
+        },
+        {
+          "part": "dial",
+          "title": "Recognise a function-switch concern",
+          "body": "Observe the marked rotary function switch.",
+          "finding": "The amber marker represents a function switch that does not settle firmly in its positions. Remove the meter from use and report it; a wrong function is a common cause of harm."
+        }
+      ]
+    },
+    {
+      "id": "multimeter-3",
+      "title": "Rear cover, battery and fuses",
+      "summary": "What protects the user when the meter is wrongly connected: the cover, the supply and the fused current inputs.",
+      "checks": [
+        {
+          "part": "back",
+          "title": "Observe the rear cover and stand",
+          "body": "Identify the rear cover and that it must be properly seated. A model cannot show whether a real cover is secure."
+        },
+        {
+          "part": "battery",
+          "title": "Observe the battery",
+          "body": "Identify the battery and that its compartment must be closed. The model cannot show charge."
+        },
+        {
+          "part": "fuses",
+          "title": "Recognise a fuse concern",
+          "body": "Observe the marked current-input fuse blocks.",
+          "finding": "The amber marker represents a fuse of the wrong type fitted. Remove the meter from use and report it; fuses are replaced only with the type the manual specifies."
+        }
+      ]
+    }
+  ],
+  "department": "hard",
+  "category": "Instruments",
+  "route": "#/hard-services/equipment/multimeter",
+  "maintenanceRoute": "#/hard-services/maintenance/multimeter",
+  "faults": [
+    {
+      "id": "body-0-0",
+      "label": "Observe body and markings",
+      "parts": [
+        "body"
+      ],
+      "cause": "Identify the intact-looking shell and markings; check suitability against the real task and manual.",
+      "check": "Identify the intact-looking shell and markings; check suitability against the real task and manual. Check with the machine switched off and isolated from power."
+    },
+    {
+      "id": "terminals-0-1",
+      "label": "Observe input sockets",
+      "parts": [
+        "terminals"
+      ],
+      "cause": "Notice the selected jack and undamaged-looking socket surrounds.",
+      "check": "Notice the selected jack and undamaged-looking socket surrounds. Check with the machine switched off and isolated from power."
+    },
+    {
+      "id": "leads-0-2",
+      "label": "Recognise damaged insulation",
+      "parts": [
+        "leads"
+      ],
+      "cause": "The amber marker represents damaged insulation. Remove the meter/lead set from use and report it.",
+      "check": "Inspect the marked probe lead. Check with the machine switched off and isolated from power."
+    },
+    {
+      "id": "screen-1-3",
+      "label": "Observe the display",
+      "parts": [
+        "screen"
+      ],
+      "cause": "Identify the display and why a faint, partial or cracked display means the reading cannot be trusted.",
+      "check": "Identify the display and why a faint, partial or cracked display means the reading cannot be trusted. Check with the machine switched off and isolated from power."
+    },
+    {
+      "id": "case-1-4",
+      "label": "Observe the protective holster",
+      "parts": [
+        "case"
+      ],
+      "cause": "Identify the holster and that it protects the body from knocks and drops. It does not make a damaged meter safe to use.",
+      "check": "Identify the holster and that it protects the body from knocks and drops. It does not make a damaged meter safe to use. Check with the machine switched off and isolated from power."
+    },
+    {
+      "id": "dial-1-5",
+      "label": "Recognise a function-switch concern",
+      "parts": [
+        "dial"
+      ],
+      "cause": "The amber marker represents a function switch that does not settle firmly in its positions. Remove the meter from use and report it; a wrong function is a common cause of harm.",
+      "check": "Observe the marked rotary function switch. Check with the machine switched off and isolated from power."
+    },
+    {
+      "id": "back-2-6",
+      "label": "Observe the rear cover and stand",
+      "parts": [
+        "back"
+      ],
+      "cause": "Identify the rear cover and that it must be properly seated. A model cannot show whether a real cover is secure.",
+      "check": "Identify the rear cover and that it must be properly seated. A model cannot show whether a real cover is secure. Check with the machine switched off and isolated from power."
+    },
+    {
+      "id": "battery-2-7",
+      "label": "Observe the battery",
+      "parts": [
+        "battery"
+      ],
+      "cause": "Identify the battery and that its compartment must be closed. The model cannot show charge.",
+      "check": "Identify the battery and that its compartment must be closed. The model cannot show charge. Check with the machine switched off and isolated from power."
+    },
+    {
+      "id": "fuses-2-8",
+      "label": "Recognise a fuse concern",
+      "parts": [
+        "fuses"
+      ],
+      "cause": "The amber marker represents a fuse of the wrong type fitted. Remove the meter from use and report it; fuses are replaced only with the type the manual specifies.",
+      "check": "Observe the marked current-input fuse blocks. Check with the machine switched off and isolated from power."
+    }
+  ]
+}

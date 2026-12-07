@@ -1,0 +1,16 @@
+.hero { background: radial-gradient(1200px 500px at 80% -10%, var(--night-2), var(--night)); color: #e6f4f0; border-radius: 20px; padding: clamp(24px, 5vw, 56px); margin: 0 0 8px; }
+.hero h1 { color: var(--white); font-size: clamp(32px, 4.4vw, 60px); }
+.hero .eyebrow { color: var(--mint); }
+.hero .lead { color: #c4e2db; }
+.hero .dot { color: var(--orange); }
+.hero .button-ghost { color: var(--white); border-color: rgba(255, 255, 255, 0.6); }
+.hero .button-ghost:hover { background: rgba(255, 255, 255, 0.14); }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 24px 0; }
+.hero-stats { display: flex; flex-wrap: wrap; gap: 24px; margin: 0; align-items: baseline; }
+.hero-stats div { display: flex; gap: 8px; align-items: baseline; }
+.hero-stats dt { font: 700 30px var(--font-display); }
+.hero-stats dd { margin: 0; color: #b4d6ce; }
+.steps, .departments { margin-top: 40px; }
+.step-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin: 16px 0 0; padding: 0; list-style: none; }
+.step { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; }
+.step-no { font-family: var(--font-mono); color: var(--teal); }

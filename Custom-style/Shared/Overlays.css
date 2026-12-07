@@ -1,0 +1,30 @@
+/* Overlays: floating part notes, modal dialog, tooltip. Mobile first. */
+.part-notes { position: absolute; left: 12px; right: 12px; bottom: 12px; z-index: 5; display: grid; gap: 8px; pointer-events: none; }
+.part-note { position: relative; padding: 10px 12px 14px; background: rgba(255, 255, 255, .96); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); pointer-events: auto; animation: note-in .2s ease-out; overflow: hidden; }
+.part-note h3 { margin: 2px 0 4px; font-size: 16px; }
+.part-note p { margin: 0; font-size: 14px; color: var(--ink-soft); }
+.part-note-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.part-note-close { min-height: 44px; min-width: 44px; margin: -10px -10px -10px 0; border: 0; background: transparent; color: var(--ink-soft); font-size: 22px; cursor: pointer; }
+.part-note-timer { position: absolute; left: 0; bottom: 0; height: 3px; width: 100%; background: var(--orange); transform-origin: left; animation: note-timer linear forwards; }
+.part-note.paused .part-note-timer { animation-play-state: paused; }
+@keyframes note-in { from { transform: translateY(8px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes note-timer { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+@media (min-width: 769px) {
+  .part-notes { left: auto; right: 12px; top: 12px; bottom: auto; width: min(320px, 40%); }
+}
+
+.modal-backdrop { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; padding: 16px; background: rgba(12, 47, 51, .55); }
+.modal { width: min(520px, 100%); max-height: calc(100vh - 32px); overflow: auto; padding: 18px; background: var(--white); color: var(--ink); border-radius: var(--radius); box-shadow: var(--shadow); }
+.modal:focus { outline: none; }
+.modal-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.modal-head h2 { margin: 0; }
+.modal-close { min-height: 44px; min-width: 44px; border: 1px solid var(--line); border-radius: 50%; background: var(--white); color: var(--ink); font-size: 22px; cursor: pointer; }
+.modal-body { margin: 10px 0; }
+.modal-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+
+.tooltip { position: absolute; z-index: 70; max-width: 240px; padding: 6px 10px; border-radius: 8px; background: var(--ink); color: var(--white); font-size: 13px; line-height: 1.35; pointer-events: none; box-shadow: var(--shadow); }
+
+@media (prefers-reduced-motion: reduce) {
+  .part-note, .machine-panels { animation: none !important; }
+  .part-note-timer { animation: none !important; transform: none; }
+}

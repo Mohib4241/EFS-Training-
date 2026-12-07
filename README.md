@@ -1,5 +1,96 @@
 # Learning Academy — equipment exploration and maintenance practice
 
+## Project frontend (branch PROJECT)
+
+A rebuild of the Learning Academy as a plain ES-module frontend: jQuery for the DOM and AJAX, Three.js for nine 3D machines (3 Soft Services, 6 Hard Services), one Maintenance Checklist per machine, hash routes, JSON fixtures behind a data service that a future ASP.NET Core MVC backend can replace. No framework, no camera or hand tracking. It lives beside the old app: the folders `Custom-Script/`, `Pages(fix)/`, `Custom-style/`, `Data/`, `Assets/`, `tests/project/` and the files `index.html`, `build-project.mjs`, `eslint.config.js` belong to it. Everything below this section describes the older app in `src/` (built by `build.mjs` into `dist/`), which this branch does not change.
+
+Read next: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) (layers, request flow, decisions), [docs/FEATURE_MAPPING.md](docs/FEATURE_MAPPING.md) (every reference feature and where it lives now), [docs/API_CONTRACTS.md](docs/API_CONTRACTS.md) (data shapes and backend endpoints), [docs/DEVELOPMENT_GUIDELINES.md](docs/DEVELOPMENT_GUIDELINES.md) (the rules), [docs/REFERENCE_ANALYSIS.md](docs/REFERENCE_ANALYSIS.md) (the reference app).
+
+### Run, build, test, lint
+
+Needs Node 18 or newer (`engines`); the commands below were run on Node 26.7.0 and npm 11.6.2. jQuery, esbuild, ESLint and jsdom are dev dependencies, so install with dev dependencies (`npm ci` does; Render's build command uses `--include=dev`).
+
+```sh
+npm ci
+npm run lint                  # ESLint on Custom-Script, "Pages(fix)", tests/project, build-project.mjs
+npm run check:project         # lint, then scripts/check-project.mjs (rules ESLint cannot express: markup, JSON, names)
+npm run test:project          # node --test tests/project/*.test.mjs (35 files)
+FAST_BUILD=1 npm run build:project   # esbuild: writes dist-project/ (FAST_BUILD=1 lowers Brotli quality for local work)
+npm run serve:project         # builds, then serves dist-project at http://127.0.0.1:5173 (PORT=5186 to change)
+npm run verify:project        # check:project, test:project, build:project in that order; stops at the first failure
+node --test tests/project/routing.test.mjs     # one test file
+```
+
+Quote the folder name in the shell (`"Pages(fix)"`): the parentheses are part of the name. `serve:project` sets `DIST_DIR=dist-project` with POSIX shell syntax. Some tests (`core-shell`) start `server.mjs` over `dist-project/`, so run `build:project` before `test:project` on a clean checkout. The server serves static files only; it has no `/api`.
+
+**Status on 2026-12-04** (re-run the commands for today's answer):
+
+| Command | Result |
+|---|---|
+| `npm run lint` | passes |
+| `npm run check:project` | passes (rule scan: 277 files) |
+| `npm run test:project` | 811 results, 810 pass, 1 fails: `machine-motor-1ph.test.mjs`, "InspectionPanel is a shared component". The test expects every machine's inspection file to import `Shared/InspectionPanel.js`; `AlternatorInspection.js` now extends `Shared/MachineInspection.js`, so either the test or the machine list in it needs updating |
+| `npm run build:project` | **fails**: `Custom-style/Shared/Guide.css` uses `url()` for `Assets/Icons/sound-on.svg` and `sound-off.svg`, and the CSS build in `build-project.mjs` has no `.svg` loader ("No loader is configured for .svg files"). A scratch copy with `'.svg': 'dataurl'` added built fine: 49 JavaScript chunks, 18 stylesheets, 7 pages, first-load line 15.6 KB gzip (home page with jQuery about 50.6 KB) |
+| `npm run serve:project` | not run as such because it builds first; `server.mjs` with `DIST_DIR=dist-project` was run on the scratch build and served the shell with the strict headers |
+
+Not checked in this pass: how the 3D machines look and perform in a real browser. Tests use jsdom and a fake renderer.
+
+### Folder tree
+
+```text
+index.html                       static shell: sidebar, breadcrumb, <main id="page-root">, asset manifest
+build-project.mjs                esbuild build -> dist-project/ (code splitting, hashed files, precompression)
+eslint.config.js                 strict rules for the Project frontend
+server.mjs                       static server; DIST_DIR=dist-project gives the strict security headers
+render.yaml                      Render static site: builds build:project, publishes dist-project (branch line still says main)
+Custom-Script/
+  app.js                         composition root
+  Config/                        AppConfig (data source, base URL)  Routes (pages)  MachineRegistry (machine modules)
+  Utils/                         Constants  DOMUtils  Validation  jq (lazy jQuery)
+  Services/                      AjaxService (the only $.ajax)  ApiService  FixtureSource  DataService  AssetService  Contracts
+  Components/
+    Navigation/                  Router  PageHost  Navigation
+    Shared/                      Store  Lifecycle  MachineComponent  ThreeRig  OrbitCamera  PartPicker  MachineShell  Guide ...  (36 files)
+    <Machine>/                   Junior103  Junior429  Hyper2000B  Motor1Phase  Motor3Phase  Alternator  Megger  Multimeter  HvacCascade
+                                 each: <M>.js  <M>State.js  <M>Config.js  <M>Scene.js  + Parts, Kit, Labels, Stage or View, Panels ...
+    MaintenanceChecklist/        the checklist screen, Tasks/ (practice rules), Stage/ (3D lesson stage with animated hands)
+Pages(fix)/                      Home/  Soft-Services/ (+ Equipment/, MaintenanceChecklist/)  Hard-Services/ (+ the same two)
+                                 each page: <Page>.html  <Page>.js  <Page>.css
+Custom-style/                    Shared/ (Variables, Typography, Layout, Machine, Overlays, Guide, Panels, Responsive, Shared.css)
+                                 Navigation/  one folder per machine  MaintenanceChecklist/
+Data/                            Navigation/  Machines/ (index + 9)  Maintenance/ (9)  Guide/ (9 + audio-index.json)   30 JSON files
+Assets/                          Audio/ (31 guide clips)  Fonts/ (7 woff2)  Icons/
+tests/project/                   35 test files + helpers/dom.mjs (jsdom + jQuery)
+scripts/check-project.mjs        the rule scan used by check:project
+docs/                            ARCHITECTURE  FEATURE_MAPPING  API_CONTRACTS  DEVELOPMENT_GUIDELINES  REFERENCE_ANALYSIS
+```
+
+### Data source: fixtures or API
+
+The app reads `Data/*.json` through `Services/DataService.js`. To read a backend instead, set `<meta name="data-source" content="api">` (and `<meta name="api-base-url" content="/api">` if needed) in `index.html`; no component changes. The backend does not exist yet; the endpoints and shapes it must provide are in [docs/API_CONTRACTS.md](docs/API_CONTRACTS.md).
+
+### Add a machine
+
+1. **Data.** Add `Data/Machines/<id>.json` (a `MachineDto`: at least 10 parts and 3 faults), a summary entry in `Data/Machines/index.json`, `Data/Maintenance/<id>.json`, `Data/Guide/<id>.json` and one navigation node in `Data/Navigation/navigation.json` (each machine appears exactly once; its route is `#/soft-services/equipment/<id>` or `#/hard-services/equipment/<id>`). Shapes: [docs/API_CONTRACTS.md](docs/API_CONTRACTS.md).
+2. **Name it.** Add `{ id, department, component }` to `MACHINES` in `Custom-Script/Utils/Constants.js`. The router accepts only ids listed there, and the list order is the previous and next order.
+3. **Component.** Create `Custom-Script/Components/<Component>/` with `<Component>.js` (extends `Shared/MachineComponent`: `createStore`, `buildDom`, `createScene`, `bindEvents`, `render`), `<Component>State.js` (one state, a pure reducer that refuses invalid actions with `reject('why')`), `<Component>Config.js` (constants) and `<Component>Scene.js` (`buildScene(THREE, { machine, config })`, no model files). Add Parts, Kit and Labels files as needed. The Alternator is the model to copy: its stage is 15 lines on `Shared/MachineStage.js`. Register every listener, timer, frame and 3D resource on `this.lifecycle`.
+4. **Style.** Create `Custom-style/<Component>/<Component>.css`.
+5. **Register.** Add the machine to `Custom-Script/Config/MachineRegistry.js` with `load: () => import('../Components/<Component>/<Component>.js')` and `styles: ['Custom-style/<Component>/<Component>.css']`.
+6. **Layers.** Add its parts to the `LAYERS` table in `Components/Shared/Layers.js` (and to `MACHINE_LAYER_LABELS` if it is not a vacuum), or let the group names place them.
+7. **Maintenance.** An inspection task needs no code (rule `hard-inspection`). A lesson task needs a practice rule file in `Components/MaintenanceChecklist/Tasks/`, registered in `Tasks/index.js`.
+8. **Tests.** Add `tests/project/machine-<id>.test.mjs`. `structure.test.mjs` (nine machines) and `data.test.mjs` (3 Soft, 6 Hard, three checklists per Hard machine) hard-code the counts and must be updated; `pages.test.mjs` runs the Equipment and Maintenance pages for all nine machines. Then run `npm run verify:project`. The Soft and Hard department pages, the machine selectors and the Home counts pick the machine up from the data.
+
+### Known limits
+
+- The build and one test fail today (table above).
+- No backend: `ApiService.js` is written but nothing answers `/api`. The ASP.NET Core MVC mapping in `docs/API_CONTRACTS.md` is a Phase 3 plan, not code.
+- Maintenance progress lives in memory until the page is reloaded.
+- Scrubber and Hard maintenance lessons are written steps with an observation practice; only the four vacuum tasks have the animated 3D hands. Lessons are captioned, not spoken.
+- Eight of the nine machines still carry their own stage and Guide wiring; the Alternator is the first on the shared `MachineStage`.
+- Not rebuilt: camera hand control (by decision), the installable-app files, the React shell.
+
+---
+
 **Look and controls (branch `look-and-controls`).** All nine equipment pages share one studio-style renderer (white Studio look) and one set of engineering controls (collapsed at first: pages open with just the machine, "Start the machine" and the guides; one button opens the rest): a staged teardown slider, a layer dock, the parts list as it always was, small floating part notes that remove themselves after ten seconds, a fault finder and optional webcam hand control. See [the look-and-controls record](docs/look-and-controls.md) for what changed, what was tested and the known limits.
 
 Soft Services now includes the Junior 103 dry vacuum, Junior 429 wet/dry vacuum and HYPER 2000B scrubber dryer. Hard Services includes six electrical/MEP labs. All nine equipment pages share spoken part guides (on by default, in English), Machine Guide and Page Guide, focused/collapsible panels and controlled auto orbit. Read the [current increment, source register, responsibilities and validation record](docs/guides-and-soft-equipment.md) for the latest delivery. The later sections preserve the earlier module implementation records.

@@ -1,0 +1,282 @@
+{
+  "id": "hyper-2000b",
+  "name": "HYPER 2000B",
+  "brand": "Lavor",
+  "color": "#344e55",
+  "intro": "A walk-behind battery scrubber dryer: solution loosens soil, the brush agitates it and the rear squeegee recovers the dirty water.",
+  "principle": "Cleaning combines solution, mechanical agitation and suction recovery. The clean-solution and dirty-recovery tanks have different roles.",
+  "parts": [
+    {
+      "id": "body",
+      "name": "Chassis & body",
+      "group": "Structure",
+      "body": "The chassis carries the tanks, brush assembly and wheels. The outside body protects the working systems.",
+      "why": "A sound structure supports safe control and the intended floor contact.",
+      "motion": "Reveal the body to see the functional assemblies; no repair sequence is implied."
+    },
+    {
+      "id": "handle",
+      "name": "Operator handle",
+      "group": "Controls",
+      "body": "The handle guides the walk-behind machine. The control area includes an operator-presence safety system in the reference family.",
+      "why": "Releasing the presence control should stop the relevant functions as described in the correct manual. Never bypass it.",
+      "motion": "The virtual run control represents the authorised operating command; manual pushing is illustrative."
+    },
+    {
+      "id": "controls",
+      "name": "Control panel",
+      "group": "Controls",
+      "body": "Brush and suction functions are selected at the panel. The reference product includes a low-battery indicator.",
+      "why": "A 24 V label is voltage, not a battery percentage. Runtime needs actual battery capacity, load and condition.",
+      "motion": "The panel indicator changes when the virtual systems run. No battery state of charge is fabricated."
+    },
+    {
+      "id": "battery",
+      "name": "24 V battery system",
+      "group": "Power",
+      "body": "The nameplate specifies a 24 V DC supply. Battery chemistry, capacity and remaining charge have not been verified for this unit.",
+      "why": "Stored energy remains hazardous when controls are off. Real isolation and charging need the exact approved procedure.",
+      "motion": "The battery enclosure separates in the exploded illustration; no terminal work is taught."
+    },
+    {
+      "id": "solution",
+      "name": "Solution tank",
+      "group": "Water circuit",
+      "body": "The clean-solution tank feeds cleaning liquid toward the brush. The supplier sheet lists 44 L.",
+      "why": "Use only the approved solution and concentration for the machine and floor.",
+      "motion": "The blue path illustrates solution moving toward the brush when enabled."
+    },
+    {
+      "id": "solution-filter",
+      "name": "Solution filter",
+      "group": "Water circuit",
+      "body": "A filter limits debris entering the solution feed. The supplier describes a water filter and solenoid valve.",
+      "why": "An obstructed feed can reduce solution delivery even while the brush turns.",
+      "motion": "Select this part to inspect the filter housing conceptually. Care and removal depend on the exact manual."
+    },
+    {
+      "id": "valve",
+      "name": "Solution valve",
+      "group": "Water circuit",
+      "body": "The valve controls solution delivery to the brush zone.",
+      "why": "More liquid does not necessarily clean better and can leave excess water if recovery is poor.",
+      "motion": "The blue flow appears only when solution delivery is enabled."
+    },
+    {
+      "id": "brush",
+      "name": "Disc brush",
+      "group": "Cleaning head",
+      "body": "The rotating brush agitates soil with the solution. The nameplate identifies a 550 W brush motor.",
+      "why": "Match the brush or pad to the surface; abrasive choices can damage finishes.",
+      "motion": "The disc rotates slowly for teaching when Brush is enabled; animation speed is not measured RPM."
+    },
+    {
+      "id": "brush-motor",
+      "name": "Brush motor",
+      "group": "Cleaning head",
+      "body": "The electric motor supplies rotation to the brush drive.",
+      "why": "Power describes electrical input, not guaranteed cleaning effectiveness.",
+      "motion": "See inside to compare the motor and brush movement."
+    },
+    {
+      "id": "squeegee",
+      "name": "Rear squeegee",
+      "group": "Recovery",
+      "body": "Rubber blades gather dirty liquid toward the recovery inlet behind the brush.",
+      "why": "Worn, folded or dirty blades can leave streaks even if the suction motor runs.",
+      "motion": "The wide rear assembly is distinct from a detachable wet-vacuum floor tool."
+    },
+    {
+      "id": "recovery-hose",
+      "name": "Recovery hose",
+      "group": "Recovery",
+      "body": "The hose conveys recovered air and liquid from the rear squeegee to the recovery tank.",
+      "why": "Leaks and restrictions interrupt the recovery path. Isolate before inspection.",
+      "motion": "Amber particles trace the schematic recovery path when suction is enabled."
+    },
+    {
+      "id": "recovery",
+      "name": "Recovery tank",
+      "group": "Recovery",
+      "body": "Dirty water collects here, separately from the clean solution. The supplier lists 50–60 L stop/total capacity.",
+      "why": "Tank volume is not an instruction to fill to the brim. Follow the exact shutoff and emptying procedure.",
+      "motion": "The tank lifts in the teaching view to show separation of the two water circuits."
+    },
+    {
+      "id": "vacuum",
+      "name": "Suction motor",
+      "group": "Recovery",
+      "body": "The nameplate identifies a 400 W suction motor. It creates the pressure difference for water recovery.",
+      "why": "A turning brush alone does not remove dirty liquid; recovery needs a sound suction path.",
+      "motion": "The motor fan turns with Suction enabled, independently of the brush."
+    },
+    {
+      "id": "filter",
+      "name": "Recovery filter & float guard",
+      "group": "Recovery",
+      "body": "A generic guarded inlet illustrates protection of the recovery suction path. Exact filter fitment for this unit is unverified.",
+      "why": "Inspect according to the correct manual; never bypass a float or fit a loose, damaged or unsuitable filter.",
+      "motion": "Reveal the cage and sleeve to see their position at the recovery inlet. This teaching shape does not establish exact spare-part compatibility."
+    },
+    {
+      "id": "drain",
+      "name": "Recovery drain hose",
+      "group": "Recovery",
+      "body": "A drain hose provides a route for emptying dirty recovery water.",
+      "why": "Discharge only at the permitted location for the actual waste. Keep it capped during operation.",
+      "motion": "The hose separates to show its route. Drain practice stays virtual."
+    },
+    {
+      "id": "wheels",
+      "name": "Wheels & castors",
+      "group": "Structure",
+      "body": "The wheels carry the machine and allow it to follow the operator.",
+      "why": "Site slopes and traction limits matter. The supplied unit label states a maximum slope of 2%.",
+      "motion": "The machine remains parked in this module; no traction or slope performance is predicted."
+    }
+  ],
+  "facts": [
+    [
+      "Supply",
+      "24 V DC"
+    ],
+    [
+      "Nameplate current",
+      "39.5 A"
+    ],
+    [
+      "Brush / suction power",
+      "550 W / 400 W"
+    ],
+    [
+      "Protection",
+      "IPX3"
+    ],
+    [
+      "Mass marking",
+      "62 kg"
+    ],
+    [
+      "Maximum slope marking",
+      "2%"
+    ],
+    [
+      "Solution tank",
+      "44 L · supplier sheet"
+    ],
+    [
+      "Recovery tank",
+      "50–60 L stop/total · supplier sheet"
+    ]
+  ],
+  "checks": [
+    {
+      "part": "squeegee",
+      "title": "Observe the squeegee blades",
+      "body": "With the virtual machine isolated, identify the rubber blades and inspect their visible contact edges.",
+      "finding": "The teaching blades are shown intact; real blade wear and adjustment require the correct procedure."
+    },
+    {
+      "part": "solution-filter",
+      "title": "Identify the solution filter",
+      "body": "Find the solution feed filter. A restriction here affects solution delivery, not the suction recovery circuit.",
+      "finding": "The filter housing is identified. Appearance alone cannot prove flow or internal condition."
+    },
+    {
+      "part": "filter",
+      "title": "Inspect the recovery filter guard",
+      "body": "Identify the recovery filter and guard. The amber marker represents a damaged rim in this virtual scenario.",
+      "finding": "The training filter rim is damaged. Keep the machine isolated and report it for competent assessment."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Lavor HYPER 2000B technical sheet (supplier-hosted manufacturer document)",
+      "url": "https://www.saudicleaningequipment.com/saudicleaningequipmentdemo/wp-content/uploads/2024/10/8.527.0037-HYPER-2000B.pdf"
+    }
+  ],
+  "department": "soft",
+  "category": "Scrubber Dryer",
+  "route": "#/soft-services/equipment/hyper-2000b",
+  "maintenanceRoute": "#/soft-services/maintenance/hyper-2000b",
+  "faults": [
+    {
+      "id": "squeegee-0-0",
+      "label": "Observe the squeegee blades",
+      "parts": [
+        "squeegee"
+      ],
+      "cause": "The teaching blades are shown intact; real blade wear and adjustment require the correct procedure.",
+      "check": "With the virtual machine isolated, identify the rubber blades and inspect their visible contact edges. Check with the machine switched off and isolated from power."
+    },
+    {
+      "id": "solution-filter-0-1",
+      "label": "Identify the solution filter",
+      "parts": [
+        "solution-filter"
+      ],
+      "cause": "The filter housing is identified. Appearance alone cannot prove flow or internal condition.",
+      "check": "Find the solution feed filter. A restriction here affects solution delivery, not the suction recovery circuit. Check with the machine switched off and isolated from power."
+    },
+    {
+      "id": "filter-0-2",
+      "label": "Inspect the recovery filter guard",
+      "parts": [
+        "filter"
+      ],
+      "cause": "The training filter rim is damaged. Keep the machine isolated and report it for competent assessment.",
+      "check": "Identify the recovery filter and guard. The amber marker represents a damaged rim in this virtual scenario. Check with the machine switched off and isolated from power."
+    },
+    {
+      "id": "no-solution",
+      "label": "Brush turns but the floor stays dry",
+      "symptom": "The brush turns but no cleaning liquid reaches the floor.",
+      "parts": [
+        "solution",
+        "solution-filter",
+        "valve"
+      ],
+      "cause": "The solution feed has three places to look: the tank, the filter and the valve. An obstructed filter can reduce delivery even while the brush turns.",
+      "check": "Compare the solution tank, the solution filter and the valve. Care and removal depend on the exact manual. Check with the machine switched off and isolated from power."
+    },
+    {
+      "id": "water-left-behind",
+      "label": "Floor left wet or streaked",
+      "symptom": "The floor is left wet or streaked behind the machine.",
+      "parts": [
+        "squeegee",
+        "recovery-hose",
+        "vacuum",
+        "filter"
+      ],
+      "cause": "A turning brush alone does not remove dirty liquid. Worn, folded or dirty blades, a leaking or blocked hose, or a weak suction path can all leave water behind.",
+      "check": "Follow the recovery path from the rear squeegee, along the hose, to the suction motor and the guarded inlet. Check with the machine switched off and isolated from power."
+    },
+    {
+      "id": "brush-not-turning",
+      "label": "Brush does not turn",
+      "symptom": "The brush does not turn when the brush function is selected.",
+      "parts": [
+        "brush",
+        "brush-motor",
+        "battery",
+        "controls"
+      ],
+      "cause": "The brush needs the virtual battery enabled, the brush function selected and the drive intact. The 24 V label is voltage, not a charge level.",
+      "check": "Compare the panel selection, the battery system, the brush motor and the disc brush. Check with the machine switched off and isolated from power."
+    },
+    {
+      "id": "tank-roles",
+      "label": "Dirty water in the wrong tank",
+      "symptom": "The two water circuits seem mixed up.",
+      "parts": [
+        "solution",
+        "recovery",
+        "drain"
+      ],
+      "cause": "The clean-solution tank and the dirty-recovery tank have different roles. Dirty water collects in the recovery tank and leaves by its own drain.",
+      "check": "Compare the two tanks and the drain. Follow the exact shutoff and emptying procedure. Check with the machine switched off and isolated from power."
+    }
+  ],
+  "short": "HYPER 2000B"
+}

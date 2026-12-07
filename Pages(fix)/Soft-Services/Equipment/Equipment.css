@@ -1,0 +1,4 @@
+.equipment-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
+.equipment-head h1 { margin: 0; }
+.equipment-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.machine-host { min-height: 60vh; }

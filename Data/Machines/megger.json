@@ -1,0 +1,369 @@
+{
+  "id": "megger",
+  "name": "Insulation resistance tester",
+  "short": "Megger",
+  "brand": "Megger",
+  "reference": "MIT420/2 · instrument reference",
+  "path": [
+    "Instruments",
+    "Megger"
+  ],
+  "color": "#cf4149",
+  "symbol": "MΩ",
+  "intro": "See why a high insulation resistance corresponds to a small leakage current.",
+  "purpose": "Assessing insulation with a controlled DC test source under a competent, equipment-specific procedure.",
+  "principle": "The tester applies a selected DC voltage and infers insulation resistance from measured current. Real insulation can have charging and absorption currents as well as steady leakage. This example isolates the steady resistive relationship and a separate illustrative RC discharge.",
+  "parts": [
+    {
+      "id": "case",
+      "name": "Protective case",
+      "group": "Enclosure",
+      "body": "An insulating enclosure protects the instrument and user interface.",
+      "why": "Damage can compromise intended protection; a category marking is not permission for every test.",
+      "motion": "Stationary outer case separates during reveal."
+    },
+    {
+      "id": "screen",
+      "name": "Measurement display",
+      "group": "Interface",
+      "body": "The display shows the virtual reading and residual-voltage state.",
+      "why": "A resistance result does not by itself establish a universal pass/fail limit.",
+      "motion": "Updates from the same model as the experiment outputs."
+    },
+    {
+      "id": "dial",
+      "name": "Function and voltage selector",
+      "group": "Interface",
+      "body": "The selector chooses the test function and voltage.",
+      "why": "The permitted test voltage depends on the item under test and connected electronics.",
+      "motion": "Rotates to the selected virtual voltage; never instructs a real setting."
+    },
+    {
+      "id": "test-key",
+      "name": "Test control",
+      "group": "Interface",
+      "body": "A deliberate command enables the virtual test source.",
+      "why": "The model blocks testing until isolation and lead connection have been acknowledged.",
+      "motion": "Press Run virtual test; End test initiates the illustrative discharge."
+    },
+    {
+      "id": "terminals",
+      "name": "Test terminals",
+      "group": "Connections",
+      "body": "The insulated sockets connect the tester to its leads.",
+      "why": "Correct accessories and undamaged insulation are part of the whole measurement system.",
+      "motion": "Stationary; leads connect only in the virtual scene."
+    },
+    {
+      "id": "leads",
+      "name": "Insulated leads and clips",
+      "group": "Connections",
+      "body": "The leads complete the test path around the example insulation.",
+      "why": "Damaged insulation requires removal from use rather than cosmetic repair.",
+      "motion": "Move between parked and connected teaching positions."
+    },
+    {
+      "id": "pcb",
+      "name": "Source and measurement blocks",
+      "group": "Internal schematic",
+      "body": "A generic block represents voltage generation and current sensing.",
+      "why": "Its geometry and component positions are not a manufacturer circuit diagram.",
+      "motion": "Stationary; visible in the exploded teaching model."
+    },
+    {
+      "id": "discharge",
+      "name": "Discharge path block",
+      "group": "Internal schematic",
+      "body": "A schematic resistor represents stored-charge decay after testing.",
+      "why": "Megger describes automatic discharge; the resistance and capacitance here are authored examples, not internal product values.",
+      "motion": "Residual voltage decays exponentially after End test."
+    },
+    {
+      "id": "battery",
+      "name": "Battery supply",
+      "group": "Power",
+      "body": "The battery powers the instrument electronics and test source.",
+      "why": "Low battery or damage can affect a test; replacement follows the exact manual.",
+      "motion": "Stationary; the model does not teach opening a real powered tester."
+    },
+    {
+      "id": "back",
+      "name": "Rear cover",
+      "group": "Enclosure",
+      "body": "The rear enclosure protects the battery and internal circuitry.",
+      "why": "Remove real leads and follow the manual before any permitted user maintenance.",
+      "motion": "Separates backward in the exploded view."
+    }
+  ],
+  "facts": [
+    [
+      "Reference",
+      "Megger MIT420/2"
+    ],
+    [
+      "Published fixed test steps",
+      "50 / 100 / 250 / 500 / 1000 V DC"
+    ],
+    [
+      "Family features",
+      "Insulation / continuity; PI and DAR on this model"
+    ],
+    [
+      "This experiment",
+      "Ideal resistor plus an illustrative discharge path"
+    ]
+  ],
+  "inputs": [
+    {
+      "key": "testVoltage",
+      "label": "Virtual DC test voltage",
+      "options": [
+        [
+          50,
+          "50 V"
+        ],
+        [
+          100,
+          "100 V"
+        ],
+        [
+          250,
+          "250 V"
+        ],
+        [
+          500,
+          "500 V"
+        ],
+        [
+          1000,
+          "1000 V"
+        ]
+      ],
+      "value": 500,
+      "type": "select"
+    },
+    {
+      "key": "resistance",
+      "label": "Assumed insulation resistance",
+      "unit": "MΩ",
+      "min": 1,
+      "max": 500,
+      "step": 1,
+      "value": 100,
+      "type": "range"
+    },
+    {
+      "key": "isolated",
+      "label": "Virtual item isolated and proved dead",
+      "value": false,
+      "type": "checkbox"
+    }
+  ],
+  "equations": [
+    "Ileak [µA] = Vtest [V] / Rins [MΩ]",
+    "Vstored(t) = V₀ exp(−t / RC)",
+    "Illustration: Rdischarge = 1 MΩ; C = 1 µF; τ = 1 s"
+  ],
+  "variables": "Vtest and Vstored are DC voltages (V); Rins is insulation resistance (MΩ); Ileak is current (µA). In the separate discharge equation R is in ohms, C in farads and t in seconds, giving RC in seconds. One megohm times one microfarad is one second.",
+  "assumptions": "Ideal steady resistor with no absorption, humidity, temperature correction, lead leakage or instrument error. The separate ideal capacitor charges instantly for illustration. Discharge uses simulation time and pauses off-page. Values below 0.1 V are displayed as zero to end this exercise; this is not a real safe-voltage criterion. No universal insulation pass threshold is provided.",
+  "checks": [
+    {
+      "part": "case",
+      "title": "Observe the enclosure",
+      "body": "Check the schematic case and labels; appearance alone cannot verify protection."
+    },
+    {
+      "part": "terminals",
+      "title": "Observe the sockets",
+      "body": "Identify clean, undamaged-looking socket areas without touching real conductors."
+    },
+    {
+      "part": "leads",
+      "title": "Recognise lead damage",
+      "body": "Look at the marked lead.",
+      "finding": "The amber mark represents damaged lead insulation. Remove the tester and lead set from use and report the concern."
+    }
+  ],
+  "quiz": {
+    "question": "At fixed test voltage, insulation resistance halves. What happens to ideal leakage current?",
+    "answers": [
+      "It halves",
+      "It doubles",
+      "It must become zero"
+    ],
+    "correct": 1,
+    "explanation": "I = V/R. Lower resistance permits greater steady leakage for the same applied voltage; that alone does not specify the correct acceptance limit."
+  },
+  "sources": [
+    {
+      "title": "Megger · MIT400/2 family and documents",
+      "url": "https://www.megger.com/en-ca/products/mit400/2-series"
+    },
+    {
+      "title": "Megger · MIT400/2 user guide",
+      "url": "https://www.megger.com/sites/g/files/utfabz201/files/acquiadam/2024-11/MIT4002--MIT4202--MIT4302--MIT4802--MIT2500_UG_en.pdf"
+    },
+    {
+      "title": "Megger · MIT400/2 data sheet",
+      "url": "https://www.megger.com/sites/g/files/utfabz201/files/acquiadam_assets/2022-06/MIT4002_DS_en.pdf"
+    }
+  ],
+  "checklists": [
+    {
+      "id": "megger-1",
+      "title": "Case, sockets and leads",
+      "summary": "The first things checked before a tester is used: the case, the sockets and the leads.",
+      "checks": [
+        {
+          "part": "case",
+          "title": "Observe the enclosure",
+          "body": "Check the schematic case and labels; appearance alone cannot verify protection."
+        },
+        {
+          "part": "terminals",
+          "title": "Observe the sockets",
+          "body": "Identify clean, undamaged-looking socket areas without touching real conductors."
+        },
+        {
+          "part": "leads",
+          "title": "Recognise lead damage",
+          "body": "Look at the marked lead.",
+          "finding": "The amber mark represents damaged lead insulation. Remove the tester and lead set from use and report the concern."
+        }
+      ]
+    },
+    {
+      "id": "megger-2",
+      "title": "Display, selector and test control",
+      "summary": "The controls a tester is trusted through: can it be read, set correctly and operated without force?",
+      "checks": [
+        {
+          "part": "screen",
+          "title": "Observe the display",
+          "body": "Identify the display and why an unreadable or cracked display means the result cannot be trusted."
+        },
+        {
+          "part": "dial",
+          "title": "Observe the function and voltage selector",
+          "body": "Check the selector sits firmly in a position and that the chosen test matches the item and the manual. The model cannot show the real range."
+        },
+        {
+          "part": "test-key",
+          "title": "Recognise a test-control concern",
+          "body": "Observe the marked test control.",
+          "finding": "The amber marker represents a test control that sticks. Remove the tester from use and report it; never force a control."
+        }
+      ]
+    },
+    {
+      "id": "megger-3",
+      "title": "Battery, discharge path and rear cover",
+      "summary": "What is inside the case: the supply, the path that lets test energy decay, and the cover that keeps it closed.",
+      "checks": [
+        {
+          "part": "battery",
+          "title": "Observe the battery area",
+          "body": "Identify the battery supply and that the cover must be in place. A model cannot show charge or battery condition."
+        },
+        {
+          "part": "discharge",
+          "title": "Review the discharge path",
+          "body": "Identify the block that lets stored test energy decay after a test, and why the leads stay connected until the item is shown to be discharged, as the manual describes."
+        },
+        {
+          "part": "back",
+          "title": "Recognise a rear-cover concern",
+          "body": "Observe the marked rear cover.",
+          "finding": "The amber marker represents a cracked or missing rear cover that exposes the internal blocks. Remove the tester from use and report it."
+        }
+      ]
+    }
+  ],
+  "department": "hard",
+  "category": "Instruments",
+  "route": "#/hard-services/equipment/megger",
+  "maintenanceRoute": "#/hard-services/maintenance/megger",
+  "faults": [
+    {
+      "id": "case-0-0",
+      "label": "Observe the enclosure",
+      "parts": [
+        "case"
+      ],
+      "cause": "Check the schematic case and labels; appearance alone cannot verify protection.",
+      "check": "Check the schematic case and labels; appearance alone cannot verify protection. Check with the machine switched off and isolated from power."
+    },
+    {
+      "id": "terminals-0-1",
+      "label": "Observe the sockets",
+      "parts": [
+        "terminals"
+      ],
+      "cause": "Identify clean, undamaged-looking socket areas without touching real conductors.",
+      "check": "Identify clean, undamaged-looking socket areas without touching real conductors. Check with the machine switched off and isolated from power."
+    },
+    {
+      "id": "leads-0-2",
+      "label": "Recognise lead damage",
+      "parts": [
+        "leads"
+      ],
+      "cause": "The amber mark represents damaged lead insulation. Remove the tester and lead set from use and report the concern.",
+      "check": "Look at the marked lead. Check with the machine switched off and isolated from power."
+    },
+    {
+      "id": "screen-1-3",
+      "label": "Observe the display",
+      "parts": [
+        "screen"
+      ],
+      "cause": "Identify the display and why an unreadable or cracked display means the result cannot be trusted.",
+      "check": "Identify the display and why an unreadable or cracked display means the result cannot be trusted. Check with the machine switched off and isolated from power."
+    },
+    {
+      "id": "dial-1-4",
+      "label": "Observe the function and voltage selector",
+      "parts": [
+        "dial"
+      ],
+      "cause": "Check the selector sits firmly in a position and that the chosen test matches the item and the manual. The model cannot show the real range.",
+      "check": "Check the selector sits firmly in a position and that the chosen test matches the item and the manual. The model cannot show the real range. Check with the machine switched off and isolated from power."
+    },
+    {
+      "id": "test-key-1-5",
+      "label": "Recognise a test-control concern",
+      "parts": [
+        "test-key"
+      ],
+      "cause": "The amber marker represents a test control that sticks. Remove the tester from use and report it; never force a control.",
+      "check": "Observe the marked test control. Check with the machine switched off and isolated from power."
+    },
+    {
+      "id": "battery-2-6",
+      "label": "Observe the battery area",
+      "parts": [
+        "battery"
+      ],
+      "cause": "Identify the battery supply and that the cover must be in place. A model cannot show charge or battery condition.",
+      "check": "Identify the battery supply and that the cover must be in place. A model cannot show charge or battery condition. Check with the machine switched off and isolated from power."
+    },
+    {
+      "id": "discharge-2-7",
+      "label": "Review the discharge path",
+      "parts": [
+        "discharge"
+      ],
+      "cause": "Identify the block that lets stored test energy decay after a test, and why the leads stay connected until the item is shown to be discharged, as the manual describes.",
+      "check": "Identify the block that lets stored test energy decay after a test, and why the leads stay connected until the item is shown to be discharged, as the manual describes. Check with the machine switched off and isolated from power."
+    },
+    {
+      "id": "back-2-8",
+      "label": "Recognise a rear-cover concern",
+      "parts": [
+        "back"
+      ],
+      "cause": "The amber marker represents a cracked or missing rear cover that exposes the internal blocks. Remove the tester from use and report it.",
+      "check": "Observe the marked rear cover. Check with the machine switched off and isolated from power."
+    }
+  ]
+}

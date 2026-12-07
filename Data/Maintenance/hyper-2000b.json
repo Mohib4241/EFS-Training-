@@ -1,0 +1,71 @@
+{
+  "machineId": "hyper-2000b",
+  "tasks": [
+    {
+      "id": "observation",
+      "kind": "inspection",
+      "rule": "scrubber-observation",
+      "title": "Isolated observation lesson",
+      "summary": "Look at the machine with it isolated from power, then report what you see.",
+      "isolate": {
+        "title": "Isolate before observing",
+        "body": "Stop the machine and isolate the virtual battery. Real isolation and stored energy checks need the exact authorised procedure.",
+        "buttonLabel": "Isolate virtual battery",
+        "note": "Virtual energy isolated. Real battery isolation follows the exact authorised procedure."
+      },
+      "checks": [
+        {
+          "part": "squeegee",
+          "title": "Observe the squeegee blades",
+          "body": "With the virtual machine isolated, identify the rubber blades and inspect their visible contact edges.",
+          "finding": "The teaching blades are shown intact; real blade wear and adjustment require the correct procedure."
+        },
+        {
+          "part": "solution-filter",
+          "title": "Identify the solution filter",
+          "body": "Find the solution feed filter. A restriction here affects solution delivery, not the suction recovery circuit.",
+          "finding": "The filter housing is identified. Appearance alone cannot prove flow or internal condition."
+        },
+        {
+          "part": "filter",
+          "title": "Inspect the recovery filter guard",
+          "body": "Identify the recovery filter and guard. The amber marker represents a damaged rim in this virtual scenario.",
+          "finding": "The training filter rim is damaged. Keep the machine isolated and report it for competent assessment."
+        }
+      ],
+      "report": {
+        "title": "Keep a visible defect out of service",
+        "body": "The training filter has a damaged rim. Keep the machine isolated and report it. Do not bypass a filter or float.",
+        "options": [
+          {
+            "id": "report",
+            "label": "Remove from use & report",
+            "hint": "Keep it out of use until a competent person assesses it",
+            "action": {
+              "type": "report",
+              "choice": "report"
+            }
+          },
+          {
+            "id": "clear",
+            "label": "Return to use",
+            "hint": "Put it back into use",
+            "action": {
+              "type": "report",
+              "choice": "clear"
+            }
+          }
+        ],
+        "doneTitle": "Concern recognised and reported.",
+        "doneBody": "The damaged filter was reported. The machine stays isolated. This is not a maintenance certificate."
+      },
+      "limits": "A visual, power-isolated observation exercise on a teaching model. It shows what to look at and why. It never allows opening, testing, tightening or repairing real equipment, and it carries no measured limits, torques or intervals: those come from the exact manual and site procedure.",
+      "sources": [
+        {
+          "title": "Lavor HYPER 2000B technical sheet (supplier-hosted manufacturer document)",
+          "url": "https://www.saudicleaningequipment.com/saudicleaningequipmentdemo/wp-content/uploads/2024/10/8.527.0037-HYPER-2000B.pdf"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+:root {
+  --ink: #183f48;
+  --ink-soft: #3f5f66;
+  --muted: #56696f;
+  --teal: #087e83;
+  --teal-deep: #12504f;
+  --orange: #ee8c45;
+  --line: #dce5e1;
+  --paper: #f2f5f4;
+  --white: #fff;
+  --night: #0c2f33;
+  --night-2: #123f44;
+  --mint: #7fd1b5;
+  --danger: #b3412b;
+  --radius: 14px;
+  --shadow: 0 8px 24px -14px rgba(8, 40, 44, .45);
+  --sidebar-width: 292px;
+  --rail-width: 76px;
+  --font-body: 'IBM Plex Sans Condensed', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Chakra Petch', 'IBM Plex Sans Condensed', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, Menlo, monospace;
+}

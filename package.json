@@ -3,14 +3,20 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Learning Academy — interactive equipment and maintenance practice",
+  "description": "Learning Academy \u2014 interactive equipment and maintenance practice",
   "scripts": {
     "build": "node build.mjs",
     "dev": "node build.mjs && node server.mjs",
     "serve": "node build.mjs && node server.mjs",
     "check": "node --check build.mjs && node --check server.mjs && node -e \"const {readdirSync}=require('fs'),{execFileSync}=require('child_process');for(const f of readdirSync('src',{recursive:true}).filter(f=>f.endsWith('.js')))execFileSync(process.execPath,['--check','src/'+f],{stdio:'inherit'})\"",
     "test": "node --test tests/*.test.mjs",
-    "build:react": "node build.mjs && node scripts/build-react.mjs"
+    "build:react": "node build.mjs && node scripts/build-react.mjs",
+    "lint": "eslint Custom-Script \"Pages(fix)\" tests/project build-project.mjs",
+    "build:project": "node build-project.mjs",
+    "serve:project": "node build-project.mjs && DIST_DIR=dist-project node server.mjs",
+    "test:project": "node --test --test-timeout=30000 tests/project/*.test.mjs",
+    "check:project": "npm run lint && node scripts/check-project.mjs",
+    "verify:project": "npm run check:project && npm run test:project && npm run build:project"
   },
   "engines": {
     "node": ">=18"
@@ -22,9 +28,14 @@
     "three": "^0.186.1"
   },
   "devDependencies": {
+    "@eslint/js": "^9.39.5",
     "@fontsource/chakra-petch": "^5.3.0",
     "@fontsource/ibm-plex-mono": "^5.3.0",
     "@fontsource/ibm-plex-sans-condensed": "^5.3.0",
-    "esbuild": "^0.28.2"
+    "esbuild": "^0.28.2",
+    "eslint": "^9.39.5",
+    "globals": "^17.15.0",
+    "jquery": "^3.7.1",
+    "jsdom": "^26.1.0"
   }
 }

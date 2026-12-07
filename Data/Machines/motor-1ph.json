@@ -1,0 +1,446 @@
+{
+  "id": "motor-1ph",
+  "name": "Single-phase induction motor",
+  "short": "1 Phase",
+  "brand": "WEG",
+  "reference": "W22 · capacitor start/run reference",
+  "path": [
+    "Motors",
+    "Induction",
+    "1 Phase"
+  ],
+  "color": "#266e85",
+  "symbol": "1~",
+  "intro": "See how a starting circuit gives a single-phase motor a preferred direction.",
+  "purpose": "Fans, small pumps and workshop equipment where only single-phase supply is available.",
+  "principle": "A main winding alone produces a pulsating field and no ideal starting torque at rest. An auxiliary winding with a capacitor provides a phase-shifted starting contribution. The start branch is switched out as the selected configuration accelerates; a run capacitor can remain in circuit.",
+  "parts": [
+    {
+      "id": "frame",
+      "name": "Finned frame",
+      "group": "Structure",
+      "body": "The frame supports the stationary core and carries heat toward the outside air.",
+      "why": "A clean cooling surface helps heat leave; frame temperature alone does not identify a winding fault.",
+      "motion": "Stationary. Reveal lifts this teaching shell away from the core."
+    },
+    {
+      "id": "stator",
+      "name": "Laminated stator core",
+      "group": "Electromagnetics",
+      "body": "Thin insulated steel sheets guide magnetic flux around the air gap.",
+      "why": "Laminations restrict circulating eddy currents compared with one solid steel block.",
+      "motion": "The core stays fixed while its magnetic field changes."
+    },
+    {
+      "id": "windings",
+      "name": "Main stator windings",
+      "group": "Electromagnetics",
+      "body": "Insulated copper conductors carry the currents that establish the air-gap field.",
+      "why": "Insulation keeps adjacent conductors and the frame electrically separated.",
+      "motion": "Copper remains stationary; the field, not the copper, moves."
+    },
+    {
+      "id": "rotor",
+      "name": "Squirrel-cage rotor",
+      "group": "Electromagnetics",
+      "body": "Conducting bars connected by end rings form closed rotor circuits.",
+      "why": "Relative motion between the field and bars induces current and electromagnetic torque.",
+      "motion": "Rotates below the forward synchronous field speed in this motoring example."
+    },
+    {
+      "id": "shaft",
+      "name": "Shaft and key",
+      "group": "Drive train",
+      "body": "The rotor transfers mechanical output through the shaft to a coupling or pulley.",
+      "why": "Alignment and loading affect bearings and connected equipment.",
+      "motion": "Turns with the rotor; the key is shown as a teaching feature."
+    },
+    {
+      "id": "de-bearing",
+      "name": "Drive-end bearing",
+      "group": "Drive train",
+      "body": "The bearing supports the shaft close to the driven equipment.",
+      "why": "Condition and correct loading influence vibration and reliability.",
+      "motion": "Inner ring follows the shaft; housing remains fixed."
+    },
+    {
+      "id": "nde-bearing",
+      "name": "Non-drive-end bearing",
+      "group": "Drive train",
+      "body": "The second support locates the shaft at the fan end.",
+      "why": "Bearing type, lubrication and locating arrangement depend on the actual motor.",
+      "motion": "Shown separately during reveal; this is not a removal instruction."
+    },
+    {
+      "id": "endshields",
+      "name": "End shields",
+      "group": "Structure",
+      "body": "The end shields support bearings and close the ends of the frame.",
+      "why": "Their alignment helps preserve a uniform air gap.",
+      "motion": "Separate axially in the exploded teaching view."
+    },
+    {
+      "id": "fan",
+      "name": "External cooling fan",
+      "group": "Cooling",
+      "body": "A shaft-mounted fan moves ambient air over the frame.",
+      "why": "Blocked airflow reduces cooling even if the shaft continues to rotate.",
+      "motion": "Turns with the shaft; displayed rotation is deliberately slowed."
+    },
+    {
+      "id": "cowl",
+      "name": "Fan cowl",
+      "group": "Cooling",
+      "body": "The guard separates the fan from contact and directs cooling air.",
+      "why": "A missing or damaged guard needs attention before use.",
+      "motion": "Stationary; separates from the fan during reveal."
+    },
+    {
+      "id": "terminal-box",
+      "name": "Terminal box",
+      "group": "Connections",
+      "body": "The enclosure protects the motor connection area.",
+      "why": "Heat staining, damaged entries or loose covers require competent assessment.",
+      "motion": "Stationary. No live terminal access is simulated."
+    },
+    {
+      "id": "terminal-board",
+      "name": "Terminal board",
+      "group": "Connections",
+      "body": "Insulated supports carry winding terminals and connection links.",
+      "why": "The actual nameplate and connection drawing determine links; this model is not a wiring diagram.",
+      "motion": "Fixed connection block revealed for identification only."
+    },
+    {
+      "id": "earth",
+      "name": "Protective earth point",
+      "group": "Connections",
+      "body": "A dedicated bonding point connects exposed conductive parts to the protective system.",
+      "why": "Continuity and fault protection must be assessed under the applicable site procedure.",
+      "motion": "Stationary. No protective-conductor size or test limit is calculated."
+    },
+    {
+      "id": "feet",
+      "name": "Mounting feet",
+      "group": "Structure",
+      "body": "Feet transfer weight and reaction forces into the supporting structure.",
+      "why": "Sound support and alignment help reduce vibration.",
+      "motion": "Stationary; the load path remains visible in the exploded view."
+    },
+    {
+      "id": "auxiliary",
+      "name": "Auxiliary winding",
+      "group": "Starting circuit",
+      "body": "A displaced winding contributes a phase-shifted field during starting.",
+      "why": "Without a functioning starting arrangement, this ideal motor cannot self-start from rest.",
+      "motion": "Stationary copper. Its electrical phase differs from the main winding."
+    },
+    {
+      "id": "capacitors",
+      "name": "Start and run capacitors",
+      "group": "Starting circuit",
+      "body": "Capacitors shape winding-current phase; start and run duties are different.",
+      "why": "Correct capacitance and voltage rating come from the exact motor instructions. Stored charge may remain after isolation.",
+      "motion": "Stationary; no physical capacitor discharge or replacement is taught."
+    },
+    {
+      "id": "start-switch",
+      "name": "Centrifugal start switch",
+      "group": "Starting circuit",
+      "body": "A speed-operated mechanism removes the start branch in this representative arrangement.",
+      "why": "A start switch is not a general-purpose overload protective device.",
+      "motion": "Its schematic arms open in the running illustration; no trip speed is predicted."
+    }
+  ],
+  "facts": [
+    [
+      "Reference",
+      "WEG W22 single-phase family"
+    ],
+    [
+      "Published construction",
+      "Cast-iron frame; cooling fan and cowl"
+    ],
+    [
+      "Starting arrangement",
+      "Capacitor variants and centrifugal switch"
+    ],
+    [
+      "Actual rating",
+      "Depends on the selected product/nameplate"
+    ]
+  ],
+  "inputs": [
+    {
+      "key": "frequency",
+      "label": "Supply frequency",
+      "unit": "Hz",
+      "min": 25,
+      "max": 60,
+      "step": 1,
+      "value": 50,
+      "type": "range"
+    },
+    {
+      "key": "poles",
+      "label": "Total magnetic poles",
+      "options": [
+        [
+          2,
+          "2 poles"
+        ],
+        [
+          4,
+          "4 poles"
+        ],
+        [
+          6,
+          "6 poles"
+        ],
+        [
+          8,
+          "8 poles"
+        ]
+      ],
+      "value": 4,
+      "type": "select"
+    },
+    {
+      "key": "slip",
+      "label": "Selected steady slip",
+      "unit": "%",
+      "min": 1,
+      "max": 10,
+      "step": 0.5,
+      "value": 4,
+      "type": "range"
+    },
+    {
+      "key": "startCircuit",
+      "label": "Starting circuit",
+      "options": [
+        [
+          "healthy",
+          "Healthy start branch"
+        ],
+        [
+          "open",
+          "Open start branch — virtual fault"
+        ]
+      ],
+      "value": "healthy",
+      "type": "select"
+    }
+  ],
+  "equations": [
+    "nₛ = 120 f / p",
+    "s = (nₛ − nᵣ) / nₛ",
+    "nᵣ = nₛ(1 − s); fᵣ,forward = s f"
+  ],
+  "variables": "nₛ = forward synchronous field speed (rpm); nᵣ = rotor speed (rpm); f = supply frequency (Hz); p = total poles; s = slip as a fraction (UI percent divided by 100); fᵣ,forward = rotor frequency relative to the forward field (Hz).",
+  "assumptions": "Steady forward-field kinematics only, after a successful start. Slip is selected, not predicted from load. The backward field, starting transient, capacitor sizing, current, torque and temperature are not solved. Frequency/pole changes are hypothetical teaching inputs, not product operating permissions.",
+  "checks": [
+    {
+      "part": "cowl",
+      "title": "Inspect the fan guard",
+      "body": "Look for damage and restricted cooling passages. A running shaft does not prove adequate cooling."
+    },
+    {
+      "part": "feet",
+      "title": "Observe the mounting",
+      "body": "Notice a secure-looking base; a visual model cannot establish bolt torque or alignment."
+    },
+    {
+      "part": "capacitors",
+      "title": "Observe the capacitor enclosure",
+      "body": "Look at the marked housing without opening a real capacitor enclosure.",
+      "finding": "A damaged capacitor housing is represented by the amber marker. Isolate and report; stored energy requires competent handling."
+    }
+  ],
+  "quiz": {
+    "question": "At 50 Hz with four poles, what turns at 1500 rpm?",
+    "answers": [
+      "The synchronous forward field",
+      "Every loaded rotor",
+      "The cooling air"
+    ],
+    "correct": 0,
+    "explanation": "120 × 50 / 4 = 1500 rpm describes the field. A motoring rotor needs relative motion, so its speed is lower."
+  },
+  "sources": [
+    {
+      "title": "WEG · W22 single-phase construction",
+      "url": "https://www.weg.net/catalog/weg/DO/en/WMO_MOTORS_COM_SP_W22_BR?productCodeForRestriction=14018469"
+    },
+    {
+      "title": "Nidec · induction speed and slip",
+      "url": "https://www.nidec.com/en/products/small-precision-motors/contents/technology/motor/basic/00027/"
+    },
+    {
+      "title": "DOE · electrical science, AC machines",
+      "url": "https://www.energy.gov/sites/default/files/2026-04/DOE-HDBK-1011-92_VOL4.pdf"
+    },
+    {
+      "title": "Fluke · starting-circuit and stored-charge explanation",
+      "url": "https://www.fluke.com/en-ca/learn/blog/motors-drives-pumps-compressors/centrifugal-thermal-and-capacitor-switches-cause-most-single-phase-motor-malfunctions"
+    }
+  ],
+  "checklists": [
+    {
+      "id": "motor-1ph-1",
+      "title": "Enclosure, cooling and mounting",
+      "summary": "The first things seen on a walk-round: the fan guard, the mounting and the capacitor enclosure.",
+      "checks": [
+        {
+          "part": "cowl",
+          "title": "Inspect the fan guard",
+          "body": "Look for damage and restricted cooling passages. A running shaft does not prove adequate cooling."
+        },
+        {
+          "part": "feet",
+          "title": "Observe the mounting",
+          "body": "Notice a secure-looking base; a visual model cannot establish bolt torque or alignment."
+        },
+        {
+          "part": "capacitors",
+          "title": "Observe the capacitor enclosure",
+          "body": "Look at the marked housing without opening a real capacitor enclosure.",
+          "finding": "A damaged capacitor housing is represented by the amber marker. Isolate and report; stored energy requires competent handling."
+        }
+      ]
+    },
+    {
+      "id": "motor-1ph-2",
+      "title": "Shaft, bearings and drive end",
+      "summary": "Where a rotating machine first shows wear: the shaft, its key and the two bearing areas.",
+      "checks": [
+        {
+          "part": "shaft",
+          "title": "Observe the shaft and key",
+          "body": "Identify the shaft extension and its key, and the guard that must cover it when coupled. A picture cannot show wear, alignment or balance."
+        },
+        {
+          "part": "de-bearing",
+          "title": "Identify the drive-end bearing area",
+          "body": "Note where noise, heat or grease leakage would be looked for on real equipment. Bearing condition cannot be judged by appearance alone."
+        },
+        {
+          "part": "nde-bearing",
+          "title": "Recognise a bearing concern",
+          "body": "Observe the marked non-drive-end bearing area.",
+          "finding": "The amber marker represents grease leakage and discoloured paint at the non-drive-end bearing. Keep the motor out of use and report it for competent assessment."
+        }
+      ]
+    },
+    {
+      "id": "motor-1ph-3",
+      "title": "Earth, terminals and starting circuit",
+      "summary": "The connection and starting side of a capacitor-start motor, observed with the supply isolated.",
+      "checks": [
+        {
+          "part": "earth",
+          "title": "Observe the protective earth point",
+          "body": "Identify the earth connection and why it must be present and visibly secure. A model cannot verify continuity."
+        },
+        {
+          "part": "terminal-box",
+          "title": "Observe the terminal-box cover and entry",
+          "body": "Notice the cover, its seal and the cable entry without opening a real terminal box."
+        },
+        {
+          "part": "start-switch",
+          "title": "Recognise a starting-circuit concern",
+          "body": "Observe the marked centrifugal start switch.",
+          "finding": "The amber marker represents a start switch that may be sticking, which on real equipment shows as a motor that hums without speeding up. Isolate it and report it; the starting circuit is tested only by a competent person."
+        }
+      ]
+    }
+  ],
+  "department": "hard",
+  "category": "Motors · Induction",
+  "route": "#/hard-services/equipment/motor-1ph",
+  "maintenanceRoute": "#/hard-services/maintenance/motor-1ph",
+  "faults": [
+    {
+      "id": "cowl-0-0",
+      "label": "Inspect the fan guard",
+      "parts": [
+        "cowl"
+      ],
+      "cause": "Look for damage and restricted cooling passages. A running shaft does not prove adequate cooling.",
+      "check": "Look for damage and restricted cooling passages. A running shaft does not prove adequate cooling. Check with the machine switched off and isolated from power."
+    },
+    {
+      "id": "feet-0-1",
+      "label": "Observe the mounting",
+      "parts": [
+        "feet"
+      ],
+      "cause": "Notice a secure-looking base; a visual model cannot establish bolt torque or alignment.",
+      "check": "Notice a secure-looking base; a visual model cannot establish bolt torque or alignment. Check with the machine switched off and isolated from power."
+    },
+    {
+      "id": "capacitors-0-2",
+      "label": "Observe the capacitor enclosure",
+      "parts": [
+        "capacitors"
+      ],
+      "cause": "A damaged capacitor housing is represented by the amber marker. Isolate and report; stored energy requires competent handling.",
+      "check": "Look at the marked housing without opening a real capacitor enclosure. Check with the machine switched off and isolated from power."
+    },
+    {
+      "id": "shaft-1-3",
+      "label": "Observe the shaft and key",
+      "parts": [
+        "shaft"
+      ],
+      "cause": "Identify the shaft extension and its key, and the guard that must cover it when coupled. A picture cannot show wear, alignment or balance.",
+      "check": "Identify the shaft extension and its key, and the guard that must cover it when coupled. A picture cannot show wear, alignment or balance. Check with the machine switched off and isolated from power."
+    },
+    {
+      "id": "de-bearing-1-4",
+      "label": "Identify the drive-end bearing area",
+      "parts": [
+        "de-bearing"
+      ],
+      "cause": "Note where noise, heat or grease leakage would be looked for on real equipment. Bearing condition cannot be judged by appearance alone.",
+      "check": "Note where noise, heat or grease leakage would be looked for on real equipment. Bearing condition cannot be judged by appearance alone. Check with the machine switched off and isolated from power."
+    },
+    {
+      "id": "nde-bearing-1-5",
+      "label": "Recognise a bearing concern",
+      "parts": [
+        "nde-bearing"
+      ],
+      "cause": "The amber marker represents grease leakage and discoloured paint at the non-drive-end bearing. Keep the motor out of use and report it for competent assessment.",
+      "check": "Observe the marked non-drive-end bearing area. Check with the machine switched off and isolated from power."
+    },
+    {
+      "id": "earth-2-6",
+      "label": "Observe the protective earth point",
+      "parts": [
+        "earth"
+      ],
+      "cause": "Identify the earth connection and why it must be present and visibly secure. A model cannot verify continuity.",
+      "check": "Identify the earth connection and why it must be present and visibly secure. A model cannot verify continuity. Check with the machine switched off and isolated from power."
+    },
+    {
+      "id": "terminal-box-2-7",
+      "label": "Observe the terminal-box cover and entry",
+      "parts": [
+        "terminal-box"
+      ],
+      "cause": "Notice the cover, its seal and the cable entry without opening a real terminal box.",
+      "check": "Notice the cover, its seal and the cable entry without opening a real terminal box. Check with the machine switched off and isolated from power."
+    },
+    {
+      "id": "start-switch-2-8",
+      "label": "Recognise a starting-circuit concern",
+      "parts": [
+        "start-switch"
+      ],
+      "cause": "The amber marker represents a start switch that may be sticking, which on real equipment shows as a motor that hums without speeding up. Isolate it and report it; the starting circuit is tested only by a competent person.",
+      "check": "Observe the marked centrifugal start switch. Check with the machine switched off and isolated from power."
+    }
+  ]
+}

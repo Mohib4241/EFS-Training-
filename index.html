@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Learning Academy: explore Soft and Hard Services equipment in 3D and practise maintenance step by step.">
+  <meta name="data-source" content="fixtures">
+  <meta name="api-base-url" content="/api">
+  <meta name="theme-color" content="#12504f">
+  <title>Learning Academy</title>
+  <link rel="icon" type="image/svg+xml" href="/Assets/Icons/favicon.svg">
+  <link rel="stylesheet" href="/Custom-style/Shared/Shared.css">
+</head>
+<body>
+  <a class="skip-link" href="#page-root">Skip to the page</a>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Learning hub navigation">
+      <a class="brand" href="#/home" aria-label="Learning Academy home"><span class="brand-name">LEARNING ACADEMY</span><span class="brand-mark" aria-hidden="true">LA</span></a>
+      <div class="nav-caption">LEARNING LIBRARY</div>
+      <nav id="nav-tree" class="nav-tree" aria-label="Library"></nav>
+      <div class="sidebar-bottom">
+        <p class="sidebar-note">Explore. Understand. Apply.</p>
+        <button type="button" id="nav-toggle" class="sidebar-toggle" aria-expanded="true" aria-label="Collapse navigation">⇤ <span class="toggle-text">Collapse sidebar</span></button>
+      </div>
+    </aside>
+    <div class="main-column">
+      <header class="topbar">
+        <button type="button" id="menu-button" class="menu-button" aria-controls="sidebar" aria-expanded="false" hidden>☰ Menu</button>
+        <p id="breadcrumb" class="breadcrumb" aria-live="polite"></p>
+      </header>
+      <div id="page-loading" class="page-loading" role="status" aria-live="polite" hidden></div>
+      <main id="page-root" class="page" tabindex="-1"></main>
+      <footer class="app-footer"><span>LEARNING ACADEMY</span><span>Learn the parts. Understand the machine. Practise safely.</span></footer>
+    </div>
+  </div>
+  <div id="scrim" class="scrim" hidden></div>
+  <div id="notices" class="notices" role="status" aria-live="polite"></div>
+  <script type="application/json" id="asset-manifest">{}</script>
+  <script type="module" src="/Custom-Script/app.js"></script>
+</body>
+</html>

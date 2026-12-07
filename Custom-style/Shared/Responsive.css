@@ -1,0 +1,12 @@
+@media (max-width: 1050px) {
+  .app-shell, .nav-collapsed .app-shell { grid-template-columns: minmax(0, 1fr); }
+  .page { padding: 16px; }
+  .topbar { padding: 10px 16px; }
+}
+@media (max-width: 600px) {
+  .hero-actions .button, .equipment-links .button { flex: 1 1 100%; }
+  .card-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
+}

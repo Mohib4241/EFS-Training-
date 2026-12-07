@@ -1,0 +1,448 @@
+{
+  "id": "motor-3ph",
+  "name": "Three-phase induction motor",
+  "short": "3 Phase",
+  "brand": "ABB",
+  "reference": "M3BP · process performance family",
+  "path": [
+    "Motors",
+    "Induction",
+    "3 Phase"
+  ],
+  "color": "#49719a",
+  "symbol": "3~",
+  "intro": "Follow the rotating field, induced rotor current and mechanical output.",
+  "purpose": "Building-services pumps, fans and industrial drives that need reliable continuous mechanical power.",
+  "principle": "Three-phase stator currents establish a rotating field. Relative motion induces currents in the cage; magnetic interaction develops torque. Over a normal stable motoring region, greater mechanical load generally requires more slip, but a load-to-speed prediction needs an equivalent circuit or measured curve.",
+  "parts": [
+    {
+      "id": "frame",
+      "name": "Finned frame",
+      "group": "Structure",
+      "body": "The frame supports the stationary core and carries heat toward the outside air.",
+      "why": "A clean cooling surface helps heat leave; frame temperature alone does not identify a winding fault.",
+      "motion": "Stationary. Reveal lifts this teaching shell away from the core."
+    },
+    {
+      "id": "stator",
+      "name": "Laminated stator core",
+      "group": "Electromagnetics",
+      "body": "Thin insulated steel sheets guide magnetic flux around the air gap.",
+      "why": "Laminations restrict circulating eddy currents compared with one solid steel block.",
+      "motion": "The core stays fixed while its magnetic field changes."
+    },
+    {
+      "id": "windings",
+      "name": "Main stator windings",
+      "group": "Electromagnetics",
+      "body": "Insulated copper conductors carry the currents that establish the air-gap field.",
+      "why": "Insulation keeps adjacent conductors and the frame electrically separated.",
+      "motion": "Copper remains stationary; the field, not the copper, moves."
+    },
+    {
+      "id": "rotor",
+      "name": "Squirrel-cage rotor",
+      "group": "Electromagnetics",
+      "body": "Conducting bars connected by end rings form closed rotor circuits.",
+      "why": "Relative motion between the field and bars induces current and electromagnetic torque.",
+      "motion": "Rotates below the forward synchronous field speed in this motoring example."
+    },
+    {
+      "id": "shaft",
+      "name": "Shaft and key",
+      "group": "Drive train",
+      "body": "The rotor transfers mechanical output through the shaft to a coupling or pulley.",
+      "why": "Alignment and loading affect bearings and connected equipment.",
+      "motion": "Turns with the rotor; the key is shown as a teaching feature."
+    },
+    {
+      "id": "de-bearing",
+      "name": "Drive-end bearing",
+      "group": "Drive train",
+      "body": "The bearing supports the shaft close to the driven equipment.",
+      "why": "Condition and correct loading influence vibration and reliability.",
+      "motion": "Inner ring follows the shaft; housing remains fixed."
+    },
+    {
+      "id": "nde-bearing",
+      "name": "Non-drive-end bearing",
+      "group": "Drive train",
+      "body": "The second support locates the shaft at the fan end.",
+      "why": "Bearing type, lubrication and locating arrangement depend on the actual motor.",
+      "motion": "Shown separately during reveal; this is not a removal instruction."
+    },
+    {
+      "id": "endshields",
+      "name": "End shields",
+      "group": "Structure",
+      "body": "The end shields support bearings and close the ends of the frame.",
+      "why": "Their alignment helps preserve a uniform air gap.",
+      "motion": "Separate axially in the exploded teaching view."
+    },
+    {
+      "id": "fan",
+      "name": "External cooling fan",
+      "group": "Cooling",
+      "body": "A shaft-mounted fan moves ambient air over the frame.",
+      "why": "Blocked airflow reduces cooling even if the shaft continues to rotate.",
+      "motion": "Turns with the shaft; displayed rotation is deliberately slowed."
+    },
+    {
+      "id": "cowl",
+      "name": "Fan cowl",
+      "group": "Cooling",
+      "body": "The guard separates the fan from contact and directs cooling air.",
+      "why": "A missing or damaged guard needs attention before use.",
+      "motion": "Stationary; separates from the fan during reveal."
+    },
+    {
+      "id": "terminal-box",
+      "name": "Terminal box",
+      "group": "Connections",
+      "body": "The enclosure protects the motor connection area.",
+      "why": "Heat staining, damaged entries or loose covers require competent assessment.",
+      "motion": "Stationary. No live terminal access is simulated."
+    },
+    {
+      "id": "terminal-board",
+      "name": "Terminal board",
+      "group": "Connections",
+      "body": "Insulated supports carry winding terminals and connection links.",
+      "why": "The actual nameplate and connection drawing determine links; this model is not a wiring diagram.",
+      "motion": "Fixed connection block revealed for identification only."
+    },
+    {
+      "id": "earth",
+      "name": "Protective earth point",
+      "group": "Connections",
+      "body": "A dedicated bonding point connects exposed conductive parts to the protective system.",
+      "why": "Continuity and fault protection must be assessed under the applicable site procedure.",
+      "motion": "Stationary. No protective-conductor size or test limit is calculated."
+    },
+    {
+      "id": "feet",
+      "name": "Mounting feet",
+      "group": "Structure",
+      "body": "Feet transfer weight and reaction forces into the supporting structure.",
+      "why": "Sound support and alignment help reduce vibration.",
+      "motion": "Stationary; the load path remains visible in the exploded view."
+    }
+  ],
+  "facts": [
+    [
+      "Reference",
+      "ABB M3BP process performance family"
+    ],
+    [
+      "Published construction",
+      "Three-phase squirrel-cage, cast iron"
+    ],
+    [
+      "Cooling reference",
+      "Totally enclosed fan-cooled (IC411)"
+    ],
+    [
+      "Ratings and connection",
+      "Use the exact motor nameplate"
+    ]
+  ],
+  "inputs": [
+    {
+      "key": "frequency",
+      "label": "Supply frequency",
+      "unit": "Hz",
+      "min": 25,
+      "max": 60,
+      "step": 1,
+      "value": 50,
+      "type": "range"
+    },
+    {
+      "key": "poles",
+      "label": "Total magnetic poles",
+      "options": [
+        [
+          2,
+          "2 poles"
+        ],
+        [
+          4,
+          "4 poles"
+        ],
+        [
+          6,
+          "6 poles"
+        ],
+        [
+          8,
+          "8 poles"
+        ]
+      ],
+      "value": 4,
+      "type": "select"
+    },
+    {
+      "key": "slip",
+      "label": "Selected steady slip",
+      "unit": "%",
+      "min": 1,
+      "max": 10,
+      "step": 0.5,
+      "value": 4,
+      "type": "range"
+    },
+    {
+      "key": "airgap",
+      "label": "Assumed air-gap power",
+      "unit": "W",
+      "min": 100,
+      "max": 5000,
+      "step": 100,
+      "value": 1000,
+      "type": "range"
+    },
+    {
+      "key": "sequence",
+      "label": "Virtual phase sequence",
+      "options": [
+        [
+          "ABC",
+          "ABC — forward"
+        ],
+        [
+          "ACB",
+          "ACB — reverse"
+        ]
+      ],
+      "value": "ABC",
+      "type": "select"
+    },
+    {
+      "key": "supply",
+      "label": "Virtual protection scenario",
+      "options": [
+        [
+          "healthy",
+          "Three phases available"
+        ],
+        [
+          "lost",
+          "Phase-loss protection trips"
+        ]
+      ],
+      "value": "healthy",
+      "type": "select"
+    }
+  ],
+  "equations": [
+    "nₛ = 120 f / p; nᵣ = nₛ(1 − s)",
+    "fᵣ = s f",
+    "Pcu,rotor = s Pgap; Pconverted = (1 − s) Pgap"
+  ],
+  "variables": "nₛ and nᵣ are field and rotor speeds (rpm); f is supply frequency (Hz); p is total poles; s is fractional slip (UI percent divided by 100); fᵣ is rotor current frequency (Hz). Pgap, Pcu,rotor and Pconverted are air-gap input, rotor copper loss and converted mechanical power, all in watts.",
+  "assumptions": "Balanced sinusoidal steady-state motoring. Slip and air-gap power are assumed inputs; no load/torque/current characteristic is predicted. Converted power is before friction, windage and other mechanical losses, so it is not nameplate shaft output. Phase-loss stopping is an illustrative protection interlock, not a prediction of every unprotected motor.",
+  "checks": [
+    {
+      "part": "cowl",
+      "title": "Inspect the fan guard",
+      "body": "Look for damage and restricted cooling passages. A running shaft does not prove adequate cooling."
+    },
+    {
+      "part": "feet",
+      "title": "Observe the mounting",
+      "body": "Notice a secure-looking base; a visual model cannot establish bolt torque or alignment."
+    },
+    {
+      "part": "terminal-box",
+      "title": "Recognise connection-area damage",
+      "body": "Observe the marked terminal-box area. Do not open or repair real terminals from this exercise.",
+      "finding": "Heat staining is shown on the terminal-box cover. Keep the motor out of use and report it."
+    }
+  ],
+  "quiz": {
+    "question": "What sustains rotor induction during normal motoring?",
+    "answers": [
+      "A rotor locked exactly to field speed",
+      "Relative motion between field and cage",
+      "The terminal box rotating"
+    ],
+    "correct": 1,
+    "explanation": "Slip gives the rotor conductors a changing field. At zero slip, the ideal cage has no induced rotor EMF and no induction torque."
+  },
+  "sources": [
+    {
+      "title": "ABB · low-voltage motor manual",
+      "url": "https://motorswechat.abb.com.cn/motor/upload/manual/M3BP_M3AA_%E8%AF%B4%E6%98%8E%E4%B9%A6-202206.pdf"
+    },
+    {
+      "title": "Nidec · induction speed and slip",
+      "url": "https://www.nidec.com/en/products/small-precision-motors/contents/technology/motor/basic/00027/"
+    },
+    {
+      "title": "DOE · electrical science, AC machines",
+      "url": "https://www.energy.gov/sites/default/files/2026-04/DOE-HDBK-1011-92_VOL4.pdf"
+    },
+    {
+      "title": "ABB · process performance construction",
+      "url": "https://library.e.abb.com/public/78fcb6312ebb425ca254e1d68243aea6/ACH580_Catalog_RevG.pdf"
+    }
+  ],
+  "checklists": [
+    {
+      "id": "motor-3ph-1",
+      "title": "Enclosure, cooling and terminal box",
+      "summary": "The first things seen on a walk-round: the fan guard, the mounting and the terminal-box area.",
+      "checks": [
+        {
+          "part": "cowl",
+          "title": "Inspect the fan guard",
+          "body": "Look for damage and restricted cooling passages. A running shaft does not prove adequate cooling."
+        },
+        {
+          "part": "feet",
+          "title": "Observe the mounting",
+          "body": "Notice a secure-looking base; a visual model cannot establish bolt torque or alignment."
+        },
+        {
+          "part": "terminal-box",
+          "title": "Recognise connection-area damage",
+          "body": "Observe the marked terminal-box area. Do not open or repair real terminals from this exercise.",
+          "finding": "Heat staining is shown on the terminal-box cover. Keep the motor out of use and report it."
+        }
+      ]
+    },
+    {
+      "id": "motor-3ph-2",
+      "title": "Shaft, bearings and drive end",
+      "summary": "The rotating parts that carry the load: the shaft, its key and both bearing areas.",
+      "checks": [
+        {
+          "part": "shaft",
+          "title": "Observe the shaft and key",
+          "body": "Identify the shaft extension and key, and the guard that must cover it when coupled. Alignment and balance cannot be seen in a picture."
+        },
+        {
+          "part": "nde-bearing",
+          "title": "Identify the non-drive-end bearing area",
+          "body": "Note where heat, noise or grease leakage would be looked for on real equipment. Appearance alone does not prove a bearing is sound."
+        },
+        {
+          "part": "de-bearing",
+          "title": "Recognise a bearing concern",
+          "body": "Observe the marked drive-end bearing area.",
+          "finding": "The amber marker represents an overheated-looking drive-end bearing area with discoloured paint. Keep the motor out of use and report it for competent assessment."
+        }
+      ]
+    },
+    {
+      "id": "motor-3ph-3",
+      "title": "Earth, terminal board and windings",
+      "summary": "The electrical side, observed with the supply isolated, and why insulation is tested rather than judged by eye.",
+      "checks": [
+        {
+          "part": "earth",
+          "title": "Observe the protective earth point",
+          "body": "Identify the earth connection and why it must be present and visibly secure. A model cannot verify continuity."
+        },
+        {
+          "part": "terminal-board",
+          "title": "Observe the terminal board links",
+          "body": "Identify the link arrangement and that it must match the supply and the nameplate. Do not change links from this exercise."
+        },
+        {
+          "part": "windings",
+          "title": "Recognise a winding concern",
+          "body": "Observe the marked winding in the opened teaching model.",
+          "finding": "The amber marker represents darkened winding insulation. A real winding is judged by insulation testing by a competent person, never by eye. Keep the motor out of use and report it."
+        }
+      ]
+    }
+  ],
+  "department": "hard",
+  "category": "Motors · Induction",
+  "route": "#/hard-services/equipment/motor-3ph",
+  "maintenanceRoute": "#/hard-services/maintenance/motor-3ph",
+  "faults": [
+    {
+      "id": "cowl-0-0",
+      "label": "Inspect the fan guard",
+      "parts": [
+        "cowl"
+      ],
+      "cause": "Look for damage and restricted cooling passages. A running shaft does not prove adequate cooling.",
+      "check": "Look for damage and restricted cooling passages. A running shaft does not prove adequate cooling. Check with the machine switched off and isolated from power."
+    },
+    {
+      "id": "feet-0-1",
+      "label": "Observe the mounting",
+      "parts": [
+        "feet"
+      ],
+      "cause": "Notice a secure-looking base; a visual model cannot establish bolt torque or alignment.",
+      "check": "Notice a secure-looking base; a visual model cannot establish bolt torque or alignment. Check with the machine switched off and isolated from power."
+    },
+    {
+      "id": "terminal-box-0-2",
+      "label": "Recognise connection-area damage",
+      "parts": [
+        "terminal-box"
+      ],
+      "cause": "Heat staining is shown on the terminal-box cover. Keep the motor out of use and report it.",
+      "check": "Observe the marked terminal-box area. Do not open or repair real terminals from this exercise. Check with the machine switched off and isolated from power."
+    },
+    {
+      "id": "shaft-1-3",
+      "label": "Observe the shaft and key",
+      "parts": [
+        "shaft"
+      ],
+      "cause": "Identify the shaft extension and key, and the guard that must cover it when coupled. Alignment and balance cannot be seen in a picture.",
+      "check": "Identify the shaft extension and key, and the guard that must cover it when coupled. Alignment and balance cannot be seen in a picture. Check with the machine switched off and isolated from power."
+    },
+    {
+      "id": "nde-bearing-1-4",
+      "label": "Identify the non-drive-end bearing area",
+      "parts": [
+        "nde-bearing"
+      ],
+      "cause": "Note where heat, noise or grease leakage would be looked for on real equipment. Appearance alone does not prove a bearing is sound.",
+      "check": "Note where heat, noise or grease leakage would be looked for on real equipment. Appearance alone does not prove a bearing is sound. Check with the machine switched off and isolated from power."
+    },
+    {
+      "id": "de-bearing-1-5",
+      "label": "Recognise a bearing concern",
+      "parts": [
+        "de-bearing"
+      ],
+      "cause": "The amber marker represents an overheated-looking drive-end bearing area with discoloured paint. Keep the motor out of use and report it for competent assessment.",
+      "check": "Observe the marked drive-end bearing area. Check with the machine switched off and isolated from power."
+    },
+    {
+      "id": "earth-2-6",
+      "label": "Observe the protective earth point",
+      "parts": [
+        "earth"
+      ],
+      "cause": "Identify the earth connection and why it must be present and visibly secure. A model cannot verify continuity.",
+      "check": "Identify the earth connection and why it must be present and visibly secure. A model cannot verify continuity. Check with the machine switched off and isolated from power."
+    },
+    {
+      "id": "terminal-board-2-7",
+      "label": "Observe the terminal board links",
+      "parts": [
+        "terminal-board"
+      ],
+      "cause": "Identify the link arrangement and that it must match the supply and the nameplate. Do not change links from this exercise.",
+      "check": "Identify the link arrangement and that it must match the supply and the nameplate. Do not change links from this exercise. Check with the machine switched off and isolated from power."
+    },
+    {
+      "id": "windings-2-8",
+      "label": "Recognise a winding concern",
+      "parts": [
+        "windings"
+      ],
+      "cause": "The amber marker represents darkened winding insulation. A real winding is judged by insulation testing by a competent person, never by eye. Keep the motor out of use and report it.",
+      "check": "Observe the marked winding in the opened teaching model. Check with the machine switched off and isolated from power."
+    }
+  ]
+}

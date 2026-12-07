@@ -1,0 +1,160 @@
+{
+  "departments": [
+    {
+      "id": "soft-services",
+      "label": "Soft Services",
+      "route": "#/soft-services",
+      "children": [
+        {
+          "id": "equipment",
+          "label": "Equipment",
+          "children": [
+            {
+              "id": "vacuum-cleaner",
+              "label": "Vacuum Cleaner",
+              "children": [
+                {
+                  "id": "dry",
+                  "label": "Dry",
+                  "children": [
+                    {
+                      "id": "cleantech",
+                      "label": "CleanTech",
+                      "children": [
+                        {
+                          "id": "junior-103",
+                          "label": "Junior 103",
+                          "route": "#/soft-services/equipment/junior-103",
+                          "machineId": "junior-103"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "wet",
+                  "label": "Wet",
+                  "children": [
+                    {
+                      "id": "cleantech",
+                      "label": "CleanTech",
+                      "children": [
+                        {
+                          "id": "junior-429",
+                          "label": "Junior 429",
+                          "route": "#/soft-services/equipment/junior-429",
+                          "machineId": "junior-429"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "scrubber-dryers",
+              "label": "Scrubber Dryers",
+              "children": [
+                {
+                  "id": "lavor",
+                  "label": "Lavor",
+                  "children": [
+                    {
+                      "id": "hyper-2000b",
+                      "label": "HYPER 2000B",
+                      "route": "#/soft-services/equipment/hyper-2000b",
+                      "machineId": "hyper-2000b"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "maintenance-checklist",
+          "label": "Maintenance Checklist",
+          "route": "#/soft-services/maintenance"
+        }
+      ]
+    },
+    {
+      "id": "hard-services",
+      "label": "Hard Services",
+      "route": "#/hard-services",
+      "children": [
+        {
+          "id": "equipment",
+          "label": "Equipment",
+          "children": [
+            {
+              "id": "motors",
+              "label": "Motors",
+              "children": [
+                {
+                  "id": "induction",
+                  "label": "Induction",
+                  "children": [
+                    {
+                      "id": "1-phase",
+                      "label": "1 Phase",
+                      "route": "#/hard-services/equipment/motor-1ph",
+                      "machineId": "motor-1ph"
+                    },
+                    {
+                      "id": "3-phase",
+                      "label": "3 Phase",
+                      "route": "#/hard-services/equipment/motor-3ph",
+                      "machineId": "motor-3ph"
+                    }
+                  ]
+                },
+                {
+                  "id": "alternator",
+                  "label": "Alternator",
+                  "route": "#/hard-services/equipment/alternator",
+                  "machineId": "alternator"
+                }
+              ]
+            },
+            {
+              "id": "instruments",
+              "label": "Instruments",
+              "children": [
+                {
+                  "id": "megger",
+                  "label": "Megger",
+                  "route": "#/hard-services/equipment/megger",
+                  "machineId": "megger"
+                },
+                {
+                  "id": "multimeter",
+                  "label": "Multimeter",
+                  "route": "#/hard-services/equipment/multimeter",
+                  "machineId": "multimeter"
+                }
+              ]
+            },
+            {
+              "id": "hvac",
+              "label": "HVAC",
+              "children": [
+                {
+                  "id": "cascade",
+                  "label": "Cascade",
+                  "route": "#/hard-services/equipment/cascade",
+                  "machineId": "cascade"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "maintenance-checklist",
+          "label": "Maintenance Checklist",
+          "route": "#/hard-services/maintenance"
+        }
+      ]
+    }
+  ]
+}

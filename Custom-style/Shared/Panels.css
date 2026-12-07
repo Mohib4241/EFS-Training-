@@ -1,0 +1,78 @@
+/* Experiment, chart and quiz panels shared by the Hard Services machines. */
+.experiment-panel, .quiz-panel { display: grid; gap: 16px; padding: 16px; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); color: var(--ink); }
+.experiment-panel h3 { margin: 0; font: 600 16px var(--font-display); }
+
+.ep-controls { display: grid; gap: 14px; }
+.ep-field { display: grid; gap: 6px; }
+.ep-field > label { font-weight: 600; font-size: 15px; }
+.ep-field select, .ep-number { min-height: 44px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); color: var(--ink); font: 15px var(--font-body); }
+.ep-range-row { display: grid; grid-template-columns: minmax(0, 1fr) 96px; align-items: center; gap: 12px; }
+.ep-range-row input[type='range'] { width: 100%; min-height: 44px; accent-color: var(--teal); }
+.ep-number { font-family: var(--font-mono); }
+.ep-limits { color: var(--muted); font-size: 13px; }
+.ep-check { display: flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 600; cursor: pointer; }
+.ep-check input { width: 22px; height: 22px; accent-color: var(--teal); }
+.ep-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.ep-message { margin: 0; color: var(--ink-soft); font-size: 14px; min-height: 1.2em; }
+
+.ep-readouts { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin: 0; }
+.ep-readout { padding: 10px 12px; background: var(--paper); border-radius: 10px; border: 1px solid var(--line); }
+.ep-readout dt { color: var(--muted); font-size: 13px; }
+.ep-readout dd { margin: 2px 0 0; }
+.ep-readout strong { font: 600 22px var(--font-display); }
+.ep-readout small { color: var(--ink-soft); }
+.ep-readout .ep-note { display: block; font-size: 12px; }
+.ep-empty { color: var(--muted); margin: 0; }
+.ep-teaching-note { margin: 0; padding: 8px 12px; border-left: 4px solid var(--orange); background: var(--paper); font-size: 14px; }
+.ep-details { border-top: 1px solid var(--line); padding-top: 8px; }
+.ep-details summary { cursor: pointer; font-weight: 600; min-height: 32px; }
+.ep-equations { list-style: none; margin: 8px 0; padding: 0; display: grid; gap: 6px; }
+.ep-equations code { display: block; padding: 6px 10px; background: var(--paper); border-radius: 8px; font: 14px var(--font-mono); overflow-wrap: anywhere; }
+.ep-variables, .ep-assumptions { color: var(--ink-soft); font-size: 14px; line-height: 1.5; }
+
+.experiment-chart { margin: 0; display: grid; gap: 8px; }
+.chart-svg { width: 100%; height: auto; max-height: 320px; font-family: var(--font-body); }
+.chart-grid { stroke: var(--line); stroke-width: 1; }
+.chart-axis { stroke: var(--ink-soft); stroke-width: 1.5; }
+.chart-tick { fill: var(--muted); font-size: 11px; }
+.chart-axis-label { fill: var(--ink-soft); font-size: 12px; }
+.chart-line { stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+.chart-line.chart-series-0 { stroke: var(--teal); }
+.chart-line.chart-series-1 { stroke: var(--orange); stroke-dasharray: 7 4; }
+.chart-line.chart-series-2 { stroke: var(--teal-deep); stroke-dasharray: 2 4; }
+.chart-bar.chart-series-0 { fill: var(--mint); }
+.chart-bar.chart-series-1 { fill: var(--orange); }
+.chart-bar.chart-series-2 { fill: var(--teal-deep); }
+.chart-bar.is-marked { stroke: var(--ink); stroke-width: 2; }
+.chart-marker { fill: var(--orange); stroke: var(--ink); stroke-width: 2; }
+.chart-marker-line { stroke: var(--orange); stroke-width: 1.5; stroke-dasharray: 3 3; }
+.chart-marker-label { fill: var(--ink); font-size: 12px; font-weight: 600; }
+.chart-legend { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; }
+.chart-legend li { padding-left: 22px; position: relative; }
+.chart-legend li::before { content: ''; position: absolute; left: 0; top: 50%; width: 16px; border-top: 3px solid var(--teal); }
+.chart-legend li.chart-series-1::before { border-top: 3px dashed var(--orange); }
+.chart-legend li.chart-series-2::before { border-top: 3px dotted var(--teal-deep); }
+.chart-data summary { cursor: pointer; font-weight: 600; font-size: 14px; min-height: 32px; }
+.chart-data table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.chart-data caption { text-align: left; color: var(--muted); padding: 4px 0; }
+.chart-data th, .chart-data td { padding: 4px 8px; border-bottom: 1px solid var(--line); text-align: left; }
+.chart-empty { color: var(--muted); margin: 0; }
+
+.quiz-set { margin: 0; padding: 0; border: 0; display: grid; gap: 8px; min-width: 0; }
+.quiz-set legend { padding: 0; margin-bottom: 8px; font: 600 17px var(--font-display); }
+.quiz-option { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); cursor: pointer; }
+.quiz-option input { width: 20px; height: 20px; accent-color: var(--teal); flex: none; }
+.quiz-option.is-right { border-color: var(--teal); background: #e3f3ee; }
+.quiz-option.is-wrong { border-color: var(--danger); background: #f9e6e1; }
+.quiz-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.quiz-feedback { margin: 0; min-height: 1.2em; font-size: 15px; line-height: 1.5; }
+.quiz-feedback.is-right { color: var(--teal-deep); }
+.quiz-feedback.is-wrong { color: var(--danger); }
+
+@media (max-width: 520px) {
+  .ep-range-row { grid-template-columns: minmax(0, 1fr) 84px; }
+  .ep-readouts { grid-template-columns: 1fr 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .experiment-panel *, .quiz-panel *, .experiment-chart * { transition: none !important; animation: none !important; }
+}

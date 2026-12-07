@@ -1,0 +1,221 @@
+{
+  "machineId": "megger",
+  "tasks": [
+    {
+      "id": "megger-1",
+      "kind": "inspection",
+      "rule": "hard-inspection",
+      "title": "Case, sockets and leads",
+      "summary": "The first things checked before a tester is used: the case, the sockets and the leads.",
+      "isolate": {
+        "title": "Isolate before observing",
+        "body": "Identify the energy sources, stop and isolate the virtual equipment. On real plant, use the authorised task-specific isolation and verification procedure.",
+        "buttonLabel": "Isolate virtual equipment",
+        "note": "Virtual isolation recorded. Identify the first highlighted part."
+      },
+      "checks": [
+        {
+          "part": "case",
+          "title": "Observe the enclosure",
+          "body": "Check the schematic case and labels; appearance alone cannot verify protection."
+        },
+        {
+          "part": "terminals",
+          "title": "Observe the sockets",
+          "body": "Identify clean, undamaged-looking socket areas without touching real conductors."
+        },
+        {
+          "part": "leads",
+          "title": "Recognise lead damage",
+          "body": "Look at the marked lead.",
+          "finding": "The amber mark represents damaged lead insulation. Remove the tester and lead set from use and report the concern."
+        }
+      ],
+      "report": {
+        "title": "Recognise and report the concern",
+        "body": "The amber mark represents damaged lead insulation. Remove the tester and lead set from use and report the concern.",
+        "options": [
+          {
+            "id": "report",
+            "label": "Remove from use & report",
+            "hint": "Keep it out of use until a competent person assesses it",
+            "action": {
+              "type": "report",
+              "choice": "report"
+            }
+          },
+          {
+            "id": "clear",
+            "label": "No concern · return to use",
+            "hint": "Put it back into use",
+            "action": {
+              "type": "report",
+              "choice": "clear"
+            }
+          }
+        ],
+        "doneTitle": "Concern recognised and reported.",
+        "doneBody": "The virtual observation sequence is complete. It does not establish real equipment condition. This is not a maintenance certificate."
+      },
+      "limits": "A visual, power-isolated observation exercise on a teaching model. It shows what to look at and why. It never allows opening, testing, tightening or repairing real equipment, and it carries no measured limits, torques or intervals: those come from the exact manual and site procedure.",
+      "sources": [
+        {
+          "title": "Megger · MIT400/2 family and documents",
+          "url": "https://www.megger.com/en-ca/products/mit400/2-series"
+        },
+        {
+          "title": "Megger · MIT400/2 user guide",
+          "url": "https://www.megger.com/sites/g/files/utfabz201/files/acquiadam/2024-11/MIT4002--MIT4202--MIT4302--MIT4802--MIT2500_UG_en.pdf"
+        },
+        {
+          "title": "Megger · MIT400/2 data sheet",
+          "url": "https://www.megger.com/sites/g/files/utfabz201/files/acquiadam_assets/2022-06/MIT4002_DS_en.pdf"
+        }
+      ]
+    },
+    {
+      "id": "megger-2",
+      "kind": "inspection",
+      "rule": "hard-inspection",
+      "title": "Display, selector and test control",
+      "summary": "The controls a tester is trusted through: can it be read, set correctly and operated without force?",
+      "isolate": {
+        "title": "Isolate before observing",
+        "body": "Identify the energy sources, stop and isolate the virtual equipment. On real plant, use the authorised task-specific isolation and verification procedure.",
+        "buttonLabel": "Isolate virtual equipment",
+        "note": "Virtual isolation recorded. Identify the first highlighted part."
+      },
+      "checks": [
+        {
+          "part": "screen",
+          "title": "Observe the display",
+          "body": "Identify the display and why an unreadable or cracked display means the result cannot be trusted."
+        },
+        {
+          "part": "dial",
+          "title": "Observe the function and voltage selector",
+          "body": "Check the selector sits firmly in a position and that the chosen test matches the item and the manual. The model cannot show the real range."
+        },
+        {
+          "part": "test-key",
+          "title": "Recognise a test-control concern",
+          "body": "Observe the marked test control.",
+          "finding": "The amber marker represents a test control that sticks. Remove the tester from use and report it; never force a control."
+        }
+      ],
+      "report": {
+        "title": "Recognise and report the concern",
+        "body": "The amber marker represents a test control that sticks. Remove the tester from use and report it; never force a control.",
+        "options": [
+          {
+            "id": "report",
+            "label": "Remove from use & report",
+            "hint": "Keep it out of use until a competent person assesses it",
+            "action": {
+              "type": "report",
+              "choice": "report"
+            }
+          },
+          {
+            "id": "clear",
+            "label": "No concern · return to use",
+            "hint": "Put it back into use",
+            "action": {
+              "type": "report",
+              "choice": "clear"
+            }
+          }
+        ],
+        "doneTitle": "Concern recognised and reported.",
+        "doneBody": "The virtual observation sequence is complete. It does not establish real equipment condition. This is not a maintenance certificate."
+      },
+      "limits": "A visual, power-isolated observation exercise on a teaching model. It shows what to look at and why. It never allows opening, testing, tightening or repairing real equipment, and it carries no measured limits, torques or intervals: those come from the exact manual and site procedure.",
+      "sources": [
+        {
+          "title": "Megger · MIT400/2 family and documents",
+          "url": "https://www.megger.com/en-ca/products/mit400/2-series"
+        },
+        {
+          "title": "Megger · MIT400/2 user guide",
+          "url": "https://www.megger.com/sites/g/files/utfabz201/files/acquiadam/2024-11/MIT4002--MIT4202--MIT4302--MIT4802--MIT2500_UG_en.pdf"
+        },
+        {
+          "title": "Megger · MIT400/2 data sheet",
+          "url": "https://www.megger.com/sites/g/files/utfabz201/files/acquiadam_assets/2022-06/MIT4002_DS_en.pdf"
+        }
+      ]
+    },
+    {
+      "id": "megger-3",
+      "kind": "inspection",
+      "rule": "hard-inspection",
+      "title": "Battery, discharge path and rear cover",
+      "summary": "What is inside the case: the supply, the path that lets test energy decay, and the cover that keeps it closed.",
+      "isolate": {
+        "title": "Isolate before observing",
+        "body": "Identify the energy sources, stop and isolate the virtual equipment. On real plant, use the authorised task-specific isolation and verification procedure.",
+        "buttonLabel": "Isolate virtual equipment",
+        "note": "Virtual isolation recorded. Identify the first highlighted part."
+      },
+      "checks": [
+        {
+          "part": "battery",
+          "title": "Observe the battery area",
+          "body": "Identify the battery supply and that the cover must be in place. A model cannot show charge or battery condition."
+        },
+        {
+          "part": "discharge",
+          "title": "Review the discharge path",
+          "body": "Identify the block that lets stored test energy decay after a test, and why the leads stay connected until the item is shown to be discharged, as the manual describes."
+        },
+        {
+          "part": "back",
+          "title": "Recognise a rear-cover concern",
+          "body": "Observe the marked rear cover.",
+          "finding": "The amber marker represents a cracked or missing rear cover that exposes the internal blocks. Remove the tester from use and report it."
+        }
+      ],
+      "report": {
+        "title": "Recognise and report the concern",
+        "body": "The amber marker represents a cracked or missing rear cover that exposes the internal blocks. Remove the tester from use and report it.",
+        "options": [
+          {
+            "id": "report",
+            "label": "Remove from use & report",
+            "hint": "Keep it out of use until a competent person assesses it",
+            "action": {
+              "type": "report",
+              "choice": "report"
+            }
+          },
+          {
+            "id": "clear",
+            "label": "No concern · return to use",
+            "hint": "Put it back into use",
+            "action": {
+              "type": "report",
+              "choice": "clear"
+            }
+          }
+        ],
+        "doneTitle": "Concern recognised and reported.",
+        "doneBody": "The virtual observation sequence is complete. It does not establish real equipment condition. This is not a maintenance certificate."
+      },
+      "limits": "A visual, power-isolated observation exercise on a teaching model. It shows what to look at and why. It never allows opening, testing, tightening or repairing real equipment, and it carries no measured limits, torques or intervals: those come from the exact manual and site procedure.",
+      "sources": [
+        {
+          "title": "Megger · MIT400/2 family and documents",
+          "url": "https://www.megger.com/en-ca/products/mit400/2-series"
+        },
+        {
+          "title": "Megger · MIT400/2 user guide",
+          "url": "https://www.megger.com/sites/g/files/utfabz201/files/acquiadam/2024-11/MIT4002--MIT4202--MIT4302--MIT4802--MIT2500_UG_en.pdf"
+        },
+        {
+          "title": "Megger · MIT400/2 data sheet",
+          "url": "https://www.megger.com/sites/g/files/utfabz201/files/acquiadam_assets/2022-06/MIT4002_DS_en.pdf"
+        }
+      ]
+    }
+  ]
+}

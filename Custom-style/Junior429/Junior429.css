@@ -1,0 +1,50 @@
+/* Junior429: styles for this machine only. Shared layout, parts list, teardown and dock styles live in Shared/Machine.css. */
+/* tooltips on the buttons are placed inside the shell */
+.machine-shell { position: relative; }
+.j429-canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; outline-offset: -3px; }
+.j429-canvas:active { cursor: grabbing; }
+.j429-loading { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; padding: 24px; text-align: center; color: var(--white); font: 500 16px var(--font-body); pointer-events: none; }
+.j429-loading[role='alert'] { pointer-events: auto; }
+
+/* the three small camera buttons on the model */
+.j429-camera { position: absolute; right: 10px; bottom: 10px; display: flex; gap: 6px; z-index: 3; }
+.j429-camera-button { min-width: 44px; min-height: 44px; padding: 0 12px; border: 1px solid rgba(255, 255, 255, .35); border-radius: 999px; background: rgba(12, 47, 51, .72); color: var(--white); font: 600 17px var(--font-body); cursor: pointer; }
+.j429-camera-button:hover { background: rgba(8, 126, 131, .9); }
+
+/* the card that names the part under the pointer */
+.j429-hover { position: absolute; z-index: 4; display: grid; gap: 2px; max-width: 240px; padding: 8px 12px; border-radius: 10px; background: var(--white); color: var(--ink); box-shadow: var(--shadow); font: 400 13px/1.35 var(--font-body); pointer-events: none; }
+.j429-hover strong { font: 600 14px var(--font-body); color: var(--teal-deep); }
+
+/* part names written on the model */
+.j429-labels { position: absolute; inset: 0; z-index: 2; overflow: hidden; pointer-events: none; }
+.j429-label { position: absolute; left: 0; top: 0; margin: -9px 0 0 6px; padding: 1px 7px; border-radius: 999px; background: rgba(255, 255, 255, .9); color: var(--ink); font: 500 12px var(--font-body); white-space: nowrap; box-shadow: 0 1px 4px rgba(8, 40, 44, .3); }
+
+/* controls inside Parts & controls */
+.j429-controls { display: grid; gap: 8px; margin-bottom: 12px; min-width: 0; }
+.j429-section { border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); }
+.j429-section > summary { display: flex; align-items: center; min-height: 44px; padding: 0 14px; font: 600 15px var(--font-body); color: var(--ink); cursor: pointer; }
+.j429-section-body { display: grid; gap: 10px; padding: 4px 14px 14px; min-width: 0; }
+.j429-group, .j429-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.j429-group[hidden] { display: none; }
+.j429-choice[aria-pressed='true'], .j429-toggle[aria-pressed='true'] { background: var(--teal); border-color: var(--teal); color: var(--white); }
+.j429-note { margin: 0; color: var(--ink-soft); font-size: 14px; line-height: 1.45; }
+.j429-safety { padding: 8px 12px; border-left: 3px solid var(--orange); background: var(--paper); border-radius: 0 10px 10px 0; }
+.j429-progress { margin: 0; font: 500 13px var(--font-mono); color: var(--ink-soft); }
+.j429-progress.is-complete { color: var(--teal-deep); }
+.j429-badge { padding: 4px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--paper); font: 500 12px var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); }
+.j429-badge.is-running { background: var(--teal); border-color: var(--teal); color: var(--white); }
+.j429-inside[aria-pressed='true'] { background: var(--teal); border-color: var(--teal); color: var(--white); }
+
+/* facts dialog */
+.j429-specs { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; margin: 0 0 10px; }
+.j429-specs dt { color: var(--muted); font-size: 13px; }
+.j429-specs dd { margin: 0; }
+.j429-sources { margin: 8px 0 0; padding-left: 18px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .j429-canvas, .j429-camera-button { transition: none; }
+}
+@media (max-width: 768px) {
+  .j429-camera { right: 8px; bottom: 8px; }
+  .j429-hover { display: none; }
+}

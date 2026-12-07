@@ -1,0 +1,233 @@
+{
+  "machineId": "motor-3ph",
+  "tasks": [
+    {
+      "id": "motor-3ph-1",
+      "kind": "inspection",
+      "rule": "hard-inspection",
+      "title": "Enclosure, cooling and terminal box",
+      "summary": "The first things seen on a walk-round: the fan guard, the mounting and the terminal-box area.",
+      "isolate": {
+        "title": "Isolate before observing",
+        "body": "Identify the energy sources, stop and isolate the virtual equipment. On real plant, use the authorised task-specific isolation and verification procedure.",
+        "buttonLabel": "Isolate virtual equipment",
+        "note": "Virtual isolation recorded. Identify the first highlighted part."
+      },
+      "checks": [
+        {
+          "part": "cowl",
+          "title": "Inspect the fan guard",
+          "body": "Look for damage and restricted cooling passages. A running shaft does not prove adequate cooling."
+        },
+        {
+          "part": "feet",
+          "title": "Observe the mounting",
+          "body": "Notice a secure-looking base; a visual model cannot establish bolt torque or alignment."
+        },
+        {
+          "part": "terminal-box",
+          "title": "Recognise connection-area damage",
+          "body": "Observe the marked terminal-box area. Do not open or repair real terminals from this exercise.",
+          "finding": "Heat staining is shown on the terminal-box cover. Keep the motor out of use and report it."
+        }
+      ],
+      "report": {
+        "title": "Recognise and report the concern",
+        "body": "Heat staining is shown on the terminal-box cover. Keep the motor out of use and report it.",
+        "options": [
+          {
+            "id": "report",
+            "label": "Remove from use & report",
+            "hint": "Keep it out of use until a competent person assesses it",
+            "action": {
+              "type": "report",
+              "choice": "report"
+            }
+          },
+          {
+            "id": "clear",
+            "label": "No concern · return to use",
+            "hint": "Put it back into use",
+            "action": {
+              "type": "report",
+              "choice": "clear"
+            }
+          }
+        ],
+        "doneTitle": "Concern recognised and reported.",
+        "doneBody": "The virtual observation sequence is complete. It does not establish real equipment condition. This is not a maintenance certificate."
+      },
+      "limits": "A visual, power-isolated observation exercise on a teaching model. It shows what to look at and why. It never allows opening, testing, tightening or repairing real equipment, and it carries no measured limits, torques or intervals: those come from the exact manual and site procedure.",
+      "sources": [
+        {
+          "title": "ABB · low-voltage motor manual",
+          "url": "https://motorswechat.abb.com.cn/motor/upload/manual/M3BP_M3AA_%E8%AF%B4%E6%98%8E%E4%B9%A6-202206.pdf"
+        },
+        {
+          "title": "Nidec · induction speed and slip",
+          "url": "https://www.nidec.com/en/products/small-precision-motors/contents/technology/motor/basic/00027/"
+        },
+        {
+          "title": "DOE · electrical science, AC machines",
+          "url": "https://www.energy.gov/sites/default/files/2026-04/DOE-HDBK-1011-92_VOL4.pdf"
+        },
+        {
+          "title": "ABB · process performance construction",
+          "url": "https://library.e.abb.com/public/78fcb6312ebb425ca254e1d68243aea6/ACH580_Catalog_RevG.pdf"
+        }
+      ]
+    },
+    {
+      "id": "motor-3ph-2",
+      "kind": "inspection",
+      "rule": "hard-inspection",
+      "title": "Shaft, bearings and drive end",
+      "summary": "The rotating parts that carry the load: the shaft, its key and both bearing areas.",
+      "isolate": {
+        "title": "Isolate before observing",
+        "body": "Identify the energy sources, stop and isolate the virtual equipment. On real plant, use the authorised task-specific isolation and verification procedure.",
+        "buttonLabel": "Isolate virtual equipment",
+        "note": "Virtual isolation recorded. Identify the first highlighted part."
+      },
+      "checks": [
+        {
+          "part": "shaft",
+          "title": "Observe the shaft and key",
+          "body": "Identify the shaft extension and key, and the guard that must cover it when coupled. Alignment and balance cannot be seen in a picture."
+        },
+        {
+          "part": "nde-bearing",
+          "title": "Identify the non-drive-end bearing area",
+          "body": "Note where heat, noise or grease leakage would be looked for on real equipment. Appearance alone does not prove a bearing is sound."
+        },
+        {
+          "part": "de-bearing",
+          "title": "Recognise a bearing concern",
+          "body": "Observe the marked drive-end bearing area.",
+          "finding": "The amber marker represents an overheated-looking drive-end bearing area with discoloured paint. Keep the motor out of use and report it for competent assessment."
+        }
+      ],
+      "report": {
+        "title": "Recognise and report the concern",
+        "body": "The amber marker represents an overheated-looking drive-end bearing area with discoloured paint. Keep the motor out of use and report it for competent assessment.",
+        "options": [
+          {
+            "id": "report",
+            "label": "Remove from use & report",
+            "hint": "Keep it out of use until a competent person assesses it",
+            "action": {
+              "type": "report",
+              "choice": "report"
+            }
+          },
+          {
+            "id": "clear",
+            "label": "No concern · return to use",
+            "hint": "Put it back into use",
+            "action": {
+              "type": "report",
+              "choice": "clear"
+            }
+          }
+        ],
+        "doneTitle": "Concern recognised and reported.",
+        "doneBody": "The virtual observation sequence is complete. It does not establish real equipment condition. This is not a maintenance certificate."
+      },
+      "limits": "A visual, power-isolated observation exercise on a teaching model. It shows what to look at and why. It never allows opening, testing, tightening or repairing real equipment, and it carries no measured limits, torques or intervals: those come from the exact manual and site procedure.",
+      "sources": [
+        {
+          "title": "ABB · low-voltage motor manual",
+          "url": "https://motorswechat.abb.com.cn/motor/upload/manual/M3BP_M3AA_%E8%AF%B4%E6%98%8E%E4%B9%A6-202206.pdf"
+        },
+        {
+          "title": "Nidec · induction speed and slip",
+          "url": "https://www.nidec.com/en/products/small-precision-motors/contents/technology/motor/basic/00027/"
+        },
+        {
+          "title": "DOE · electrical science, AC machines",
+          "url": "https://www.energy.gov/sites/default/files/2026-04/DOE-HDBK-1011-92_VOL4.pdf"
+        },
+        {
+          "title": "ABB · process performance construction",
+          "url": "https://library.e.abb.com/public/78fcb6312ebb425ca254e1d68243aea6/ACH580_Catalog_RevG.pdf"
+        }
+      ]
+    },
+    {
+      "id": "motor-3ph-3",
+      "kind": "inspection",
+      "rule": "hard-inspection",
+      "title": "Earth, terminal board and windings",
+      "summary": "The electrical side, observed with the supply isolated, and why insulation is tested rather than judged by eye.",
+      "isolate": {
+        "title": "Isolate before observing",
+        "body": "Identify the energy sources, stop and isolate the virtual equipment. On real plant, use the authorised task-specific isolation and verification procedure.",
+        "buttonLabel": "Isolate virtual equipment",
+        "note": "Virtual isolation recorded. Identify the first highlighted part."
+      },
+      "checks": [
+        {
+          "part": "earth",
+          "title": "Observe the protective earth point",
+          "body": "Identify the earth connection and why it must be present and visibly secure. A model cannot verify continuity."
+        },
+        {
+          "part": "terminal-board",
+          "title": "Observe the terminal board links",
+          "body": "Identify the link arrangement and that it must match the supply and the nameplate. Do not change links from this exercise."
+        },
+        {
+          "part": "windings",
+          "title": "Recognise a winding concern",
+          "body": "Observe the marked winding in the opened teaching model.",
+          "finding": "The amber marker represents darkened winding insulation. A real winding is judged by insulation testing by a competent person, never by eye. Keep the motor out of use and report it."
+        }
+      ],
+      "report": {
+        "title": "Recognise and report the concern",
+        "body": "The amber marker represents darkened winding insulation. A real winding is judged by insulation testing by a competent person, never by eye. Keep the motor out of use and report it.",
+        "options": [
+          {
+            "id": "report",
+            "label": "Remove from use & report",
+            "hint": "Keep it out of use until a competent person assesses it",
+            "action": {
+              "type": "report",
+              "choice": "report"
+            }
+          },
+          {
+            "id": "clear",
+            "label": "No concern · return to use",
+            "hint": "Put it back into use",
+            "action": {
+              "type": "report",
+              "choice": "clear"
+            }
+          }
+        ],
+        "doneTitle": "Concern recognised and reported.",
+        "doneBody": "The virtual observation sequence is complete. It does not establish real equipment condition. This is not a maintenance certificate."
+      },
+      "limits": "A visual, power-isolated observation exercise on a teaching model. It shows what to look at and why. It never allows opening, testing, tightening or repairing real equipment, and it carries no measured limits, torques or intervals: those come from the exact manual and site procedure.",
+      "sources": [
+        {
+          "title": "ABB · low-voltage motor manual",
+          "url": "https://motorswechat.abb.com.cn/motor/upload/manual/M3BP_M3AA_%E8%AF%B4%E6%98%8E%E4%B9%A6-202206.pdf"
+        },
+        {
+          "title": "Nidec · induction speed and slip",
+          "url": "https://www.nidec.com/en/products/small-precision-motors/contents/technology/motor/basic/00027/"
+        },
+        {
+          "title": "DOE · electrical science, AC machines",
+          "url": "https://www.energy.gov/sites/default/files/2026-04/DOE-HDBK-1011-92_VOL4.pdf"
+        },
+        {
+          "title": "ABB · process performance construction",
+          "url": "https://library.e.abb.com/public/78fcb6312ebb425ca254e1d68243aea6/ACH580_Catalog_RevG.pdf"
+        }
+      ]
+    }
+  ]
+}

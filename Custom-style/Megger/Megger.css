@@ -1,0 +1,61 @@
+/* Megger: styles for this machine only. Mobile first; the shared shell, parts list and panels have their own sheets. */
+
+/* ---- on the 3D stage ---- */
+.megger-canvas { touch-action: none; cursor: grab; outline-offset: -3px; }
+.megger-canvas:active { cursor: grabbing; }
+.megger-status { position: absolute; left: 12px; top: 12px; z-index: 4; max-width: calc(100% - 24px); padding: 6px 12px; border-radius: 999px; background: rgba(255, 255, 255, .92); border: 1px solid var(--line); color: var(--ink); font: 500 13px var(--font-mono); letter-spacing: .02em; pointer-events: none; }
+.megger-hover { position: absolute; left: 12px; top: 56px; z-index: 4; display: grid; gap: 2px; max-width: min(300px, calc(100% - 24px)); padding: 8px 12px; border-radius: 12px; background: rgba(255, 255, 255, .96); border: 1px solid var(--line); box-shadow: var(--shadow); pointer-events: none; }
+.megger-hover[hidden] { display: none; }
+.megger-hover strong { font: 600 15px var(--font-body); color: var(--ink); }
+.megger-hover span { font-size: 13px; line-height: 1.35; color: var(--ink-soft); }
+
+.megger-view-buttons { position: absolute; right: 12px; bottom: 12px; z-index: 4; display: flex; gap: 6px; }
+.megger-view-buttons[hidden] { display: none; }
+.megger-view-button { min-width: 44px; min-height: 44px; padding: 0 10px; border: 1px solid var(--line); border-radius: 999px; background: rgba(255, 255, 255, .94); color: var(--ink); font: 600 18px var(--font-body); cursor: pointer; }
+.megger-view-button:hover { border-color: var(--teal); color: var(--teal-deep); }
+
+.megger-labels { position: absolute; inset: 0; z-index: 3; overflow: hidden; pointer-events: none; }
+.megger-labels[hidden] { display: none; }
+.megger-label { position: absolute; transform: translate(-50%, -50%); padding: 2px 8px; border-radius: 999px; background: rgba(24, 63, 72, .88); color: var(--white); font: 500 12px var(--font-body); white-space: nowrap; }
+.megger-label[hidden] { display: none; }
+
+.megger-fallback { position: absolute; inset: 0; z-index: 2; display: grid; place-items: center; margin: 0; padding: 24px; text-align: center; background: var(--paper); color: var(--ink-soft); }
+.megger-fallback[hidden] { display: none; }
+
+/* ---- the buttons beside Start ---- */
+.machine-isolate[aria-pressed='true'],
+.machine-connect[aria-pressed='true'],
+.machine-inside[aria-pressed='true'],
+.machine-inspect[aria-pressed='true'] { background: var(--teal); border-color: var(--teal); color: var(--white); }
+
+/* ---- the folded sections in Parts & controls ---- */
+.megger-section { border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); margin-bottom: 8px; }
+.megger-section > summary { min-height: 44px; display: flex; align-items: center; padding: 0 14px; font: 600 16px var(--font-body); color: var(--ink); cursor: pointer; list-style-position: inside; }
+.megger-section[open] > summary { border-bottom: 1px solid var(--line); }
+.megger-section-body { padding: 12px 14px 14px; display: grid; gap: 12px; min-width: 0; }
+.megger-toggles { display: flex; flex-wrap: wrap; gap: 8px; }
+.megger-toggle[aria-pressed='true'] { background: var(--teal); border-color: var(--teal); color: var(--white); }
+.megger-cause { margin: 0; padding: 10px 12px; border-left: 3px solid var(--teal); background: var(--paper); border-radius: 0 10px 10px 0; color: var(--ink-soft); }
+.megger-chart { min-width: 0; }
+.megger-inspect-intro { margin: 0; color: var(--ink-soft); }
+.megger-checklist-select { min-height: 44px; max-width: 100%; padding: 0 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--white); color: var(--ink); font: 500 15px var(--font-body); }
+.megger-checklists[hidden], .megger-inspect-panel[hidden] { display: none; }
+.megger-facts { display: grid; grid-template-columns: max-content 1fr; gap: 4px 12px; margin: 0; }
+.megger-facts dt { font-weight: 600; color: var(--ink); }
+.megger-facts dd { margin: 0; color: var(--ink-soft); }
+.megger-sources { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
+.megger-about p { margin: 0 0 8px; color: var(--ink-soft); }
+.megger-about h4 { margin: 10px 0 4px; font: 600 14px var(--font-body); color: var(--teal-deep); }
+.megger-reset { width: 100%; }
+
+@media (max-width: 768px) {
+  .megger-view-buttons { bottom: auto; top: 12px; right: 12px; flex-direction: column; }
+  .megger-hover { max-width: calc(100% - 84px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .megger-canvas, .megger-view-button { transition: none; }
+}
+
+/* The two charts sit one above the other. */
+.megger-charts { display: grid; gap: 16px; min-width: 0; }

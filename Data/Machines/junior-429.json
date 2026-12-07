@@ -1,0 +1,357 @@
+{
+  "id": "junior-429",
+  "name": "Junior 429",
+  "brand": "CleanTech",
+  "category": "Wet",
+  "intro": "A wet-and-dry vacuum with a larger recovery tank and two bypass motors. Compare the correct purpose of wet and dry accessories.",
+  "parts": [
+    {
+      "id": "overview",
+      "name": "Whole machine",
+      "group": "Overview",
+      "title": "Liquid recovery uses a different setup.",
+      "body": "The Junior 429 is a wet-and-dry canister vacuum. In wet mode the wide rubber tool gathers liquid, the hose carries it to the tank and the separated air continues toward the suction head.",
+      "why": "A dry dust bag and dry filter must not be assumed suitable for liquids. Use the correct wet configuration, collection limit and shutoff procedure in the exact unit manual.",
+      "motion": "Compare Wet pickup and Dry pickup to see the tool and illustrative collection setup change.",
+      "evidence": "Supplier reference with two bypass motors. Internal arrangement, filter fitment and shutoff geometry are conceptual."
+    },
+    {
+      "id": "cover",
+      "name": "Motor-head cover",
+      "group": "Motor head",
+      "title": "A cover protects the working parts.",
+      "body": "The top housing encloses the motor and fan assembly. Its vents allow the intended airflow path.",
+      "why": "A fitted, undamaged housing helps protect the machine. Do not operate with covers removed.",
+      "motion": "In the exploded view, the cover lifts to reveal the motor.",
+      "evidence": "Exterior reconstruction; vent and fastening details are schematic."
+    },
+    {
+      "id": "handle",
+      "name": "Carry handle",
+      "group": "Motor head",
+      "title": "A secure grip for moving the machine.",
+      "body": "The handle is mounted on the motor head. Follow the correct manual for lifting the complete machine.",
+      "why": "An insecure head or damaged handle can make lifting unsafe.",
+      "motion": "The handle separates above the cover in the exploded view.",
+      "evidence": "Visible exterior feature. Fixing details and load capacity are unverified."
+    },
+    {
+      "id": "switch",
+      "name": "Motor switches",
+      "group": "Motor head",
+      "title": "Control the suction head.",
+      "body": "Switches energise the motor system after the machine is correctly assembled and connected. This lesson uses one combined operating control.",
+      "why": "Switch off before unplugging or opening. Do not operate after a liquid shutoff or with an unsuitable filter configuration.",
+      "motion": "The two illustrative rockers change position together.",
+      "evidence": "Switch appearance and placement are conceptual; individual motor control is not simulated."
+    },
+    {
+      "id": "motor",
+      "name": "Two bypass motors",
+      "group": "Motor head",
+      "title": "Two motors drive the suction system.",
+      "body": "The supplier sheet lists two two-stage bypass motors. Their cooling-air route is separate from the collected working airflow.",
+      "why": "Combined electrical input is not the suction available at the nozzle. Liquid must stay out of the motor head.",
+      "motion": "Both schematic rotors turn together in this simplified demonstration; separate motor switching is not modelled.",
+      "evidence": "Two motors are supplier-sourced. Their arrangement, blade geometry and speed are illustrative."
+    },
+    {
+      "id": "fan",
+      "name": "Fan assembly",
+      "group": "Motor head",
+      "title": "The fan drives the air movement.",
+      "body": "The rotating fan creates a pressure difference across the air path. Air enters at the tool and carries loose dirt toward the collector.",
+      "why": "Blocking the air path can reduce flow even while the motor continues turning.",
+      "motion": "Fan blades rotate in the operating cutaway. The animation speed is illustrative.",
+      "evidence": "The supplier describes a two-stage motor. Blade shapes and stage arrangement are conceptual."
+    },
+    {
+      "id": "clips",
+      "name": "Retaining clips",
+      "group": "Collection",
+      "title": "Keep the head secured to the tank.",
+      "body": "The retaining clips hold the head and collection tank together.",
+      "why": "A loose connection can admit unwanted air and reduce pickup at the tool.",
+      "motion": "The clips move away from the housing as the exploded view opens.",
+      "evidence": "Visible exterior fasteners; exact mechanism and seal are unverified."
+    },
+    {
+      "id": "filter",
+      "name": "Caged dry filter",
+      "group": "Collection",
+      "title": "Dry filtration is not wet pickup.",
+      "body": "A white filter sleeve on a rigid cage illustrates the second supplied filter shape. It is shown only in the dry configuration. The photograph alone cannot establish its media, rating or machine compatibility.",
+      "why": "Do not infer that a filter can pick up water from its appearance. Confirm the exact manual and correct filter; dry collection media can become damaged or block when wet.",
+      "motion": "Open Dry pickup to see the cage and sleeve. Wet pickup hides the dry collection media and shows an illustrative float guard. The separate weekly-care exercise uses a confirmed washable-filter scenario; it does not establish this sleeve’s washability.",
+      "evidence": "Geometry based on the second filter reference, without claiming verified Junior 429 fitment or a wet-rated medium. IPC generic wet/dry guidance distinguishes dry filters from wet pickup."
+    },
+    {
+      "id": "collector",
+      "name": "Dry collection bag",
+      "group": "Collection",
+      "title": "A dry bag stays out of wet pickup.",
+      "body": "The optional schematic bag is for the dry teaching configuration only. Wet pickup collects liquid in the tank instead.",
+      "why": "Never assume a paper dust bag can collect water. Confirm the collection setup and waste handling in the correct manual.",
+      "motion": "Visible in Dry pickup, removed in Wet pickup.",
+      "evidence": "Illustrative collection bag; exact availability and fitment for the reference unit are unverified."
+    },
+    {
+      "id": "tank",
+      "name": "Collection tank",
+      "group": "Collection",
+      "title": "Recover liquid in a collection tank.",
+      "body": "The supplier lists a 62 L tank. This is gross catalogue volume, not a permitted liquid fill target.",
+      "why": "Keep the machine upright. Stop at the correct limit or shutoff indication and empty according to the unit manual and site waste procedure.",
+      "motion": "The taller tank and motor head separate to reveal the recovery space.",
+      "evidence": "62 L is supplier data. The educational dimensions and usable liquid capacity are not measured."
+    },
+    {
+      "id": "inlet",
+      "name": "Hose inlet",
+      "group": "Air path",
+      "title": "A sealed connection matters.",
+      "body": "The inlet connects the hose to the collection chamber.",
+      "why": "An air leak here draws air away from the floor tool and can weaken pickup.",
+      "motion": "The hose coupling separates from the tank when the model opens.",
+      "evidence": "Position and coupling construction are schematic."
+    },
+    {
+      "id": "hose",
+      "name": "Flexible hose",
+      "group": "Air path",
+      "title": "A flexible route from tool to tank.",
+      "body": "The flexible hose conveys air and recovered material from the tool. The supplier sheet lists a 2.5 m suction hose.",
+      "why": "A restriction increases resistance and reduces debris transport. Switch off and unplug before checking it.",
+      "motion": "The hose separates sideways to reveal the inlet connection.",
+      "evidence": "2.5 m is a supplier length. Displayed routing and couplings are schematic."
+    },
+    {
+      "id": "wand",
+      "name": "Extension tube",
+      "group": "Air path",
+      "title": "Reach the floor without bending.",
+      "body": "The extension tube connects the hose hand grip and floor tool.",
+      "why": "Secure connections and a suitable working height help maintain control and tool contact.",
+      "motion": "The tube moves away from the floor tool in the exploded view.",
+      "evidence": "Generic accessory reconstruction. Compatibility and tube dimensions are unverified."
+    },
+    {
+      "id": "tool",
+      "name": "Wide wet squeegee tool",
+      "group": "Air path",
+      "title": "Rubber lips gather liquid.",
+      "body": "The larger floor tool has two long rubber strips that gather liquid toward the suction opening. It is distinct from the dry tool with the orange floor selector.",
+      "why": "Worn or obstructed rubber lips can leave liquid behind. Use the appropriate accessory and mode; dry tool settings do not convert a dry vacuum into a wet vacuum.",
+      "motion": "Wet pickup shows the broad squeegee. Dry pickup shows the combination tool with its hard/soft floor rocker.",
+      "evidence": "Shape informed by the supplied wide-tool reference. No width or recovery rate is inferred."
+    },
+    {
+      "id": "cable",
+      "name": "Power cable",
+      "group": "Power & base",
+      "title": "Bring the supply to the machine.",
+      "body": "The orange cable runs from the motor head to the plug. The supplier lists an 8 m supply cable.",
+      "why": "Inspect the cable and plug before use. Damage requires qualified attention; this module is not a repair guide.",
+      "motion": "The cable follows the plug as it connects to or disconnects from the wall socket.",
+      "evidence": "8 m is a catalogue value. Cable routing and the socket are schematic."
+    },
+    {
+      "id": "plug",
+      "name": "Power plug",
+      "group": "Power & base",
+      "title": "Connect first. Switch on second.",
+      "body": "The plug is shown moving into a wall socket. Connection alone leaves the model switched off.",
+      "why": "Opening the model switches it off and disconnects it. In real use, isolate power before opening.",
+      "motion": "Select “Connect plug” to see the plug enter the socket.",
+      "evidence": "A UK-style plug/socket illustrates the connection. The fitted plug type and wiring are not verified."
+    },
+    {
+      "id": "base",
+      "name": "Base & bumper",
+      "group": "Power & base",
+      "title": "Support and protect the tank.",
+      "body": "The base carries the tank and supports the wheels. The supplier describes impact-resistant bumper skirts.",
+      "why": "A sound base helps keep the machine stable as it follows the operator.",
+      "motion": "The tank rises away from the base in the exploded view.",
+      "evidence": "Exterior reconstruction. Material and fastening details are not verified for this unit."
+    },
+    {
+      "id": "wheels",
+      "name": "Wheels & castors",
+      "group": "Power & base",
+      "title": "Roll with the operator.",
+      "body": "The wheels and castors support movement across the floor.",
+      "why": "Free-moving wheels reduce pulling on the hose and help keep the machine controllable.",
+      "motion": "The wheels separate from the base to show their mounting positions.",
+      "evidence": "Wheel count, dimensions and mounting details are schematic."
+    },
+    {
+      "id": "float",
+      "name": "Float shutoff guard",
+      "group": "Collection",
+      "title": "Keep recovered liquid away from the head.",
+      "body": "A generic wet-vacuum float rises with the liquid level and restricts suction before liquid can reach the head. The illustrated guard explains that protective function.",
+      "why": "A float is not a licence to overfill. Stop and isolate when the correct unit indicates a full tank; never bypass a protective device.",
+      "motion": "The guard is visible in Wet pickup. It does not calculate a fill level or certified shutoff point.",
+      "evidence": "IPC generic wet/dry operating guidance, not an exact Junior 429 service drawing or verified float arrangement."
+    }
+  ],
+  "specs": [
+    [
+      "Supply",
+      "220–240 V AC",
+      "Unit nameplate"
+    ],
+    [
+      "Frequency",
+      "50–60 Hz",
+      "Unit nameplate"
+    ],
+    [
+      "Power markings",
+      "2000 W / 2400 W max",
+      "Unit nameplate"
+    ],
+    [
+      "Protection",
+      "IPX4 · Class II symbol",
+      "Unit nameplate"
+    ],
+    [
+      "Origin",
+      "Made in Italy",
+      "Unit nameplate"
+    ],
+    [
+      "Tank capacity",
+      "62 L (gross)",
+      "Supplier sheet"
+    ],
+    [
+      "Motors",
+      "2 × two-stage bypass",
+      "Supplier sheet"
+    ],
+    [
+      "Hose / cable",
+      "2.5 m / 8 m",
+      "Supplier sheet"
+    ]
+  ],
+  "sheet": "https://www.cleantech-gulf.com/wp-content/uploads/2023/03/Junior_429-1.pdf",
+  "product": "https://www.cleantech-gulf.com/product/junior-429-made-in-italy/",
+  "scope": "Wet & dry: use the correct setup. IPX4 does not permit immersion or unsafe electrical handling.",
+  "department": "soft",
+  "route": "#/soft-services/equipment/junior-429",
+  "maintenanceRoute": "#/soft-services/maintenance/junior-429",
+  "faults": [
+    {
+      "id": "clear",
+      "label": "Clear air path",
+      "parts": [
+        "tool",
+        "wand",
+        "hose",
+        "inlet",
+        "collector",
+        "filter",
+        "fan"
+      ],
+      "cause": "Air carries loose dirt to the collector. The fan creates a pressure difference. Air flows in through the tool, travels through the hose and passes the collection/filter system.",
+      "check": "Nothing to find: this is the reference condition. Compare the other two with it.",
+      "modes": [
+        "wet",
+        "dry"
+      ],
+      "wet": {
+        "parts": [
+          "tool",
+          "wand",
+          "hose",
+          "inlet",
+          "tank",
+          "float",
+          "fan"
+        ],
+        "cause": "Air carries the liquid from the wide tool, up the hose and into the tank. The liquid stays in the tank and the separated air goes on past the float guard to the suction head. The fan creates the pressure difference.",
+        "check": "Nothing to find: this is the reference condition. Compare the other conditions with it."
+      }
+    },
+    {
+      "id": "hose",
+      "label": "Hose restriction",
+      "parts": [
+        "tool",
+        "wand",
+        "hose",
+        "inlet"
+      ],
+      "cause": "More resistance. Less airflow. A hose restriction increases resistance. At a typical fixed-speed fan operating point, airflow falls and less debris can be carried from the floor. Switch off and unplug before checking.",
+      "check": "Check with the machine switched off and isolated from power.",
+      "modes": [
+        "wet",
+        "dry"
+      ],
+      "wet": {
+        "parts": [
+          "tool",
+          "wand",
+          "hose",
+          "inlet"
+        ],
+        "cause": "More resistance. Less airflow. A restricted tool, tube or hose lets less air carry liquid up to the tank, so more liquid is left on the floor. Switch off and unplug before checking.",
+        "check": "Check with the machine switched off and isolated from power."
+      }
+    },
+    {
+      "id": "filter",
+      "label": "Loaded filter",
+      "parts": [
+        "filter",
+        "collector"
+      ],
+      "cause": "The motor runs, but pickup can fall. Dust adds resistance to the filter. Airflow and debris transport can fall while the motor still turns. Service the correct filter according to the manual; never bypass it.",
+      "check": "Check with the machine switched off and isolated from power.",
+      "modes": [
+        "dry"
+      ]
+    },
+    {
+      "id": "full",
+      "label": "Tank full: float shutoff",
+      "modes": [
+        "wet"
+      ],
+      "parts": [
+        "float",
+        "tank",
+        "inlet"
+      ],
+      "cause": "The float rises with the liquid and closes the air path before liquid can reach the suction head. The motor can keep turning while pickup stops. A float is a protective device, not a licence to overfill.",
+      "check": "Switch off and unplug first. Empty the tank following the unit manual and the site waste procedure. Never bypass the float."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Junior 429 · product listing",
+      "url": "https://www.cleantech-gulf.com/product/junior-429-made-in-italy/"
+    },
+    {
+      "title": "Junior 429 · technical sheet",
+      "url": "https://www.cleantech-gulf.com/wp-content/uploads/2023/03/Junior_429-1.pdf"
+    }
+  ],
+  "short": "Junior 429",
+  "dryParts": [
+    {
+      "id": "tool",
+      "name": "Combination floor tool",
+      "group": "Air path",
+      "title": "Choose the setting for the surface.",
+      "body": "The orange rocker changes the illustrated brush strip. Hard-floor mode extends bristles; soft-floor mode retracts them for carpet contact.",
+      "why": "A suitable tool setting improves contact and helps protect the surface. Test compatibility with the floor and follow the fitted tool instructions.",
+      "motion": "Use Hard floor or Soft floor. The rocker and brush strip move together.",
+      "evidence": "A conceptual combination tool. Exact rocker orientation, compatibility and dimensions are unverified."
+    }
+  ]
+}

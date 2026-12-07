@@ -1,0 +1,197 @@
+{
+  "machineId": "multimeter",
+  "tasks": [
+    {
+      "id": "multimeter-1",
+      "kind": "inspection",
+      "rule": "hard-inspection",
+      "title": "Body, sockets and leads",
+      "summary": "The first things checked before a meter is used: the body, the input sockets and the probe leads.",
+      "isolate": {
+        "title": "Isolate before observing",
+        "body": "Identify the energy sources, stop and isolate the virtual equipment. On real plant, use the authorised task-specific isolation and verification procedure.",
+        "buttonLabel": "Isolate virtual equipment",
+        "note": "Virtual isolation recorded. Identify the first highlighted part."
+      },
+      "checks": [
+        {
+          "part": "body",
+          "title": "Observe body and markings",
+          "body": "Identify the intact-looking shell and markings; check suitability against the real task and manual."
+        },
+        {
+          "part": "terminals",
+          "title": "Observe input sockets",
+          "body": "Notice the selected jack and undamaged-looking socket surrounds."
+        },
+        {
+          "part": "leads",
+          "title": "Recognise damaged insulation",
+          "body": "Inspect the marked probe lead.",
+          "finding": "The amber marker represents damaged insulation. Remove the meter/lead set from use and report it."
+        }
+      ],
+      "report": {
+        "title": "Recognise and report the concern",
+        "body": "The amber marker represents damaged insulation. Remove the meter/lead set from use and report it.",
+        "options": [
+          {
+            "id": "report",
+            "label": "Remove from use & report",
+            "hint": "Keep it out of use until a competent person assesses it",
+            "action": {
+              "type": "report",
+              "choice": "report"
+            }
+          },
+          {
+            "id": "clear",
+            "label": "No concern · return to use",
+            "hint": "Put it back into use",
+            "action": {
+              "type": "report",
+              "choice": "clear"
+            }
+          }
+        ],
+        "doneTitle": "Concern recognised and reported.",
+        "doneBody": "The virtual observation sequence is complete. It does not establish real equipment condition. This is not a maintenance certificate."
+      },
+      "limits": "A visual, power-isolated observation exercise on a teaching model. It shows what to look at and why. It never allows opening, testing, tightening or repairing real equipment, and it carries no measured limits, torques or intervals: those come from the exact manual and site procedure.",
+      "sources": [
+        {
+          "title": "Fluke · 87V specifications and manuals",
+          "url": "https://www.fluke.com/en-us/product/electrical-testing/digital-multimeters/fluke-87v"
+        }
+      ]
+    },
+    {
+      "id": "multimeter-2",
+      "kind": "inspection",
+      "rule": "hard-inspection",
+      "title": "Display, function switch and holster",
+      "summary": "Can the meter be read, set to the intended function and protected from knocks?",
+      "isolate": {
+        "title": "Isolate before observing",
+        "body": "Identify the energy sources, stop and isolate the virtual equipment. On real plant, use the authorised task-specific isolation and verification procedure.",
+        "buttonLabel": "Isolate virtual equipment",
+        "note": "Virtual isolation recorded. Identify the first highlighted part."
+      },
+      "checks": [
+        {
+          "part": "screen",
+          "title": "Observe the display",
+          "body": "Identify the display and why a faint, partial or cracked display means the reading cannot be trusted."
+        },
+        {
+          "part": "case",
+          "title": "Observe the protective holster",
+          "body": "Identify the holster and that it protects the body from knocks and drops. It does not make a damaged meter safe to use."
+        },
+        {
+          "part": "dial",
+          "title": "Recognise a function-switch concern",
+          "body": "Observe the marked rotary function switch.",
+          "finding": "The amber marker represents a function switch that does not settle firmly in its positions. Remove the meter from use and report it; a wrong function is a common cause of harm."
+        }
+      ],
+      "report": {
+        "title": "Recognise and report the concern",
+        "body": "The amber marker represents a function switch that does not settle firmly in its positions. Remove the meter from use and report it; a wrong function is a common cause of harm.",
+        "options": [
+          {
+            "id": "report",
+            "label": "Remove from use & report",
+            "hint": "Keep it out of use until a competent person assesses it",
+            "action": {
+              "type": "report",
+              "choice": "report"
+            }
+          },
+          {
+            "id": "clear",
+            "label": "No concern · return to use",
+            "hint": "Put it back into use",
+            "action": {
+              "type": "report",
+              "choice": "clear"
+            }
+          }
+        ],
+        "doneTitle": "Concern recognised and reported.",
+        "doneBody": "The virtual observation sequence is complete. It does not establish real equipment condition. This is not a maintenance certificate."
+      },
+      "limits": "A visual, power-isolated observation exercise on a teaching model. It shows what to look at and why. It never allows opening, testing, tightening or repairing real equipment, and it carries no measured limits, torques or intervals: those come from the exact manual and site procedure.",
+      "sources": [
+        {
+          "title": "Fluke · 87V specifications and manuals",
+          "url": "https://www.fluke.com/en-us/product/electrical-testing/digital-multimeters/fluke-87v"
+        }
+      ]
+    },
+    {
+      "id": "multimeter-3",
+      "kind": "inspection",
+      "rule": "hard-inspection",
+      "title": "Rear cover, battery and fuses",
+      "summary": "What protects the user when the meter is wrongly connected: the cover, the supply and the fused current inputs.",
+      "isolate": {
+        "title": "Isolate before observing",
+        "body": "Identify the energy sources, stop and isolate the virtual equipment. On real plant, use the authorised task-specific isolation and verification procedure.",
+        "buttonLabel": "Isolate virtual equipment",
+        "note": "Virtual isolation recorded. Identify the first highlighted part."
+      },
+      "checks": [
+        {
+          "part": "back",
+          "title": "Observe the rear cover and stand",
+          "body": "Identify the rear cover and that it must be properly seated. A model cannot show whether a real cover is secure."
+        },
+        {
+          "part": "battery",
+          "title": "Observe the battery",
+          "body": "Identify the battery and that its compartment must be closed. The model cannot show charge."
+        },
+        {
+          "part": "fuses",
+          "title": "Recognise a fuse concern",
+          "body": "Observe the marked current-input fuse blocks.",
+          "finding": "The amber marker represents a fuse of the wrong type fitted. Remove the meter from use and report it; fuses are replaced only with the type the manual specifies."
+        }
+      ],
+      "report": {
+        "title": "Recognise and report the concern",
+        "body": "The amber marker represents a fuse of the wrong type fitted. Remove the meter from use and report it; fuses are replaced only with the type the manual specifies.",
+        "options": [
+          {
+            "id": "report",
+            "label": "Remove from use & report",
+            "hint": "Keep it out of use until a competent person assesses it",
+            "action": {
+              "type": "report",
+              "choice": "report"
+            }
+          },
+          {
+            "id": "clear",
+            "label": "No concern · return to use",
+            "hint": "Put it back into use",
+            "action": {
+              "type": "report",
+              "choice": "clear"
+            }
+          }
+        ],
+        "doneTitle": "Concern recognised and reported.",
+        "doneBody": "The virtual observation sequence is complete. It does not establish real equipment condition. This is not a maintenance certificate."
+      },
+      "limits": "A visual, power-isolated observation exercise on a teaching model. It shows what to look at and why. It never allows opening, testing, tightening or repairing real equipment, and it carries no measured limits, torques or intervals: those come from the exact manual and site procedure.",
+      "sources": [
+        {
+          "title": "Fluke · 87V specifications and manuals",
+          "url": "https://www.fluke.com/en-us/product/electrical-testing/digital-multimeters/fluke-87v"
+        }
+      ]
+    }
+  ]
+}

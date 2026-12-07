@@ -1,0 +1,377 @@
+{
+  "id": "alternator",
+  "name": "Brushless synchronous alternator",
+  "short": "Alternator",
+  "brand": "STAMFORD",
+  "reference": "UC274 · UCI274H reference",
+  "path": [
+    "Motors",
+    "Alternator"
+  ],
+  "color": "#eee5c9",
+  "symbol": "G~",
+  "intro": "Turn mechanical input into AC through a rotating magnetic field.",
+  "purpose": "Generator sets and standby electrical supplies, with a prime mover supplying shaft power.",
+  "principle": "A prime mover rotates the main field and induces AC in the stationary output windings. A brushless exciter and rotating rectifier provide main-rotor DC excitation. The AVR controls excitation to regulate voltage; speed determines electrical frequency. This experiment shows open-circuit EMF, without an active AVR loop.",
+  "parts": [
+    {
+      "id": "frame",
+      "name": "Main frame",
+      "group": "Structure",
+      "body": "The frame locates the stator and supports the machine assembly.",
+      "why": "Mechanical support and cooling access both matter to generator reliability.",
+      "motion": "Fixed while the rotor turns."
+    },
+    {
+      "id": "stator",
+      "name": "Main stator core",
+      "group": "Generation",
+      "body": "A laminated magnetic core carries the stationary output winding.",
+      "why": "An alternating magnetic field links the winding as the rotor passes.",
+      "motion": "Stationary."
+    },
+    {
+      "id": "windings",
+      "name": "Output windings",
+      "group": "Generation",
+      "body": "The main armature windings deliver three-phase AC to the terminals.",
+      "why": "The output frequency follows pole count and shaft speed.",
+      "motion": "Stationary conductors; the flux linking them changes."
+    },
+    {
+      "id": "rotor",
+      "name": "Main field rotor",
+      "group": "Generation",
+      "body": "DC excitation establishes the rotating magnetic field.",
+      "why": "Field strength affects open-circuit induced voltage; electrical load and AVR action need more modelling.",
+      "motion": "Turns with the prime-mover shaft."
+    },
+    {
+      "id": "shaft",
+      "name": "Shaft",
+      "group": "Drive train",
+      "body": "The shaft transmits mechanical power into the rotor.",
+      "why": "Electrical power is not created without mechanical input; losses also need input power.",
+      "motion": "Rotates with the main rotor."
+    },
+    {
+      "id": "coupling",
+      "name": "Drive coupling disc",
+      "group": "Drive train",
+      "body": "The coupling connects the alternator rotor to its prime mover.",
+      "why": "Alignment, guards and exact coupling instructions are equipment-specific.",
+      "motion": "Turns with the shaft; exploded movement is schematic."
+    },
+    {
+      "id": "bearing",
+      "name": "Bearing support",
+      "group": "Drive train",
+      "body": "The bearing supports the rotor at the non-drive end in this representative layout.",
+      "why": "A single-bearing arrangement relies on the correctly assembled generating set.",
+      "motion": "Support housing stays fixed."
+    },
+    {
+      "id": "exciter-stator",
+      "name": "Exciter stator",
+      "group": "Excitation",
+      "body": "A stationary field winding establishes exciter flux under regulator control.",
+      "why": "Excitation control changes the main-field supply through the brushless chain.",
+      "motion": "Stationary."
+    },
+    {
+      "id": "exciter-rotor",
+      "name": "Exciter rotor",
+      "group": "Excitation",
+      "body": "Rotation through the exciter field produces AC for the rotating rectifier.",
+      "why": "The exciter transfers electrical energy onto the rotating assembly without main-field brushes.",
+      "motion": "Rotates with the shaft."
+    },
+    {
+      "id": "rectifier",
+      "name": "Rotating rectifier",
+      "group": "Excitation",
+      "body": "A diode bridge converts exciter AC to main-field DC.",
+      "why": "A failed diode can disrupt field excitation; this model does not diagnose a real diode.",
+      "motion": "The diode assembly rotates with the rotor."
+    },
+    {
+      "id": "avr",
+      "name": "Automatic voltage regulator",
+      "group": "Controls",
+      "body": "The regulator senses output and controls exciter field current.",
+      "why": "AVR regulation is different from governing shaft speed and frequency.",
+      "motion": "Fixed electronic block. The numerical experiment has AVR action disabled."
+    },
+    {
+      "id": "terminal-box",
+      "name": "Output terminal box",
+      "group": "Connections",
+      "body": "The enclosure protects winding connections and auxiliary equipment.",
+      "why": "A visual check cannot establish electrical safety or correct reconnection.",
+      "motion": "Stationary."
+    },
+    {
+      "id": "fan",
+      "name": "Cooling fan",
+      "group": "Cooling",
+      "body": "The fan draws cooling air through the machine.",
+      "why": "Restricted ventilation can increase thermal stress.",
+      "motion": "Rotates with the shaft."
+    },
+    {
+      "id": "cowl",
+      "name": "Air inlet screen",
+      "group": "Cooling",
+      "body": "The screen guards the cooling-air opening.",
+      "why": "Obstruction reduces the available cooling path.",
+      "motion": "Stationary guard shown separately during reveal."
+    }
+  ],
+  "facts": [
+    [
+      "Reference document",
+      "UCI274H · winding 17 data sheet"
+    ],
+    [
+      "Published system",
+      "Brushless excitation and rotating rectifier"
+    ],
+    [
+      "Output connection reference",
+      "Three-phase, 12 reconnectable ends"
+    ],
+    [
+      "Regulator / output rating",
+      "Variant-dependent; see the reference sheet"
+    ]
+  ],
+  "inputs": [
+    {
+      "key": "speed",
+      "label": "Assumed shaft speed",
+      "unit": "rpm",
+      "min": 900,
+      "max": 1800,
+      "step": 30,
+      "value": 1500,
+      "type": "range"
+    },
+    {
+      "key": "flux",
+      "label": "Assumed flux relative to reference",
+      "unit": "pu",
+      "min": 0.2,
+      "max": 1.2,
+      "step": 0.05,
+      "value": 1,
+      "type": "range"
+    }
+  ],
+  "equations": [
+    "f = p n / 120; p = 4 in this example",
+    "Eᵣₘₛ = 4.44 k_w N Φ f (sinusoidal fundamental)",
+    "E / Eref = (n / 1500 rpm)(Φ / Φref)"
+  ],
+  "variables": "f = generated frequency (Hz); p = total poles; n = shaft speed (rpm); Eᵣₘₛ = sinusoidal fundamental open-circuit EMF (V); k_w = dimensionless winding factor; N = series turns per phase; Φ = fundamental flux per pole (Wb). The actual calculation uses per-unit EMF and flux, so the unchanged winding factors cancel; no terminal-voltage rating is inferred.",
+  "assumptions": "Four-pole, sinusoidal open-circuit example with fixed winding factors and linear assumed flux. The EMF output is per-unit relative to an arbitrary reference, not terminal volts or a UCI274H rating. No saturation, transient, AVR regulation, load drop, reactive power, paralleling or protection settings are calculated.",
+  "checks": [
+    {
+      "part": "coupling",
+      "title": "Observe coupling protection",
+      "body": "Identify the drive interface. This exercise does not authorise removal of a real guard."
+    },
+    {
+      "part": "terminal-box",
+      "title": "Observe terminal enclosure",
+      "body": "Notice covers and entries without working on real connections."
+    },
+    {
+      "part": "cowl",
+      "title": "Recognise restricted ventilation",
+      "body": "Inspect the marked inlet screen.",
+      "finding": "The amber marker represents obstructed ventilation. Keep the set out of use pending competent assessment."
+    }
+  ],
+  "quiz": {
+    "question": "A four-pole alternator turns at 1800 rpm. What frequency is generated?",
+    "answers": [
+      "50 Hz",
+      "60 Hz",
+      "1800 Hz"
+    ],
+    "correct": 1,
+    "explanation": "f = 4 × 1800 / 120 = 60 Hz. Changing field excitation does not replace speed governing."
+  },
+  "sources": [
+    {
+      "title": "STAMFORD · UCI274H winding 17 data sheet",
+      "url": "https://www.stamford-avk.com/sites/stamfordavk/files/UCI274H-17-TD-EN_Rev_A.pdf"
+    },
+    {
+      "title": "DOE · electrical science, AC machines",
+      "url": "https://www.energy.gov/sites/default/files/2026-04/DOE-HDBK-1011-92_VOL4.pdf"
+    },
+    {
+      "title": "STAMFORD · alternator service guide",
+      "url": "https://www.stamford-avk.com/sites/stamfordavk/files/content-files/STAMFORD-AvK-Alternator-Service-Guide.pdf"
+    }
+  ],
+  "checklists": [
+    {
+      "id": "alternator-1",
+      "title": "Drive, enclosure and ventilation",
+      "summary": "The first things seen on a walk-round: the drive interface, the output enclosure and the air inlet.",
+      "checks": [
+        {
+          "part": "coupling",
+          "title": "Observe coupling protection",
+          "body": "Identify the drive interface. This exercise does not authorise removal of a real guard."
+        },
+        {
+          "part": "terminal-box",
+          "title": "Observe terminal enclosure",
+          "body": "Notice covers and entries without working on real connections."
+        },
+        {
+          "part": "cowl",
+          "title": "Recognise restricted ventilation",
+          "body": "Inspect the marked inlet screen.",
+          "finding": "The amber marker represents obstructed ventilation. Keep the set out of use pending competent assessment."
+        }
+      ]
+    },
+    {
+      "id": "alternator-2",
+      "title": "Bearing, shaft and rotating rectifier",
+      "summary": "The rotating side of a brushless alternator, stopped and prevented from restarting.",
+      "checks": [
+        {
+          "part": "bearing",
+          "title": "Observe the bearing support",
+          "body": "Identify the bearing support and where heat, noise or grease leakage would be looked for. Condition cannot be judged by appearance."
+        },
+        {
+          "part": "shaft",
+          "title": "Observe the shaft",
+          "body": "Identify the shaft and why alignment with the prime mover matters. A picture cannot show alignment."
+        },
+        {
+          "part": "rectifier",
+          "title": "Recognise a rotating-rectifier concern",
+          "body": "Observe the marked rotating rectifier.",
+          "finding": "The amber marker represents a scorched rotating-rectifier assembly. Isolate the set, prevent restart and report it; rotating diodes are tested only by a competent person with the set stopped."
+        }
+      ]
+    },
+    {
+      "id": "alternator-3",
+      "title": "Exciter, output windings and regulator",
+      "summary": "How the field is supplied and controlled, and what a regulator concern looks like.",
+      "checks": [
+        {
+          "part": "exciter-stator",
+          "title": "Observe the exciter stator",
+          "body": "Identify the stationary exciter field, which feeds the rotating exciter through the regulator. Its condition cannot be judged by eye."
+        },
+        {
+          "part": "windings",
+          "title": "Observe the output windings",
+          "body": "Identify the output windings in the opened teaching model. Real windings are assessed by insulation testing, not by appearance."
+        },
+        {
+          "part": "avr",
+          "title": "Recognise a regulator concern",
+          "body": "Observe the marked automatic voltage regulator.",
+          "finding": "The amber marker represents heat-affected, discoloured components on the regulator. Isolate the set, prevent restart and report it; regulator connections are not disturbed from this exercise."
+        }
+      ]
+    }
+  ],
+  "department": "hard",
+  "category": "Motors · Alternator",
+  "route": "#/hard-services/equipment/alternator",
+  "maintenanceRoute": "#/hard-services/maintenance/alternator",
+  "faults": [
+    {
+      "id": "coupling-0-0",
+      "label": "Observe coupling protection",
+      "parts": [
+        "coupling"
+      ],
+      "cause": "Identify the drive interface. This exercise does not authorise removal of a real guard.",
+      "check": "Identify the drive interface. This exercise does not authorise removal of a real guard. Check with the machine switched off and isolated from power."
+    },
+    {
+      "id": "terminal-box-0-1",
+      "label": "Observe terminal enclosure",
+      "parts": [
+        "terminal-box"
+      ],
+      "cause": "Notice covers and entries without working on real connections.",
+      "check": "Notice covers and entries without working on real connections. Check with the machine switched off and isolated from power."
+    },
+    {
+      "id": "cowl-0-2",
+      "label": "Recognise restricted ventilation",
+      "parts": [
+        "cowl"
+      ],
+      "cause": "The amber marker represents obstructed ventilation. Keep the set out of use pending competent assessment.",
+      "check": "Inspect the marked inlet screen. Check with the machine switched off and isolated from power."
+    },
+    {
+      "id": "bearing-1-3",
+      "label": "Observe the bearing support",
+      "parts": [
+        "bearing"
+      ],
+      "cause": "Identify the bearing support and where heat, noise or grease leakage would be looked for. Condition cannot be judged by appearance.",
+      "check": "Identify the bearing support and where heat, noise or grease leakage would be looked for. Condition cannot be judged by appearance. Check with the machine switched off and isolated from power."
+    },
+    {
+      "id": "shaft-1-4",
+      "label": "Observe the shaft",
+      "parts": [
+        "shaft"
+      ],
+      "cause": "Identify the shaft and why alignment with the prime mover matters. A picture cannot show alignment.",
+      "check": "Identify the shaft and why alignment with the prime mover matters. A picture cannot show alignment. Check with the machine switched off and isolated from power."
+    },
+    {
+      "id": "rectifier-1-5",
+      "label": "Recognise a rotating-rectifier concern",
+      "parts": [
+        "rectifier"
+      ],
+      "cause": "The amber marker represents a scorched rotating-rectifier assembly. Isolate the set, prevent restart and report it; rotating diodes are tested only by a competent person with the set stopped.",
+      "check": "Observe the marked rotating rectifier. Check with the machine switched off and isolated from power."
+    },
+    {
+      "id": "exciter-stator-2-6",
+      "label": "Observe the exciter stator",
+      "parts": [
+        "exciter-stator"
+      ],
+      "cause": "Identify the stationary exciter field, which feeds the rotating exciter through the regulator. Its condition cannot be judged by eye.",
+      "check": "Identify the stationary exciter field, which feeds the rotating exciter through the regulator. Its condition cannot be judged by eye. Check with the machine switched off and isolated from power."
+    },
+    {
+      "id": "windings-2-7",
+      "label": "Observe the output windings",
+      "parts": [
+        "windings"
+      ],
+      "cause": "Identify the output windings in the opened teaching model. Real windings are assessed by insulation testing, not by appearance.",
+      "check": "Identify the output windings in the opened teaching model. Real windings are assessed by insulation testing, not by appearance. Check with the machine switched off and isolated from power."
+    },
+    {
+      "id": "avr-2-8",
+      "label": "Recognise a regulator concern",
+      "parts": [
+        "avr"
+      ],
+      "cause": "The amber marker represents heat-affected, discoloured components on the regulator. Isolate the set, prevent restart and report it; regulator connections are not disturbed from this exercise.",
+      "check": "Observe the marked automatic voltage regulator. Check with the machine switched off and isolated from power."
+    }
+  ]
+}
