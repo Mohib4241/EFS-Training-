@@ -38,6 +38,9 @@ const volts = (value) => `${Number(value.toFixed(1)).toLocaleString('en-GB')} V`
  * new Megger({ machine, ctx, createStage? })   createStage(options) -> stage lets a test give a fake 3D stage.
  */
 export default class Megger extends MachineComponent {
+  /** The page heading may take its own words from here (see EquipmentPage). */
+  static look = CONFIG.LOOK;
+
   constructor(options) {
     super(options);
     this.stage = null;
@@ -64,6 +67,8 @@ export default class Megger extends MachineComponent {
       $host: this.$host,
       lifecycle,
       machine,
+      tiles: CONFIG.LOOK.tiles,
+      caption: CONFIG.LOOK.caption,
       start: { label: 'Run virtual test', activeLabel: 'End test and discharge', onToggle: (running) => this.#start(running) },
     });
     const { shell } = this;
@@ -73,14 +78,13 @@ export default class Megger extends MachineComponent {
     this.$connect = el('button', {
       type: 'button', class: 'button button-ghost machine-connect', 'aria-pressed': 'false', title: 'Connect the virtual leads to the item. The test stays off until you run it.',
     }, 'Connect leads');
-    this.$inside = el('button', {
-      type: 'button', class: 'button button-ghost machine-inside', 'aria-pressed': 'false', title: 'Open the model out so every part can be seen.',
-    }, 'View inside');
+    // "View inside", the experiment and the maintenance link are guide tiles over the stage; Isolate, Connect and Inspect stay in the slim row.
+    this.$inside = shell.tile('inside').$button.attr({ 'aria-pressed': 'false', title: 'Open the model out so every part can be seen.' });
     this.$inspect = el('button', {
       type: 'button', class: 'button button-ghost machine-inspect', 'aria-pressed': 'false', title: 'Look at the tester the way you would before using it.',
     }, 'Inspect');
     shell.$operate.prepend(this.$isolate, this.$connect);
-    shell.$operate.append(this.$inside, this.$inspect);
+    shell.$operate.append(this.$inspect);
 
     this.overlay = buildOverlay({
       $stage: shell.$stage,
@@ -219,8 +223,8 @@ export default class Megger extends MachineComponent {
         targets: {
           canvas: () => this.shell.$stage,
           inside: () => this.$inside,
-          startup: () => this.shell.$operate,
-          maintenance: () => this.$inspect,
+          startup: () => this.shell.tile('start').$item,
+          maintenance: () => this.shell.tile('maintenance').$button,
         },
         onFrame: (frame, phase) => (phase === 'spoken' ? runGuideStep(frame, this.machine, (action) => this.#do(action)) : undefined),
         onTourStart: (kind) => {

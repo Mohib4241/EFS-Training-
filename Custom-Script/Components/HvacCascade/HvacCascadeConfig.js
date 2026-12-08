@@ -123,3 +123,17 @@ export const MOTION = Object.freeze({
   cutawayOpacity: 0.09,
   noteMs: 9000,
 });
+
+/**
+ * The page's own wording for the guide tiles over the stage and the line under it. `section` opens that part of Parts & controls,
+ * `link: 'maintenance'` makes the tile a link to this machine's maintenance checklist, `start: true` marks the Start tile (the shell's button).
+ */
+export const LOOK = Object.freeze({
+  caption: 'Conceptual geometry · motion slowed',
+  tiles: Object.freeze([
+    { id: 'inside', title: 'View inside', hint: 'Open it out and point to a part', target: 'inside' },
+    { id: 'start', title: 'Start the cascade', hint: 'Raise the demand and watch the units stage in', target: 'startup', start: true },
+    { id: 'experiment', title: 'Experiment', hint: 'Change one input and see the result', target: 'experiment', section: 'experiment' },
+    { id: 'maintenance', title: 'Maintenance', hint: 'Watch the checks, then practise them', target: 'maintenance', link: 'maintenance' },
+  ]),
+});

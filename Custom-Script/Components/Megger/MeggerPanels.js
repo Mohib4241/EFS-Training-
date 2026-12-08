@@ -43,7 +43,7 @@ function aboutBlock(machine) {
 export function buildPanels({ $panels, machine }) {
   const hosts = {};
   SECTIONS.forEach(({ key, title, open }) => {
-    const $section = el('details', { class: `megger-section megger-section-${key}`, open: Boolean(open) });
+    const $section = el('details', { class: `megger-section megger-section-${key}`, 'data-section': key, open: Boolean(open) });
     const $body = el('div', { class: 'megger-section-body' });
     $section.append(el('summary', {}, title), $body);
     $panels.append($section);

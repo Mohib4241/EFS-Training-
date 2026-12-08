@@ -120,6 +120,7 @@ Examples are real excerpts from `Data/`, with lists cut to their first item so t
 | `NavNode.id` | string | U | not unique across the tree (the fixture has two nodes with id `cleantech`); only used for readability |
 | `NavNode.route` | string | U | a hash address. A node with `children` becomes a `<details>` group, a node without becomes a link (`#/home` if `route` is missing) |
 | `NavNode.machineId` | string | U | on the node that opens a machine; the breadcrumb of a maintenance page uses it to name the machine |
+| `NavNode.tag` | string | U | optional small note shown beside the label in the sidebar (the fixture has one: `Wet & dry` on Junior 429). Omitted tags show nothing |
 | `NavNode.children` | `NavNode[]` | U | optional |
 
 Rules tested by `tests/project`: every `route` opens a real page, and each machine appears exactly once. The fixture has 26 nodes.

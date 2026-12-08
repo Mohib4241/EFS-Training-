@@ -30,11 +30,17 @@ export const MIN_HAND_FRAME_MS = 1750;
 export const TICK_MS = 100;
 export const MAX_TICK_MS = 250;
 
-/** Tasks that have a 3D stage (the vacuum lessons). Inspection tasks are shown as written steps. */
+/** Tasks that have the vacuum 3D stage (the lessons with hands). Inspection tasks have their own 3D stage, see below. */
 export const STAGE_KINDS = Object.freeze([TASK_KINDS.LESSON]);
 
-/** The 3D stage is a separate module, loaded only when a vacuum task is opened. */
+/** The vacuum 3D stage is a separate module, loaded only when a vacuum task is opened. */
 export const loadVacuumStage = () => import('./Stage/VacuumStage.js');
+
+/**
+ * The inspection 3D stage is a separate module too. It is loaded only for an inspection task on a machine that declares a scene
+ * (Config/MachineRegistry.js `scene`), and it brings the machine's own model with it.
+ */
+export const loadInspectionStage = () => import('./Stage/InspectionStage.js');
 
 let webglProbe = null;
 

@@ -22,7 +22,7 @@ import {
   guideEnd, guideStart, guideStep, isolateAll, mountGuide, openFacts,
 } from './Junior429Guide.js';
 import {
-  HOVER_CARD, KEY_STEP, MACHINE_ID, MAX_NOTES, NOTE_MS, SAFETY,
+  HOVER_CARD, KEY_STEP, LOOK, MACHINE_ID, MAX_NOTES, NOTE_MS, SAFETY,
 } from './Junior429Config.js';
 
 const CAMERA_ACTIONS = { 'zoom-in': 'zoom-in', 'zoom-out': 'zoom-out', 'rotate-left': 'rotate-left', 'rotate-right': 'rotate-right', 'camera-reset': 'reset', 'floor-view': 'floor' };
@@ -43,6 +43,9 @@ async function defaultCreateStage(config) {
  * audioIndex (Data/Guide/audio-index.json); narrator (speech overrides for the Guide).
  */
 export default class Junior429 extends MachineComponent {
+  /** The page heading may take its own words from here (see EquipmentPage). */
+  static look = LOOK;
+
   createStore() {
     return new Store(reduceJunior429, initialJunior429);
   }
@@ -59,10 +62,12 @@ export default class Junior429 extends MachineComponent {
       $host: this.$host,
       lifecycle: this.lifecycle,
       machine: this.machine,
+      tiles: LOOK.tiles,
+      caption: LOOK.caption,
       start: { label: 'Start the machine', activeLabel: 'Stop the machine', onToggle: (running) => this.start(running) },
     });
-    this.$inside = el('button', { type: 'button', class: 'button button-ghost j429-inside', 'aria-pressed': 'false', 'data-tip': 'Open the machine so every part can be seen' }, 'View inside');
-    this.shell.$operate.append(this.$inside);
+    // "View inside" and the maintenance link are guide tiles; the steps and the settings open inside theirs.
+    this.$inside = this.shell.tile('inside').$button.addClass('j429-inside').attr({ 'aria-pressed': 'false', 'data-tip': 'Open the machine so every part can be seen' });
 
     this.$canvas = el('canvas', {
       class: 'j429-canvas',
@@ -82,7 +87,13 @@ export default class Junior429 extends MachineComponent {
     this.notes = new PartNotes({ $host: this.shell.$stage, lifecycle: this.lifecycle, max: MAX_NOTES, ms: NOTE_MS });
     this.tooltips = new Tooltip({ $container: this.shell.$root, lifecycle: this.lifecycle });
 
-    this.controls = buildControls({ $host: this.shell.$panels, lifecycle: this.lifecycle, onAct: (name, value) => this.act(name, value) });
+    this.controls = buildControls({
+      $host: this.shell.$panels,
+      lifecycle: this.lifecycle,
+      onAct: (name, value) => this.act(name, value),
+      $start: this.shell.tile('start').$body,
+      $settings: this.shell.tile('settings').$body,
+    });
     this.teardown = new TeardownControls({ $host: this.shell.$teardown, lifecycle: this.lifecycle, onChange: (value) => this.send({ type: 'opening/set', value }) });
     this.dock = new LayerDock({
       $host: this.shell.$dock,
@@ -92,7 +103,7 @@ export default class Junior429 extends MachineComponent {
     });
     this.controls.$root.prepend(el('p', { class: 'j429-note j429-safety' }, SAFETY));
     this.tooltips.attach(this.$inside, this.$inside.attr('data-tip'));
-    [this.controls.$root, this.$camera].forEach(($scope) => $scope.find('[data-tip]').each((_i, node) => {
+    [this.controls.$root, this.shell.tile('start').$body, this.shell.tile('settings').$body, this.$camera].forEach(($scope) => $scope.find('[data-tip]').each((_i, node) => {
       this.tooltips.attach($(node), $(node).attr('data-tip'));
     }));
     this.labels = createLabels({
@@ -289,7 +300,7 @@ export default class Junior429 extends MachineComponent {
   }
 
   bindEvents() {
-    this.lifecycle.on(this.shell.$operate, 'click', '.j429-inside', () => this.send({ type: 'opening/set', value: this.state.opening > 0 ? 0 : 100 }));
+    this.lifecycle.on(this.$inside, 'click', () => this.send({ type: 'opening/set', value: this.state.opening > 0 ? 0 : 100 }));
     this.lifecycle.on(this.$camera, 'click', '[data-act]', (event) => this.act($(event.currentTarget).attr('data-act'), null));
     this.lifecycle.listen(this.$canvas.get(0), 'pointermove', (event) => {
       if (this.hoverPoint && this.state.hovered) {

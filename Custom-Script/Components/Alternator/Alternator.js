@@ -11,7 +11,7 @@ import Modal from '../Shared/Modal.js';
 import KeyboardShortcuts, { machineShortcuts } from '../Shared/KeyboardShortcuts.js';
 import { layerList } from '../Shared/Layers.js';
 import { createReducer, createInitialState, faultParts } from './AlternatorState.js';
-import { MOTION, STEP_PERCENT } from './AlternatorConfig.js';
+import { LOOK, MOTION, STEP_PERCENT } from './AlternatorConfig.js';
 import { createAlternatorStage } from './AlternatorStage.js';
 import AlternatorPanels from './AlternatorPanels.js';
 import AlternatorInspection from './AlternatorInspection.js';
@@ -44,6 +44,9 @@ const HELP_ROWS = Object.freeze([
  * guide (GuideDto) and narrator (Narrator overrides).
  */
 export default class Alternator extends MachineComponent {
+  /** The page heading may take its own words from here (see EquipmentPage). */
+  static look = LOOK;
+
   stage = null;
   shell = null;
   panels = null;
@@ -71,12 +74,15 @@ export default class Alternator extends MachineComponent {
       $host: this.$host,
       lifecycle,
       machine,
+      tiles: LOOK.tiles,
+      caption: LOOK.caption,
       start: { label: 'Run the alternator', activeLabel: 'Stop the alternator', onToggle: (running) => this.#toggleRun(running) },
     });
     const { shell } = this;
-    this.$viewInside = el('button', { type: 'button', class: 'button button-ghost alt-inside', 'aria-pressed': 'false' }, 'View inside');
+    // "View inside", the experiment and the maintenance link are guide tiles over the stage; Inspect stays in the slim row.
+    this.$viewInside = shell.tile('inside').$button.addClass('alt-inside').attr('aria-pressed', 'false');
     this.$inspect = el('button', { type: 'button', class: 'button button-ghost alt-inspect', 'aria-pressed': 'false' }, 'Inspect');
-    shell.$operate.append(this.$viewInside, this.$inspect);
+    shell.$operate.append(this.$inspect);
 
     this.$hover = el('div', { class: 'alt-hover', role: 'tooltip', hidden: true });
     this.$hover.append(el('strong', { class: 'alt-hover-name' }), el('span', { class: 'alt-hover-text' }));
@@ -143,8 +149,8 @@ export default class Alternator extends MachineComponent {
       $host: this.shell.$guide,
       targets: {
         inside: () => this.$viewInside,
-        startup: () => this.shell.$operate,
-        maintenance: () => this.$inspect,
+        startup: () => this.shell.tile('start').$item,
+        maintenance: () => this.shell.tile('maintenance').$button,
         canvas: () => this.shell.$stage,
       },
       onFrame: (frame, phase) => this.#guideFrame(frame, phase),

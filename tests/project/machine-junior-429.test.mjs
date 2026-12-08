@@ -498,7 +498,12 @@ test('the page opens collapsed and simple: the model, Start the machine, View in
   assert.ok(page.shell.$guide.find('[data-guide-command="start-machine"]').length === 1, 'the Machine Guide button');
   assert.ok(page.shell.$guide.find('[data-guide-command="start-page"]').length === 1);
   assert.ok(stage.calls.state.length > 0, 'the stage was given the state');
-  assert.equal(page.controls.sections.operate.prop('open'), true);
+  // The "Operate" section is now the Start and Settings tiles over the stage (same controls, folded first).
+  assert.equal(page.controls.sections.operate, null);
+  assert.equal(page.shell.tiles.isExpanded('start'), false, 'the working steps start folded');
+  assert.equal(page.shell.tiles.isExpanded('settings'), false);
+  assert.deepEqual(page.shell.$root.find('.guide-tile').map((_i, node) => node.getAttribute('data-tile')).get(), ['inside', 'start', 'maintenance', 'settings']);
+  assert.equal(page.shell.$root.find('.guide-tile[data-active="true"]').attr('data-tile'), 'inside');
   assert.equal(page.controls.sections.view.prop('open'), false);
   assert.equal(page.dock.$body.prop('hidden'), true, 'the layer dock is folded');
 });
@@ -564,7 +569,7 @@ test('Start the machine assembles, plugs in and switches on; Stop switches off; 
   assert.equal(state.running, true);
   assert.equal(page.shell.$startButton.text(), 'Stop the machine');
   assert.match(page.shell.$status.text(), /squeegee/i, 'the wet explanation');
-  assert.equal(page.controls.$root.find('[data-role="status"]').text(), 'Running');
+  assert.equal(page.shell.$root.find('[data-role="status"]').text(), 'Running');
   click(page.shell.$startButton);
   state = page.store.getState();
   assert.equal(state.running, false);
@@ -574,7 +579,7 @@ test('Start the machine assembles, plugs in and switches on; Stop switches off; 
 
 test('the Power button on an unplugged machine says why it cannot start', async () => {
   const { page } = await mountPage();
-  click(page.controls.$root.find('[data-act="power"]'));
+  click(page.shell.$root.find('[data-act="power"]'));
   assert.equal(page.store.getState().running, false);
   assert.match(page.shell.$status.text(), /connect the plug/i);
 });
@@ -584,15 +589,15 @@ test('changing wet or dry from the page isolates the machine and changes the par
   page.start(true);
   assert.equal(page.store.getState().running, true);
   assert.deepEqual(page.faultFinder.$select.find('option').toArray().map((node) => node.value), ['', 'clear', 'hose', 'full']);
-  click(page.controls.$root.find('[data-act="pickup"][data-value="dry"]'));
+  click(page.shell.$root.find('[data-act="pickup"][data-value="dry"]'));
   const state = page.store.getState();
   assert.equal(state.pickupMode, 'dry');
   assert.equal(state.running, false);
   assert.equal(state.connected, false);
   assert.deepEqual(page.faultFinder.$select.find('option').toArray().map((node) => node.value), ['', 'clear', 'hose', 'filter']);
   assert.match(page.panel.$list.text(), /Combination floor tool/);
-  assert.equal(page.controls.$root.find('[data-role="floor"]').prop('hidden'), false);
-  assert.equal(page.controls.$root.find('[data-act="pickup"][data-value="dry"]').attr('aria-pressed'), 'true');
+  assert.equal(page.shell.$root.find('[data-role="floor"]').prop('hidden'), false);
+  assert.equal(page.shell.$root.find('[data-act="pickup"][data-value="dry"]').attr('aria-pressed'), 'true');
 });
 
 test('the fault finder highlights the parts the condition names, and clearing removes the glow', async () => {
@@ -656,7 +661,7 @@ test('the teardown slider and the layer dock change the state and follow it', as
 
 test('view buttons: part names, airflow, see-through and camera actions', async () => {
   const { page, stage } = await mountPage();
-  const act = (name) => click(page.controls.$root.find(`[data-act="${name}"]`));
+  const act = (name) => click(page.controls.$root.find(`[data-act="${name}"]`));   // the View section of Parts & controls
   act('labels');
   assert.equal(page.store.getState().labels, true);
   assert.equal(page.shell.$stage.find('.j429-labels').prop('hidden'), false);
@@ -674,18 +679,18 @@ test('view buttons: part names, airflow, see-through and camera actions', async 
 
 test('One pass is refused with a reason until the machine runs, then asks the stage for the floor view', async () => {
   const { page, stage } = await mountPage();
-  click(page.controls.$root.find('[data-act="pass"]'));
+  click(page.shell.$root.find('[data-act="pass"]'));
   assert.equal(page.store.getState().pass, 0);
   assert.match(page.shell.$status.text(), /switch on/i);
   page.start(true);
-  click(page.controls.$root.find('[data-act="pass"]'));
+  click(page.shell.$root.find('[data-act="pass"]'));
   assert.equal(page.store.getState().pass, 1);
   assert.ok(stage.calls.camera.some(([name]) => name === 'floor'));
 });
 
 test('Facts and sources opens a dialog with the supplier values and closes with the page', async () => {
   const { page, $host } = await mountPage();
-  click(page.controls.$root.find('[data-act="facts"]'));
+  click(page.shell.$root.find('[data-act="facts"]'));
   const dialog = dom.window.document.querySelector('[role="dialog"]');
   assert.ok(dialog);
   assert.match(dialog.textContent, /62 L/);
@@ -778,7 +783,7 @@ test('leaving the page leaves no listener, timer or element behind', async () =>
   page.shell.openPanels();
   click(page.panel.$list.find('[data-part="motor"]'));
   page.stage.onFrame(() => {});
-  click(page.controls.$root.find('[data-act="facts"]'));
+  click(page.shell.$root.find('[data-act="facts"]'));
   assert.ok(page.lifecycle.listenerCount() > 20);
   page.destroy();
   assert.equal(page.lifecycle.listenerCount(), 0);

@@ -74,7 +74,7 @@ for (const [id, department, category, module] of MACHINES) {
 await write('Machines/index.json', { machines: summaries });
 
 const node = (label, extra = {}) => ({ id: label.toLowerCase().replace(/[^a-z0-9]+/g, '-'), label, ...extra });
-const machineNode = (summary) => node(summary.short, { route: summary.route, machineId: summary.id });
+const machineNode = (summary, tag) => node(summary.short, { route: summary.route, machineId: summary.id, ...(tag ? { tag } : {}) });
 const m = Object.fromEntries(summaries.map((s) => [s.id, s]));
 await write('Navigation/navigation.json', {
   departments: [
@@ -82,7 +82,7 @@ await write('Navigation/navigation.json', {
       node('Equipment', { children: [
         node('Vacuum Cleaner', { children: [
           node('Dry', { children: [node('CleanTech', { children: [machineNode(m['junior-103'])] })] }),
-          node('Wet', { children: [node('CleanTech', { children: [machineNode(m['junior-429'])] })] }),
+          node('Wet', { children: [node('CleanTech', { children: [machineNode(m['junior-429'], 'Wet & dry')] })] }),
         ] }),
         node('Scrubber Dryers', { children: [node('Lavor', { children: [machineNode(m['hyper-2000b'])] })] }),
       ] }),

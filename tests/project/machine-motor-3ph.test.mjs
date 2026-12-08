@@ -491,8 +491,11 @@ test('the page opens simple: the model, three buttons and the guide, with the pa
   const { component, $host } = await mountPage();
   assert.equal(component.shell.isOpen(), false);
   assert.equal($host.find('.machine-panels').prop('hidden'), true);
-  const names = $host.find('.machine-operate button').map((_i, node) => node.textContent.trim()).get();
-  assert.deepEqual(names, ['View inside', 'Connect virtual supply', 'Start the machine']);
+  // The three buttons are now the numbered guide tiles over the stage (View inside, Start the machine, then Experiment and Maintenance);
+  // Connect virtual supply stays in the slim row under the stage.
+  const names = $host.find('.guide-tile-button').map((_i, node) => node.textContent.trim()).get();
+  assert.deepEqual(names, ['View inside', 'Start the machine', 'Experiment', 'Maintenance']);
+  assert.deepEqual($host.find('.machine-operate button').map((_i, node) => node.textContent.trim()).get(), ['Connect virtual supply']);
   assert.ok($host.find('canvas').length === 1);
   assert.ok($host.find('.guide-toolbar button').length >= 3, 'the Machine Guide / Page Guide / Guide toolbar is there');
   assert.equal(component.view.rig.reducedMotion, false);

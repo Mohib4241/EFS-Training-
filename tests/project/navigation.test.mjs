@@ -181,3 +181,23 @@ test('destroy removes every listener: the toggle, menu, scrim, Escape and media 
   assert.equal(nav.state.narrow, true, 'the media query is no longer followed');
   nav = new Navigation(dom$(), navigation);
 });
+
+test('each department has its own id on the group (for its icon), and Junior 429 carries the "Wet & dry" tag', () => {
+  mountWide();
+  const ids = $('#nav-tree > details.nav-group').map((_, node) => node.getAttribute('data-node')).get();
+  assert.deepEqual(ids, ['soft-services', 'hard-services']);
+  const tagged = $('#nav-tree a.nav-link .nav-tag');
+  assert.equal(tagged.length, 1, 'only the node with a tag shows one');
+  assert.equal(tagged.text(), 'Wet & dry');
+  assert.equal(tagged.closest('a').attr('href'), '#/soft-services/equipment/junior-429');
+  assert.equal($('#nav-tree a.nav-link[href$="junior-103"] .nav-tag').length, 0);
+});
+
+test('the open machine is the only current link, also when it has a tag', () => {
+  mountWide();
+  nav.setRoute(parseHash('#/soft-services/equipment/junior-429'));
+  const current = $('#nav-tree [aria-current="page"]');
+  assert.equal(current.length, 1);
+  assert.equal(current.find('.nav-tag').text(), 'Wet & dry');
+  assert.equal(current.closest('details.nav-group[data-node="soft-services"]').length, 1);
+});

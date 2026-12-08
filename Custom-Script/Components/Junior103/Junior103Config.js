@@ -14,6 +14,20 @@ export const FAULT_IDS = Object.freeze(['clear', 'hose', 'filter']);
 export const FLOOR_MODES = Object.freeze(['hard', 'soft']);
 export const GUIDE_KINDS = Object.freeze(['machine', 'page', 'guide']);
 
+/**
+ * The page's own wording for the guide tiles over the stage and the line under it. `link: 'maintenance'` makes the tile a link to this
+ * machine's maintenance checklist; `body: true` gives a tile room for its steps; `start: true` marks the Start tile (the shell's button).
+ */
+export const LOOK = Object.freeze({
+  caption: 'Schematic model · not a service drawing',
+  tiles: Object.freeze([
+    { id: 'inside', title: 'View inside', hint: 'Open it out and point to a part', target: 'inside' },
+    { id: 'start', title: 'Start the machine', hint: 'Connect the plug, then switch on', target: 'startup', body: true, start: true },
+    { id: 'maintenance', title: 'Maintenance checklist', hint: 'Practise this machine’s tasks in 3D', target: 'maintenance', link: 'maintenance' },
+    { id: 'settings', title: 'Settings & facts', hint: 'Hard or soft floor, reset, supplier links', target: 'settings', body: true },
+  ]),
+});
+
 export const LAYER_COUNT = 4;
 export const SHELL_LAYER = 0;
 /** "Show inside" turns these see-through (the outer shell layer and the tank that hides the collector and filter). */

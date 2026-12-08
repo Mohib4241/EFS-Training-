@@ -15,24 +15,23 @@
 .j103-leader { stroke: var(--teal); stroke-width: 1.2; opacity: .7; }
 .j103-label.is-selected { border-color: var(--teal); background: var(--teal); color: var(--white); }
 
-/* Camera buttons: small, in the corner of the stage, still 44px to touch. */
-.j103-camera { position: absolute; right: 10px; bottom: 10px; z-index: 5; display: flex; gap: 6px; }
-.j103-camera-button { min-width: 44px; min-height: 44px; padding: 0 12px; border: 1px solid var(--line); border-radius: 999px; background: rgba(255, 255, 255, .94); color: var(--ink); font: 600 15px var(--font-body); cursor: pointer; }
+/* Camera buttons: a small group in the bottom-left corner of the stage, still 44px to touch. */
+.j103-camera { position: absolute; left: 12px; bottom: 12px; z-index: 5; display: flex; flex-wrap: wrap; gap: 6px; max-width: calc(100% - 24px); }
+.j103-camera-button { min-width: 44px; min-height: 44px; padding: 0 12px; border: 1px solid var(--line); border-radius: 999px; background: rgba(255, 255, 255, .94); color: var(--ink); font: 600 14px var(--font-body); cursor: pointer; }
 .j103-camera-button:hover { border-color: var(--teal); }
 .j103-camera-button[aria-pressed='true'] { background: var(--teal); border-color: var(--teal); color: var(--white); }
 .machine-stage .part-notes { z-index: 6; }
 
-/* Step by step controls: folded until asked for. */
-.j103-steps { border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); min-width: 0; }
-.j103-steps > summary { min-height: 44px; display: flex; align-items: center; padding: 0 16px; font: 600 15px var(--font-body); color: var(--ink); cursor: pointer; }
-.j103-steps-body { display: grid; gap: 12px; padding: 4px 16px 16px; }
-.j103-row { display: flex; flex-wrap: wrap; gap: 8px; }
-.j103-row .button[aria-pressed='true'] { border-color: var(--teal); background: var(--teal); color: var(--white); }
+/* The operating steps and the settings open inside their guide tiles. */
+.j103-steps, .j103-settings { display: grid; gap: 10px; min-width: 0; }
+.j103-row { display: grid; gap: 6px; }
+.j103-settings .j103-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.j103-settings .j103-row::before { content: attr(aria-label); grid-column: 1 / -1; color: var(--muted); font: 500 11px var(--font-mono); letter-spacing: .1em; text-transform: uppercase; }
+.j103-supplier { margin: 0; padding-left: 18px; font-size: 13px; }
 .j103-badge { justify-self: start; margin: 0; padding: 4px 12px; border-radius: 999px; background: var(--paper); color: var(--ink-soft); font: 500 13px var(--font-mono); letter-spacing: .06em; text-transform: uppercase; }
 .j103-badge.is-connected { background: #fff2e4; color: #8a4a10; }
 .j103-badge.is-running { background: var(--teal); color: var(--white); }
 .j103-progress { margin: 0; color: var(--ink-soft); font-size: 14px; }
-.j103-guide { min-width: 0; }
 
 /* Reading panels inside Parts & controls. */
 .j103-info { display: grid; gap: 16px; margin-top: 16px; }
@@ -51,7 +50,8 @@
 .j103-check-progress { margin: 0 0 8px; color: var(--ink-soft); font-size: 14px; }
 
 @media (max-width: 768px) {
-  .j103-camera { right: 6px; bottom: 6px; gap: 4px; }
+  /* On a phone the tiles take the bottom edge, so the camera buttons go to the top-left. */
+  .j103-camera { top: 8px; left: 8px; bottom: auto; gap: 4px; }
   .j103-camera-button { padding: 0 10px; }
 }
 @media (prefers-reduced-motion: reduce) {

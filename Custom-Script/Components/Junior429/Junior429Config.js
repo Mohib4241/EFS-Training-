@@ -4,6 +4,17 @@
  * Distances are scene units (about one metre per three units). They teach the layout; they are not measured dimensions.
  */
 export const MACHINE_ID = 'junior-429';
+
+/** The page's own wording for the guide tiles over the stage and the line under it (see MachineShell for the tile fields). */
+export const LOOK = Object.freeze({
+  caption: 'Schematic model · not a service drawing',
+  tiles: Object.freeze([
+    { id: 'inside', title: 'View inside', hint: 'Open it out and point to a part', target: 'inside' },
+    { id: 'start', title: 'Start the machine', hint: 'Connect the plug, then switch on', target: 'startup', body: true, start: true },
+    { id: 'maintenance', title: 'Maintenance checklist', hint: 'Practise this machine’s tasks in 3D', target: 'maintenance', link: 'maintenance' },
+    { id: 'settings', title: 'Settings & facts', hint: 'Wet or dry, floor setting, reset, facts', target: 'settings', body: true },
+  ]),
+});
 export const PICKUP_MODES = Object.freeze(['wet', 'dry']);
 export const FLOOR_MODES = Object.freeze(['hard', 'soft']);
 export const GUIDE_KINDS = Object.freeze(['machine', 'page', 'guide']);

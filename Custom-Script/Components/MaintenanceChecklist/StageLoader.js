@@ -1,28 +1,35 @@
-import { STAGE_KINDS, loadVacuumStage as defaultLoadVacuumStage, supportsWebGL as defaultSupportsWebGL } from './MaintenanceChecklistConfig.js';
+import {
+  STAGE_KINDS, TASK_KINDS, loadInspectionStage as defaultLoadInspectionStage, loadVacuumStage as defaultLoadVacuumStage, supportsWebGL as defaultSupportsWebGL,
+} from './MaintenanceChecklistConfig.js';
 import { assertStage } from './StageContract.js';
 import { createStage as createTextStage } from './TextStage.js';
 
 /**
- * Picks the stage for a task. A vacuum task gets the 3D stage (a dynamic import, so nothing 3D is downloaded for any other task);
- * the written TextStage is used when WebGL is not available, when the 3D module is missing or fails to load, and for the inspection
- * tasks. The result says which one was chosen and why, so the screen can tell the learner.
+ * Picks the stage for a task. A vacuum task gets the vacuum 3D stage; an inspection task gets the inspection 3D stage when the
+ * machine declares a scene (`loadScene`). Both are dynamic imports, so nothing 3D is downloaded for any other task. The written
+ * TextStage is used when WebGL is not available, when the 3D module is missing or fails to load, when an inspection task's machine has
+ * no scene, and (see openStage) when the 3D stage throws while it is built. The result says which one was chosen and why, so the
+ * screen can tell the learner.
  *
  * @returns {Promise<{createStage: Function, kind: 'three'|'text', reason: string}>}
  */
-export async function resolveStage(plan, { loadVacuumStage = defaultLoadVacuumStage, supportsWebGL = defaultSupportsWebGL, force = 'auto' } = {}) {
+export async function resolveStage(plan, {
+  loadVacuumStage = defaultLoadVacuumStage, loadInspectionStage = defaultLoadInspectionStage, loadScene = null, supportsWebGL = defaultSupportsWebGL, force = 'auto',
+} = {}) {
   // `fallback` is true only when 3D was wanted and could not be used; a task that is written steps by design does not say 3D is missing.
   const text = (reason, fallback = true) => ({ createStage: createTextStage, kind: 'text', reason, fallback });
   if (force === 'text') {
     return text('written steps');
   }
-  if (!STAGE_KINDS.includes(plan.kind)) {
+  const inspection = plan.kind === TASK_KINDS.INSPECTION;
+  if (inspection ? typeof loadScene !== 'function' : !STAGE_KINDS.includes(plan.kind)) {
     return text('written steps', false);
   }
   if (!supportsWebGL()) {
     return text('WebGL is not available');
   }
   try {
-    const module = await loadVacuumStage();
+    const module = await (inspection ? loadInspectionStage() : loadVacuumStage());
     if (typeof module?.default !== 'function') {
       return text('the 3D stage has no createStage');
     }

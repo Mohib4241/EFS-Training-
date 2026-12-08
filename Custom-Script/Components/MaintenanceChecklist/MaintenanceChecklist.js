@@ -25,6 +25,9 @@ import { buildLayout, paintHeader, paintLesson, paintModes, paintTabs, setLesson
  *   onPart            (partId | null) the part an inspection task wants looked at now (machine pages light it on their 3D model)
  *   clock             { now(), every(callback, ms) } for the lesson player (tests inject a fake clock)
  *   loadStage         () => Promise<{default: createStage}> replaces the import of Stage/VacuumStage.js
+ *   loadScene         () => Promise<{default: model}> the machine's own 3D model for its inspection tasks (Config/MachineRegistry.js
+ *                     `scene`). Without it the inspection tasks are shown as written steps
+ *   loadInspectionStage  () => Promise<{default: createStage}> replaces the import of Stage/InspectionStage.js
  *   supportsWebGL     () => boolean
  *   reducedMotion     boolean, default: the browser setting
  */
@@ -195,11 +198,15 @@ export default class MaintenanceChecklist extends MachineComponent {
     this.#buildPractice(plan, session);
     paintLesson(this.#root, this.#player);
 
-    const resolved = await resolveStage(plan, { loadVacuumStage: this.options.loadStage, supportsWebGL: this.options.supportsWebGL });
+    const { loadScene } = this.options;
+    const resolved = await resolveStage(plan, {
+      loadVacuumStage: this.options.loadStage, loadInspectionStage: this.options.loadInspectionStage, loadScene, supportsWebGL: this.options.supportsWebGL,
+    });
     if (token !== this.#token || this.lifecycle.destroyed) {
       return;
     }
-    const opened = await openStage(plan, { $host: $stage, task: plan, frames: plan.frames, lifecycle: session, ctx: this.ctx }, resolved);
+    const stageOptions = { $host: $stage, task: plan, frames: plan.frames, lifecycle: session, ctx: this.ctx, machine: this.machine, loadScene };
+    const opened = await openStage(plan, stageOptions, resolved);
     if (token !== this.#token || this.lifecycle.destroyed) {
       opened.stage.destroy();
       return;
@@ -210,6 +217,7 @@ export default class MaintenanceChecklist extends MachineComponent {
     session.add(() => opened.stage.destroy());
     opened.stage.onPracticeEvent(({ action }) => this.#practiceFromStage(id, action));
     opened.stage.setSpeed?.(this.#player.state.speed);
+    opened.stage.setCaptions?.(this.#player.state.captions);
     opened.stage.seek(this.#player.position.index);
     this.#syncStage(this.store.getState());
   }
@@ -230,6 +238,7 @@ export default class MaintenanceChecklist extends MachineComponent {
     }
     if (this.#stage) {
       this.#stage.setSpeed?.(lesson.speed);
+      this.#stage.setCaptions?.(lesson.captions);
       if (lesson.playing) {
         this.#stage.play();
       } else {

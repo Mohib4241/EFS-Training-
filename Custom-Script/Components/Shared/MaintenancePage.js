@@ -1,4 +1,4 @@
-import { MAINTENANCE_MODULE } from '../../Config/MachineRegistry.js';
+import { MACHINE_MODULES, MAINTENANCE_MODULE } from '../../Config/MachineRegistry.js';
 import { $ } from '../../Utils/jq.js';
 import { escapeHtml } from '../../Utils/DOMUtils.js';
 
@@ -10,7 +10,8 @@ export const clearChecklistProgress = () => PROGRESS.clear();
 
 /**
  * Shared by the two Maintenance Checklist pages. Without a machine in the address it lists the machines of that
- * department; with one it loads the Maintenance Checklist module for it.
+ * department; with one it loads the Maintenance Checklist module for it, and gives it the loader of the machine's own 3D model
+ * (MACHINE_MODULES[id].scene) when the machine has one, so its inspection lessons play inside that model.
  */
 export default class MaintenancePage {
   #component = null;
@@ -49,6 +50,7 @@ export default class MaintenancePage {
       maintenance,
       department: this.department,
       ctx: this.ctx,
+      loadScene: MACHINE_MODULES[machine.id]?.scene,
       progress: PROGRESS.get(machine.id),
       onProgress: (snapshot) => PROGRESS.set(machine.id, snapshot),
     });

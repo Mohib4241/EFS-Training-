@@ -3,10 +3,9 @@
 /* The stage: the 3D canvas, the camera buttons, the labels and the hover tip. */
 .hyper-canvas { cursor: grab; touch-action: none; outline-offset: -3px; }
 .hyper-canvas:active { cursor: grabbing; }
-.hyper-fallback { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; padding: 24px; text-align: center; color: var(--white); background: var(--night); }
+.hyper-fallback { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; padding: 24px; text-align: center; color: var(--ink); background: var(--paper); }
 .hyper-fallback[hidden] { display: none; }
-.hyper-scene-note { position: absolute; left: 12px; top: 10px; margin: 0; padding: 3px 8px; border-radius: 999px; background: rgba(255, 255, 255, .78); color: var(--ink-soft); font: 500 11px var(--font-mono); letter-spacing: .08em; text-transform: uppercase; pointer-events: none; }
-.hyper-camera { position: absolute; right: 10px; top: 10px; z-index: 4; display: grid; gap: 6px; }
+.hyper-camera { position: absolute; left: 12px; bottom: 12px; z-index: 4; display: flex; gap: 6px; }
 .hyper-camera-button { width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 50%; background: rgba(255, 255, 255, .92); color: var(--ink); font: 600 20px var(--font-body); line-height: 1; cursor: pointer; box-shadow: var(--shadow); }
 .hyper-camera-button:hover { background: var(--white); border-color: var(--teal); }
 .hyper-hover-anchor { position: absolute; width: 1px; height: 1px; left: 0; top: 0; pointer-events: none; }
@@ -16,18 +15,13 @@
 .hyper-label { position: absolute; left: 0; top: 0; padding: 2px 8px; border-radius: 6px; background: rgba(255, 255, 255, .92); border: 1px solid var(--line); color: var(--ink); font: 600 12px var(--font-body); line-height: 18px; white-space: nowrap; will-change: transform; }
 .hyper-label[hidden] { display: none; }
 
-/* The toolbar button that opens the machine out. */
-.hyper-inside[aria-pressed='true'] { background: var(--teal); border-color: var(--teal); color: var(--white); }
-
-/* Operating controls: folded until the learner opens them. */
-.hyper-operate { flex: 1 1 100%; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); }
-.hyper-operate > summary { display: flex; align-items: center; min-height: 44px; padding: 0 16px; font: 600 15px var(--font-body); color: var(--teal-deep); cursor: pointer; }
-.hyper-operate-body { display: grid; gap: 12px; padding: 4px 16px 16px; }
-.hyper-sequence { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+/* Operating controls: they open inside the Start tile, folded until the learner opens it. */
+.hyper-operate, .hyper-operate-body { display: grid; gap: 10px; min-width: 0; }
+.hyper-sequence { display: grid; gap: 6px; }
 .hyper-sequence .button[aria-pressed='true'] { background: var(--teal); border-color: var(--teal); color: var(--white); }
 .hyper-pill { display: inline-flex; align-items: center; min-height: 32px; padding: 0 12px; border-radius: 999px; background: var(--paper); color: var(--ink-soft); font: 600 13px var(--font-mono); }
 .hyper-pill.is-running { background: var(--mint); color: var(--teal-deep); }
-.hyper-group { display: grid; gap: 2px; margin: 0; padding: 8px 12px; border: 1px solid var(--line); border-radius: 12px; }
+.hyper-group { display: grid; gap: 0; margin: 0; padding: 4px 10px; border: 1px solid var(--line); border-radius: 12px; min-width: 0; }
 .hyper-group legend { padding: 0 6px; font: 500 12px var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
 .hyper-check { display: flex; align-items: center; gap: 10px; min-height: 44px; font: 500 15px var(--font-body); color: var(--ink); cursor: pointer; }
 .hyper-check input { width: 22px; height: 22px; accent-color: var(--teal); }
@@ -41,6 +35,6 @@
 }
 
 @media (max-width: 768px) {
-  .hyper-scene-note { display: none; }
-  .hyper-operate-body { padding: 4px 12px 14px; }
+  /* On a phone the tiles take the bottom edge, so the camera buttons go to the top-left. */
+  .hyper-camera { top: 8px; left: 8px; bottom: auto; }
 }

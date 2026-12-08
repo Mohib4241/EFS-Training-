@@ -485,7 +485,11 @@ test('the page opens collapsed with the machine, the Start button and the guide'
   assert.equal(page.shell.$sheet.prop('hidden'), true);
   assert.equal($('.j103-canvas').length, 1);
   assert.equal(page.shell.$startButton.text(), 'Start the machine');
-  assert.equal($('.j103-steps').prop('open'), false, 'the step-by-step controls start folded');
+  // The step-by-step controls used to be a folded panel under the stage; they now open inside the Start tile (same intent: folded first).
+  assert.equal(page.shell.tiles.isExpanded('start'), false, 'the operating steps start folded');
+  assert.equal($('.j103-steps').closest('.guide-tile-body').prop('hidden'), true);
+  assert.deepEqual($('.guide-tile').map((_i, node) => node.getAttribute('data-tile')).get(), ['inside', 'start', 'maintenance', 'settings']);
+  assert.equal($('.guide-tile[data-active="true"]').attr('data-tile'), 'inside', 'only the first tile is the chosen one');
   assert.ok($('.guide-toolbar').length === 1, 'the guide toolbar is there');
   assert.equal(page.scene.parts.size, dtoParts.length);
   assert.equal($('.part-row').length, dtoParts.length + 1, 'every part is in the list, plus the whole machine');

@@ -41,6 +41,9 @@ const TIPS = [
  * fake createRenderer and env), guide (a GuideDto), maintenance (a MaintenanceDto), audioIndex, narrator (speech overrides).
  */
 export default class Motor3Phase extends MachineComponent {
+  /** The page heading may take its own words from here (see EquipmentPage). */
+  static look = CONFIG.LOOK;
+
   shell = null;
   scene = null;
   view = null;
@@ -71,14 +74,15 @@ export default class Motor3Phase extends MachineComponent {
       $host: this.$host,
       lifecycle: this.lifecycle,
       machine: this.machine,
+      tiles: CONFIG.LOOK.tiles,
+      caption: CONFIG.LOOK.caption,
       start: { label: 'Start the machine', activeLabel: 'Stop the machine', onToggle: (running) => this.act({ type: 'run', on: running }) },
     });
     const { $operate, $toolbar } = this.shell;
-    $operate.attr('data-guide-target', 'startup');
-    this.$view = this.button('view', 'View inside', 'button button-ghost');
-    this.$view.attr('data-guide-target', 'inside');
+    // "View inside", the experiment and the maintenance link are guide tiles over the stage; Connect, Cutaway, Labels and the camera stay in the slim row.
+    this.$view = this.shell.tile('inside').$button.attr('data-m3p', 'view');
     this.$connect = this.button('connect', 'Connect virtual supply', 'button button-ghost');
-    $operate.prepend(this.$view, this.$connect);
+    $operate.prepend(this.$connect);
 
     this.$cutaway = this.button('cutaway', 'Cutaway', 'button button-ghost');
     this.$labels = this.button('labels', 'Labels', 'button button-ghost');
@@ -216,7 +220,9 @@ export default class Motor3Phase extends MachineComponent {
         $host: this.shell.$guide,
         audioIndex: this.options.audioIndex ?? null,
         narrator: this.options.narrator ?? {},
-        targets: { canvas: () => this.view?.canvas ?? this.shell.$stage, inside: this.$view, startup: this.shell.$operate },
+        targets: {
+          canvas: () => this.view?.canvas ?? this.shell.$stage, inside: this.$view, startup: this.shell.tile('start').$item, maintenance: this.shell.tile('maintenance').$button,
+        },
         onFrame: (frame, phase) => phase === 'spoken' && this.guideStep(frame.id),
         onTourStart: (kind) => this.guideStarted(kind),
         onTourEnd: (info) => this.guideEnded(info),

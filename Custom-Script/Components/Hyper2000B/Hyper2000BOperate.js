@@ -2,23 +2,24 @@ import { $ } from '../../Utils/jq.js';
 import { el } from '../../Utils/DOMUtils.js';
 
 /**
- * The folded "Operating controls" panel: the working sequence (enable the virtual battery, run the demonstration), the three
- * separate jobs (solution, brush, suction), where the brush and the squeegee are (down on the floor or lifted), the flow paths,
- * and one sentence that says what the machine is doing. It is folded until the learner opens it.
+ * The operating controls that open inside the "Start the machine" tile: the working sequence (enable the virtual battery, run the
+ * demonstration), the three separate jobs (solution, brush, suction), where the brush and the squeegee are (down on the floor or
+ * lifted), the flow paths, and one sentence that says what the machine is doing. They are folded until the learner opens the tile.
  *
- * new OperatePanel({ $host, lifecycle, onConnect(), onRun(), onFunction(key, on), onContact(part, down), onFlow(on) })
- * sync(state, result) paints the state (no callbacks). open(bool) folds or unfolds it.
+ * new OperatePanel({ $host, lifecycle, isOpen(), setOpen(bool), onConnect(), onRun(), onFunction(key, on), onContact(part, down), onFlow(on) })
+ * sync(state, result) paints the state (no callbacks). open(bool) folds or unfolds the tile body through setOpen.
  */
 const JOBS = [['solution', 'Solution feed'], ['brush', 'Brush'], ['suction', 'Suction recovery']];
 const CONTACTS = [['brush', 'Brush on the floor'], ['squeegee', 'Squeegee on the floor']];
 
 export default class OperatePanel {
   constructor({
-    $host, lifecycle, onConnect = () => {}, onRun = () => {}, onFunction = () => {}, onContact = () => {}, onFlow = () => {},
+    $host, lifecycle, isOpen = () => false, setOpen = () => {}, onConnect = () => {}, onRun = () => {}, onFunction = () => {}, onContact = () => {}, onFlow = () => {},
   }) {
     this.lifecycle = lifecycle;
-    this.$root = el('details', { class: 'hyper-operate', 'data-guide-target': 'startup' });
-    this.$root.append(el('summary', {}, 'Operating controls'));
+    this.isOpenNow = isOpen;
+    this.setOpenNow = setOpen;
+    this.$root = el('div', { class: 'hyper-operate' });
     const $body = el('div', { class: 'hyper-operate-body' });
 
     const $sequence = el('div', { class: 'hyper-sequence' });
@@ -60,11 +61,11 @@ export default class OperatePanel {
   }
 
   open(on = true) {
-    this.$root.prop('open', Boolean(on));
+    this.setOpenNow(Boolean(on));
   }
 
   isOpen() {
-    return Boolean(this.$root.prop('open'));
+    return Boolean(this.isOpenNow());
   }
 
   /** Paint the state and what it means. `result` is operatingResult(state). */

@@ -1,4 +1,26 @@
-.equipment-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
-.equipment-head h1 { margin: 0; }
-.equipment-links { display: flex; flex-wrap: wrap; gap: 8px; }
+/* The machine page heading: eyebrow, title and one sentence on the left; "Choose equipment" and the Guide controls on the right. */
+.equipment-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 14px 24px; margin-bottom: 14px; }
+.equipment-titles { min-width: 0; flex: 1 1 520px; }
+.equipment-head .eyebrow { margin: 0 0 6px; font-size: 11px; letter-spacing: .12em; }
+.equipment-head h1 { margin: 0; font-size: clamp(26px, 2.6vw, 40px); }
+.equipment-subtitle { margin: 6px 0 0; max-width: 62ch; color: var(--ink-soft); font-size: 16px; }
+.equipment-subtitle:empty { display: none; }
+.equipment-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px 12px; min-width: 0; }
+.equipment-select { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
+.equipment-select-label { color: var(--muted); font: 500 12px var(--font-mono); letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; }
+.equipment-select select { min-height: 44px; max-width: 100%; padding: 0 34px 0 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--white); color: var(--ink); font: 600 15px var(--font-body); cursor: pointer; }
+.equipment-guide { min-width: 0; }
+.equipment-guide .guide-toolbar { padding: 0; }
+.equipment-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
 .machine-host { min-height: 60vh; }
+
+@media (max-width: 768px) {
+  .equipment-head { gap: 10px; margin-bottom: 10px; }
+  .equipment-subtitle { font-size: 14px; }
+  .equipment-tools { justify-content: flex-start; width: 100%; }
+  .equipment-select { width: 100%; }
+  .equipment-select select { flex: 1 1 auto; min-width: 0; }
+  .equipment-select-label { flex: none; }
+  .equipment-guide { width: 100%; }
+  .equipment-head h1 { font-size: 26px; }
+}

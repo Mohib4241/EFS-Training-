@@ -43,7 +43,7 @@ function aboutBlock(machine) {
 export function buildPanels({ $panels, machine }) {
   const hosts = {};
   SECTIONS.forEach(({ key, title, open }) => {
-    const $section = el('details', { class: `motor-section motor-section-${key}`, open: Boolean(open) });
+    const $section = el('details', { class: `motor-section motor-section-${key}`, 'data-section': key, open: Boolean(open) });
     const $body = el('div', { class: 'motor-section-body' });
     $section.append(el('summary', {}, title), $body);
     $panels.append($section);

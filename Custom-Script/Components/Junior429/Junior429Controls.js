@@ -30,11 +30,15 @@ function section(title, name, open = false) {
 }
 
 /**
- * The page's own controls: the working steps (wet or dry setup, plug, power, floor tool, markers), the view controls (camera, part names,
- * airflow, see-through, reset) and the slots for the parts list and the fault finder. Sections are folded until opened.
- * buildControls({ $host, lifecycle, onAct(action, value) }) returns { $root, slots: {parts, faults}, paint(state) }
+ * The page's own controls. The working steps (plug, switch on) open inside the "Start the machine" tile; the setup and the rest
+ * (wet or dry setup, floor setting, practice, Reset everything, facts and sources) open inside "Settings & facts". The view controls
+ * (camera, part names, airflow, see-through) and the slots for the parts list and the fault finder are folded sections in Parts & controls.
+ * Without the two tile hosts the same controls fold into an "Operate" section there instead.
+ * buildControls({ $host, lifecycle, onAct(action, value), $start?, $settings? }) returns { $root, slots: {parts, faults}, paint(state), sections }
  */
-export function buildControls({ $host, lifecycle, onAct }) {
+export function buildControls({
+  $host, lifecycle, onAct, $start = null, $settings = null,
+}) {
   const $root = el('div', { class: 'j429-controls' });
   const operate = section('Operate', 'operate', true);
   const group = (label, items) => {
@@ -55,25 +59,39 @@ export function buildControls({ $host, lifecycle, onAct }) {
   $practice.append(button(['stroke', 'Move floor tool', 'Sweep the tool over the markers'], 'button button-ghost'), button(['pass', 'One pass', 'One practice pass over the markers']), button(['markers', 'Reset markers', 'Put the markers back']));
   const $progress = el('p', { class: 'j429-progress', 'data-role': 'progress' });
   const $instruction = el('p', { class: 'j429-note', 'data-role': 'instruction' });
-  operate.$body.append($mode, $config, $row, $floor, $practice, $progress, $instruction);
+  const $more = el('div', { class: 'j429-row' });
+  $more.append(button(['reset', 'Reset everything', 'R: assembled, switched off, unplugged, camera reset']), button(['facts', 'Facts and sources', 'Supplier values and where they come from']));
+  const tiled = Boolean($start && $settings);
+  if (tiled) {
+    const $steps = el('div', { class: 'j429-steps' });
+    $steps.append($row, $instruction);
+    const $setup = el('div', { class: 'j429-settings' });
+    $setup.append($mode, $config, $floor, $practice, $progress, $more);
+    $start.append($steps);
+    $settings.append($setup);
+    lifecycle.add(() => {
+      $steps.remove();
+      $setup.remove();
+    });
+  } else {
+    operate.$body.append($mode, $config, $row, $floor, $practice, $progress, $instruction, $more);
+  }
 
   const view = section('View', 'view');
   const $camera = el('div', { class: 'j429-group', role: 'group', 'aria-label': 'Camera' });
   CAMERA.forEach((item) => $camera.append(button(item)));
   const $toggles = el('div', { class: 'j429-group', role: 'group', 'aria-label': 'View options' });
   TOGGLES.forEach((item) => $toggles.append(button(item, 'button button-ghost j429-toggle')));
-  const $more = el('div', { class: 'j429-row' });
-  $more.append(button(['reset', 'Reset everything', 'R: assembled, switched off, unplugged, camera reset']), button(['facts', 'Facts and sources', 'Supplier values and where they come from']));
-  view.$body.append($camera, $toggles, $more);
+  view.$body.append($camera, $toggles);
 
   const parts = section('Parts', 'parts', true);
   const faults = section('Fault finder', 'faults');
-  $root.append(operate.$details, view.$details, parts.$details, faults.$details);
+  $root.append(...(tiled ? [] : [operate.$details]), view.$details, parts.$details, faults.$details);
   $host.append($root);
-  lifecycle.on($root, 'click', '[data-act]', (event) => {
+  [$root, ...(tiled ? [$start, $settings] : [])].forEach(($scope) => lifecycle.on($scope, 'click', '[data-act]', (event) => {
     const $target = $(event.currentTarget);
     onAct($target.attr('data-act'), $target.attr('data-value') ?? null);
-  });
+  }));
   lifecycle.add(() => $root.remove());
 
   const pressed = ($scope, test) => $scope.find('[data-value]').each((_i, node) => {
@@ -96,7 +114,7 @@ export function buildControls({ $host, lifecycle, onAct }) {
     $plug.text(state.connected ? 'Disconnect plug' : 'Connect plug').attr('aria-pressed', String(state.connected));
     $power.text(state.running ? 'Switch off' : 'Switch on').attr('aria-pressed', String(state.running));
     $badge.text(statusText(state)).toggleClass('is-running', state.running);
-    operate.$body.find('[data-act="stroke"]').text(state.stroke ? 'Pause floor tool' : 'Move floor tool').attr('aria-pressed', String(state.stroke));
+    $practice.find('[data-act="stroke"]').text(state.stroke ? 'Pause floor tool' : 'Move floor tool').attr('aria-pressed', String(state.stroke));
     $progress.text(`${state.picked} / ${state.total} ${wet ? 'liquid' : 'dust'} markers picked up`).toggleClass('is-complete', state.picked === state.total);
     const fault = state.fault !== null && state.fault !== 'clear';
     $instruction.text(fault ? TEXT.instructionFault : wet ? TEXT.instructionWet : TEXT.instruction);
@@ -107,6 +125,6 @@ export function buildControls({ $host, lifecycle, onAct }) {
   }
 
   return {
-    $root, slots: { parts: parts.$body, faults: faults.$body }, paint, sections: { operate: operate.$details, view: view.$details, parts: parts.$details, faults: faults.$details },
+    $root, slots: { parts: parts.$body, faults: faults.$body }, paint, sections: { operate: tiled ? null : operate.$details, view: view.$details, parts: parts.$details, faults: faults.$details },
   };
 }

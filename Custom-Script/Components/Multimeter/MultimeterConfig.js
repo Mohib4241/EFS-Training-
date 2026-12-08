@@ -168,3 +168,17 @@ export const REVEAL_OPENING = Object.freeze([0, 35, 70, 70]);
 
 /** Chart: how many points the reading curve has. */
 export const CURVE_POINTS = 25;
+
+/**
+ * The page's own wording for the guide tiles over the stage and the line under it. `section` opens that part of Parts & controls,
+ * `link: 'maintenance'` makes the tile a link to this machine's maintenance checklist, `start: true` marks the Start tile (the shell's button).
+ */
+export const LOOK = Object.freeze({
+  caption: 'Conceptual geometry · motion slowed',
+  tiles: Object.freeze([
+    { id: 'inside', title: 'View inside', hint: 'Open it out and point to a part', target: 'inside' },
+    { id: 'start', title: 'Start measuring', hint: 'Choose a function and take a reading', target: 'startup', start: true },
+    { id: 'experiment', title: 'Experiment', hint: 'Change one input and see the result', target: 'experiment', section: 'experiment' },
+    { id: 'maintenance', title: 'Maintenance', hint: 'Watch the checks, then practise them', target: 'maintenance', link: 'maintenance' },
+  ]),
+});

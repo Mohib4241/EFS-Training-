@@ -68,6 +68,10 @@ test('the contracts reject malformed data with clear problems', () => {
   assert.throws(() => assertGuide({ machineId: 'x', languages: ['english'], frames: { guide: {}, page: {}, machine: {} } }), ContractError);
   assert.throws(() => assertNavigation({ departments: [] }), ContractError);
   assert.throws(() => assertNavigation(null), ContractError);
+  const withTag = (tag) => ({ departments: [{ id: 'd', label: 'D', children: [{ id: 'm', label: 'M', route: '#/d/m', machineId: 'm', tag }] }] });
+  assertNavigation(withTag('Wet & dry'));
+  assert.throws(() => assertNavigation(withTag('')), /tag/);
+  assert.throws(() => assertNavigation(withTag(7)), /tag/);
 });
 
 test('the API service and the fixture source expose the same methods (so the backend can replace fixtures)', async () => {

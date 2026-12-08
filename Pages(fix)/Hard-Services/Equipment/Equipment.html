@@ -1,14 +1,22 @@
 <section class="equipment" aria-labelledby="equipment-title">
   <header class="equipment-head">
-    <div>
+    <div class="equipment-titles">
       <p class="eyebrow" data-category></p>
       <h1 id="equipment-title" data-title></h1>
+      <p class="equipment-subtitle" data-subtitle></p>
     </div>
-    <nav class="equipment-links" aria-label="Machine links">
-      <a class="button button-ghost" data-previous href="#/home">← <span data-name></span></a>
-      <a class="button button-ghost" data-maintenance-link href="#/home">Maintenance Checklist</a>
-      <a class="button button-ghost" data-next href="#/home"><span data-name></span> →</a>
-    </nav>
+    <div class="equipment-tools">
+      <label class="equipment-select">
+        <span class="equipment-select-label">Choose equipment</span>
+        <select data-equipment-select aria-label="Choose equipment"></select>
+      </label>
+      <div class="equipment-guide" data-guide-slot></div>
+    </div>
   </header>
   <div class="machine-host" data-machine-host></div>
+  <nav class="equipment-links" aria-label="Machine links">
+    <a class="button button-ghost" data-previous href="#/home">← <span data-name></span></a>
+    <a class="button button-ghost" data-maintenance-link href="#/home">Maintenance Checklist</a>
+    <a class="button button-ghost" data-next href="#/home"><span data-name></span> →</a>
+  </nav>
 </section>

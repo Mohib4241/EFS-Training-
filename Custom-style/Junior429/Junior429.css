@@ -3,13 +3,13 @@
 .machine-shell { position: relative; }
 .j429-canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; outline-offset: -3px; }
 .j429-canvas:active { cursor: grabbing; }
-.j429-loading { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; padding: 24px; text-align: center; color: var(--white); font: 500 16px var(--font-body); pointer-events: none; }
+.j429-loading { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; padding: 24px; text-align: center; color: var(--ink-soft); font: 500 16px var(--font-body); pointer-events: none; }
 .j429-loading[role='alert'] { pointer-events: auto; }
 
-/* the three small camera buttons on the model */
-.j429-camera { position: absolute; right: 10px; bottom: 10px; display: flex; gap: 6px; z-index: 3; }
-.j429-camera-button { min-width: 44px; min-height: 44px; padding: 0 12px; border: 1px solid rgba(255, 255, 255, .35); border-radius: 999px; background: rgba(12, 47, 51, .72); color: var(--white); font: 600 17px var(--font-body); cursor: pointer; }
-.j429-camera-button:hover { background: rgba(8, 126, 131, .9); }
+/* the three small camera buttons on the model, in the bottom-left corner of the stage */
+.j429-camera { position: absolute; left: 12px; bottom: 12px; display: flex; gap: 6px; z-index: 3; }
+.j429-camera-button { min-width: 44px; min-height: 44px; padding: 0 12px; border: 1px solid var(--line); border-radius: 999px; background: rgba(255, 255, 255, .94); color: var(--ink); font: 600 15px var(--font-body); cursor: pointer; }
+.j429-camera-button:hover { border-color: var(--teal); }
 
 /* the card that names the part under the pointer */
 .j429-hover { position: absolute; z-index: 4; display: grid; gap: 2px; max-width: 240px; padding: 8px 12px; border-radius: 10px; background: var(--white); color: var(--ink); box-shadow: var(--shadow); font: 400 13px/1.35 var(--font-body); pointer-events: none; }
@@ -33,7 +33,11 @@
 .j429-progress.is-complete { color: var(--teal-deep); }
 .j429-badge { padding: 4px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--paper); font: 500 12px var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); }
 .j429-badge.is-running { background: var(--teal); border-color: var(--teal); color: var(--white); }
-.j429-inside[aria-pressed='true'] { background: var(--teal); border-color: var(--teal); color: var(--white); }
+/* the operating steps and the settings open inside their guide tiles */
+.j429-steps, .j429-settings { display: grid; gap: 10px; min-width: 0; }
+.j429-steps .j429-row, .j429-settings .j429-row { display: grid; gap: 6px; }
+.j429-settings .j429-group { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.j429-steps .j429-note, .j429-settings .j429-note, .j429-settings .j429-progress { font-size: 12px; }
 
 /* facts dialog */
 .j429-specs { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; margin: 0 0 10px; }
@@ -45,6 +49,7 @@
   .j429-canvas, .j429-camera-button { transition: none; }
 }
 @media (max-width: 768px) {
-  .j429-camera { right: 8px; bottom: 8px; }
+  /* On a phone the tiles take the bottom edge, so the camera buttons go to the top-left. */
+  .j429-camera { top: 8px; left: 8px; bottom: auto; }
   .j429-hover { display: none; }
 }

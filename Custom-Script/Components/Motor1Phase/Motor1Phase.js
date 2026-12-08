@@ -34,6 +34,9 @@ const OPENING_KEYS = ['ArrowUp', 'ArrowDown', 'Home', 'End'];
  * new Motor1Phase({ machine, ctx, createStage? })   createStage(options) -> stage lets a test give a fake 3D stage.
  */
 export default class Motor1Phase extends MachineComponent {
+  /** The page heading may take its own words from here (see EquipmentPage). */
+  static look = CONFIG.LOOK;
+
   constructor(options) {
     super(options);
     this.stage = null;
@@ -56,14 +59,17 @@ export default class Motor1Phase extends MachineComponent {
       $host: this.$host,
       lifecycle,
       machine,
+      tiles: CONFIG.LOOK.tiles,
+      caption: CONFIG.LOOK.caption,
       start: { label: 'Start the machine', activeLabel: 'Stop the machine', onToggle: (running) => this.#start(running) },
     });
     const { shell } = this;
     this.$connect = el('button', { type: 'button', class: 'button button-ghost machine-connect', 'aria-pressed': 'false', title: 'Connect the virtual supply. The motor stays off until you start it.' }, 'Connect supply');
-    this.$inside = el('button', { type: 'button', class: 'button button-ghost machine-inside', 'aria-pressed': 'false', title: 'Open the model out so every part can be seen.' }, 'View inside');
+    // "View inside", the experiment and the maintenance link are guide tiles over the stage; Connect supply and Inspect stay in the slim row.
+    this.$inside = shell.tile('inside').$button.attr({ 'aria-pressed': 'false', title: 'Open the model out so every part can be seen.' });
     this.$inspect = el('button', { type: 'button', class: 'button button-ghost machine-inspect', 'aria-pressed': 'false', title: 'Look at the motor the way you would on a walk-round.' }, 'Inspect');
     shell.$operate.prepend(this.$connect);
-    shell.$operate.append(this.$inside, this.$inspect);
+    shell.$operate.append(this.$inspect);
 
     this.overlay = buildOverlay({
       $stage: shell.$stage,
@@ -201,8 +207,8 @@ export default class Motor1Phase extends MachineComponent {
         targets: {
           canvas: () => this.shell.$stage,
           inside: () => this.$inside,
-          startup: () => this.shell.$operate,
-          maintenance: () => this.$inspect,
+          startup: () => this.shell.tile('start').$item,
+          maintenance: () => this.shell.tile('maintenance').$button,
         },
         onFrame: (frame, phase) => (phase === 'spoken' ? runGuideStep(frame, this.machine, (action) => this.#do(action)) : undefined),
         onTourStart: (kind) => {

@@ -4,30 +4,46 @@ import { DUST } from './Junior103Config.js';
 import { collected, isCutaway, powerStatus } from './Junior103State.js';
 
 /**
- * The "Start the machine step by step" panel: plug, power, the see-inside toggle, the floor tool and the airflow switch.
- * It folds away (collapsed first). Buttons only report what the learner pressed (onAction(name)); the page decides what happens,
- * and the state rules say yes or no.
+ * The controls that live inside two guide tiles: "Start the machine" (the working steps: plug, power, see inside) and
+ * "Settings & facts" (the floor tool, hard or soft floor, the airflow switch, Reset all, the fault choice and the supplier links).
+ * Both open in place and are closed first. Buttons only report what the learner pressed (onAction(name)); the page decides what
+ * happens, and the state rules say yes or no.
  */
 export default class Junior103Controls {
-  constructor({ $host, lifecycle, onAction = () => {} }) {
+  constructor({ $start, $settings, machine = {}, lifecycle, isOpen = () => false, setOpen = () => {}, onAction = () => {} }) {
     this.lifecycle = lifecycle;
     this.onAction = onAction;
-    this.$root = el('details', { class: 'j103-steps', 'data-guide-target': 'startup' });
-    this.$root.append(el('summary', {}, 'Start the machine step by step'));
-    const $body = el('div', { class: 'j103-steps-body' });
+    this.isOpenNow = isOpen;
+    this.setOpenNow = setOpen;
+    this.$root = el('div', { class: 'j103-steps' });
     this.$badge = el('p', { class: 'j103-badge', role: 'status' });
-    $body.append(this.$badge);
-    $body.append(this.row('Power', [['connect', '1 · Connect plug'], ['power', '2 · Switch on'], ['shell', 'See inside']]));
-    $body.append(this.row('Floor tool', [['stroke', 'Move floor tool'], ['pass', 'One pickup pass'], ['floor-hard', 'Hard floor'], ['floor-soft', 'Soft floor'], ['reset-dust', 'Reset dust'], ['floor-view', 'Floor view']]));
-    $body.append(this.row('Air path', [['airflow', 'Show airflow']]));
-    $body.append(this.row('Reset', [['reset-all', 'Reset all']]));
+    this.$root.append(this.$badge, this.row('Power', [['connect', '1 · Connect plug'], ['power', '2 · Switch on'], ['shell', 'See inside']]));
+    this.$settings = el('div', { class: 'j103-settings' });
+    this.$settings.append(this.row('Floor tool', [['stroke', 'Move floor tool'], ['pass', 'One pickup pass'], ['floor-hard', 'Hard floor'], ['floor-soft', 'Soft floor'], ['reset-dust', 'Reset dust'], ['floor-view', 'Floor view']]));
+    this.$settings.append(this.row('Air path', [['airflow', 'Show airflow']]));
+    this.$settings.append(this.row('Reset', [['reset-all', 'Reset all']]));
     this.$faults = el('div', { class: 'j103-faults' });
     this.$progress = el('p', { class: 'j103-progress', role: 'status' });
-    $body.append(this.$faults, this.$progress);
-    this.$root.append($body);
-    $host.append(this.$root);
-    this.lifecycle.on(this.$root, 'click', '[data-action]', (event) => this.onAction($(event.currentTarget).attr('data-action')));
-    this.lifecycle.add(() => this.$root.remove());
+    this.$settings.append(this.$faults, this.$progress, this.links(machine));
+    $start.append(this.$root);
+    $settings.append(this.$settings);
+    this.lifecycle.on($start, 'click', '[data-action]', (event) => this.onAction($(event.currentTarget).attr('data-action')));
+    this.lifecycle.on($settings, 'click', '[data-action]', (event) => this.onAction($(event.currentTarget).attr('data-action')));
+    this.lifecycle.add(() => {
+      this.$root.remove();
+      this.$settings.remove();
+    });
+  }
+
+  /** The supplier's data sheet and product page, when the machine data has them. */
+  links(machine) {
+    const $list = el('ul', { class: 'j103-supplier', 'aria-label': 'Supplier links' });
+    [['sheet', 'Supplier data sheet'], ['product', 'Supplier product page']].forEach(([key, label]) => {
+      if (machine[key]) {
+        $list.append(el('li').append(el('a', { href: machine[key], target: '_blank', rel: 'noopener noreferrer' }, label)));
+      }
+    });
+    return $list;
   }
 
   row(label, buttons) {
@@ -37,15 +53,16 @@ export default class Junior103Controls {
   }
 
   button(action) {
-    return this.$root.find(`[data-action="${action}"]`);
+    return this.$root.add(this.$settings).find(`[data-action="${action}"]`);
   }
 
+  /** Open or fold the steps of the Start tile. */
   open(on = true) {
-    this.$root.prop('open', Boolean(on));
+    this.setOpenNow(Boolean(on));
   }
 
   get isOpen() {
-    return this.$root.prop('open');
+    return this.isOpenNow();
   }
 
   /** Paint the state: button names, pressed states and the badge. Idempotent. */

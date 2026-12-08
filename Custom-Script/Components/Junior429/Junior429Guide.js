@@ -21,8 +21,8 @@ export async function mountGuide(page) {
     targets: {
       canvas: page.shell.$stage,
       inside: page.$inside,
-      startup: page.shell.$startButton,
-      maintenance: () => document.querySelector('[data-maintenance-link]') ?? page.shell.$partsButton,
+      startup: page.shell.tile('start').$item,
+      maintenance: page.shell.tile('maintenance').$button,
     },
     onFrame: frameAction,
     onTourStart: (kind) => page.guideStart(kind),

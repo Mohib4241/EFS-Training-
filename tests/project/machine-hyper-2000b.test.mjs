@@ -511,7 +511,10 @@ test('the page opens collapsed: the machine, a start button and the guide; the p
   const { component, $host } = await mountPage();
   assert.equal($host.find('.machine-start').length, 1);
   assert.equal($host.find('.machine-panels').prop('hidden'), true);
-  assert.equal($host.find('.hyper-operate').prop('open'), false, 'operating controls start folded');
+  // The operating controls used to be a folded panel; they now open inside the Start tile (same intent: folded first).
+  assert.equal(component.operate.isOpen(), false, 'operating controls start folded');
+  assert.equal($host.find('.hyper-operate').closest('.guide-tile-body').prop('hidden'), true);
+  assert.deepEqual($host.find('.guide-tile').map((_i, node) => node.getAttribute('data-tile')).get(), ['inside', 'start', 'maintenance']);
   assert.equal($host.find('.layer-dock-body').prop('hidden'), true, 'the layer dock starts folded');
   assert.ok($host.find('.guide-toolbar').length === 1, 'the guide toolbar is there');
   assert.equal($host.find('.part-row[data-part]').length, 17, 'sixteen parts and the whole machine');

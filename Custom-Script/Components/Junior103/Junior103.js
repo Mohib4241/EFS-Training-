@@ -15,7 +15,7 @@ import Guide from '../Shared/Guide.js';
 import { revealOpening } from '../Shared/Springs.js';
 import { loadThree } from '../Shared/ThreeLoader.js';
 import {
-  DUST, MACHINE_ID, NOTE_MS, SHELL_LAYER, SHORTCUT_STEP, partLayer,
+  DUST, LOOK, MACHINE_ID, NOTE_MS, SHELL_LAYER, SHORTCUT_STEP, partLayer,
 } from './Junior103Config.js';
 import Junior103Controls from './Junior103Controls.js';
 import Junior103Info from './Junior103Info.js';
@@ -34,6 +34,9 @@ const CAMERA_BUTTONS = [['zoom-out', 'Zoom out', '−'], ['zoom-in', 'Zoom in', 
 const TURN_STEP = 0.2;
 
 export default class Junior103 extends MachineComponent {
+  /** The page heading may take its own words from here (see EquipmentPage); the subtitle is the machine's intro. */
+  static look = LOOK;
+
   constructor(options) {
     super(options);
     this.view = null;
@@ -75,6 +78,8 @@ export default class Junior103 extends MachineComponent {
       $host: this.$host,
       lifecycle: lc,
       machine: this.machine,
+      tiles: LOOK.tiles,
+      caption: LOOK.caption,
       start: { label: 'Start the machine', activeLabel: 'Stop the machine', onToggle: (running) => this.runMachine(running) },
       onPanels: () => this.view?.rig.invalidate(),
     });
@@ -87,13 +92,17 @@ export default class Junior103 extends MachineComponent {
     this.$fallback = el('p', { class: 'j103-fallback', role: 'alert', hidden: true }, '3D is not available on this device. Use Parts & controls to read about each part.');
     $stage.append(this.$canvas, this.$loading, this.$fallback, this.cameraButtons());
 
-    this.$inside = el('button', { type: 'button', class: 'button button-ghost', 'aria-pressed': 'false', 'data-guide-target': 'inside' }, 'View inside');
-    const $maintenance = el('a', { class: 'button button-ghost', href: this.machine.maintenanceRoute, 'data-guide-target': 'maintenance' }, 'Maintenance checklist');
-    this.shell.$operate.append(this.$inside, $maintenance);
-
-    this.controls = new Junior103Controls({ $host: this.shell.$guide, lifecycle: lc, onAction: (name) => this.act(name) });
-    this.$guideHost = el('div', { class: 'j103-guide' });
-    this.shell.$guide.append(this.$guideHost);
+    // "View inside" and the maintenance link are guide tiles; the operating steps and the settings open inside theirs.
+    this.$inside = this.shell.tile('inside').$button.attr('aria-pressed', 'false');
+    this.controls = new Junior103Controls({
+      $start: this.shell.tile('start').$body,
+      $settings: this.shell.tile('settings').$body,
+      machine: this.machine,
+      lifecycle: lc,
+      isOpen: () => this.shell.tiles.isExpanded('start'),
+      setOpen: (on) => this.shell.expandTile('start', on),
+      onAction: (name) => this.act(name),
+    });
     this.faults = new FaultFinder({
       $host: this.controls.$faults,
       lifecycle: lc,
@@ -182,12 +191,12 @@ export default class Junior103 extends MachineComponent {
       guide = new Guide({
         machine: this.machine,
         ctx: this.ctx,
-        $host: this.$guideHost,
+        $host: this.shell.$guide,
         guide: this.options.guide ?? null,
         audioIndex: this.options.audioIndex ?? null,
         narrator: this.options.narrator ?? {},
         targets: {
-          canvas: this.$canvas, inside: this.$inside, startup: this.controls.$root, maintenance: this.shell.$operate.find('a'),
+          canvas: this.$canvas, inside: this.$inside, startup: this.shell.tile('start').$item, maintenance: this.shell.tile('maintenance').$button,
         },
         onTourStart: (kind) => {
           this.resetView();
@@ -286,10 +295,7 @@ export default class Junior103 extends MachineComponent {
       pass: () => this.dispatch({ type: 'pass/start' }),
       'floor-hard': () => this.setFloor('hard'),
       'floor-soft': () => this.setFloor('soft'),
-      'reset-all': () => {
-        this.resetAll();
-        this.controls.$root.children('summary').trigger('focus');   // the step panel just closed: keep keyboard focus nearby
-      },
+      'reset-all': () => this.resetAll(),
       'reset-dust': () => this.dispatch({ type: 'pickup/reset' }),
       'floor-view': () => this.view?.floorView(),
       airflow: () => this.dispatch({ type: 'airflow/set', on: !state.airflow }),

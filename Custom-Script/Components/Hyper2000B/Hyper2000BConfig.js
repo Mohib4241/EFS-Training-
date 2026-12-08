@@ -5,6 +5,16 @@
  */
 export const MACHINE_ID = 'hyper-2000b';
 
+/** The page's own wording for the guide tiles over the stage and the line under it (see MachineShell for the tile fields). */
+export const LOOK = Object.freeze({
+  caption: 'Conceptual geometry · motion slowed',
+  tiles: Object.freeze([
+    { id: 'inside', title: 'View inside', hint: 'Open it out and point to a part', target: 'inside' },
+    { id: 'start', title: 'Start the machine', hint: 'Enable the virtual battery, run the demonstration', target: 'startup', body: true, start: true },
+    { id: 'maintenance', title: 'Maintenance checklist', hint: 'Practise this machine’s tasks in 3D', target: 'maintenance', link: 'maintenance' },
+  ]),
+});
+
 export const LAYER_NAMES = Object.freeze(['Outer shell', 'Filters and sensors', 'Inner parts', 'Base and innermost']);
 
 // Which layer of the staged teardown each part belongs to (0 comes off first, 3 is the base).

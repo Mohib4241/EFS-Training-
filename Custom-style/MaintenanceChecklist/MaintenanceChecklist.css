@@ -83,6 +83,44 @@
 .mc-3d-actions { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 8px 8px; }
 .mc-3d-actions[hidden] { display: none; }
 
+/* The 3D inspection stage (Stage/InspectionStage.js): the machine's own teaching model with a caption card laid over it. JS only builds
+   the elements and sets data-mode (lesson | practice), data-playing, the hidden attribute and text. */
+.mc-insp { display: grid; width: 100%; }
+.mc-insp-view { position: relative; width: 100%; min-height: 220px; aspect-ratio: 16 / 10; background: var(--paper); }
+.mc-insp-canvas { display: block; width: 100%; height: 100%; }
+.mc-insp-canvas:focus-visible { outline: 3px solid var(--teal); outline-offset: -3px; }
+.mc-insp-card { position: absolute; left: 10px; bottom: 10px; z-index: 1; display: grid; gap: 2px; box-sizing: border-box; max-width: min(46%, 380px); max-height: calc(100% - 20px); overflow: hidden; padding: 8px 12px; border-left: 4px solid var(--orange); border-radius: 8px; background: rgba(255, 255, 255, .94); box-shadow: var(--shadow); pointer-events: none; }
+.mc-insp-card[hidden], .mc-insp-tip[hidden] { display: none; }
+.mc-insp-step { margin: 0; color: var(--teal-deep); font: 700 11px var(--font-body); letter-spacing: .08em; text-transform: uppercase; }
+.mc-insp-title { margin: 0; color: var(--ink); font: 700 15px/1.25 var(--font-display); }
+.mc-insp-body { margin: 0; color: var(--ink-soft); font-size: 13px; line-height: 1.4; }
+.mc-insp-tip { margin: 2px 0 0; color: var(--muted); font-size: 12px; line-height: 1.35; }
+.mc-insp-act { position: absolute; right: 10px; bottom: 10px; z-index: 1; min-height: 44px; max-width: 46%; }
+.mc-insp-act[hidden] { display: none; }
+.mc-insp-hint { min-height: 1.4em; margin: 0; padding: 6px 12px; color: var(--ink-soft); font-size: 14px; line-height: 1.4; }
+.mc-stage:fullscreen:has(> .mc-insp) { align-content: stretch; }
+.mc-stage:fullscreen .mc-insp { height: 100%; grid-template-rows: minmax(0, 1fr) auto; }
+.mc-stage:fullscreen .mc-insp-view { aspect-ratio: auto; min-height: 0; }
+
+/* A wide, short screen (a phone on its side): the model gets most of the height instead of a 16:10 box taller than the screen. */
+@media (max-height: 520px) {
+  .mc-insp-view { aspect-ratio: auto; height: 76vh; min-height: 200px; }
+}
+
+/* A phone: the stage stays in view above the lesson controls while the page scrolls, the model is a little shorter, and the caption card
+   sits under the model instead of over it (the full text is also in the lesson caption and the practice panel below). */
+@media (max-width: 640px) {
+  .mc-stage:has(> .mc-insp) { position: sticky; top: 0; z-index: 5; box-shadow: var(--shadow); }
+  .mc-stage:fullscreen:has(> .mc-insp) { position: static; }
+  .mc-insp-view { display: grid; grid-template-rows: auto auto; aspect-ratio: auto; min-height: 0; height: auto; }
+  .mc-insp-canvas { height: clamp(170px, 30vh, 280px); }
+  .mc-insp-card { position: static; max-width: none; max-height: none; padding: 6px 12px; border-top: 1px solid var(--line); border-left-width: 4px; border-radius: 0; background: var(--white); box-shadow: none; }
+  .mc-insp-body { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+  .mc-insp-act { top: 8px; right: 8px; bottom: auto; max-width: 60%; }
+  .mc-stage:fullscreen .mc-insp-view { grid-template-rows: minmax(0, 1fr) auto; }
+  .mc-stage:fullscreen .mc-insp-canvas { height: 100%; }
+}
+
 @media (max-width: 640px) {
   .mc-task { padding: 12px; }
   .mc-lesson-bar .button { flex: 1 1 calc(50% - 8px); }

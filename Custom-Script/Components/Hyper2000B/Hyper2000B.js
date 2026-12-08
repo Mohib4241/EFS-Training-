@@ -12,7 +12,9 @@ import Tooltip from '../Shared/Tooltip.js';
 import Guide from '../Shared/Guide.js';
 import KeyboardShortcuts, { machineShortcuts } from '../Shared/KeyboardShortcuts.js';
 import { layerList } from '../Shared/Layers.js';
-import { MACHINE_ID, OPENING, TIMING } from './Hyper2000BConfig.js';
+import {
+  LOOK, MACHINE_ID, OPENING, TIMING,
+} from './Hyper2000BConfig.js';
 import {
   createInitialState, createReducer, feedbackFor, operatingResult,
 } from './Hyper2000BState.js';
@@ -26,6 +28,9 @@ import { createView } from './Hyper2000BView.js';
  * Hyper2000BScene.js. Options (all optional, for tests): createView, rigOptions, sceneOptions, audioIndex.
  */
 export default class Hyper2000B extends MachineComponent {
+  /** The page heading may take its own words from here (see EquipmentPage). */
+  static look = LOOK;
+
   createStore() {
     this.previous = createInitialState();
     return new Store(createReducer(this.machine), createInitialState);
@@ -50,6 +55,8 @@ export default class Hyper2000B extends MachineComponent {
       $host: this.$host,
       lifecycle,
       machine,
+      tiles: LOOK.tiles,
+      caption: LOOK.caption,
       start: { label: 'Start the machine', activeLabel: 'Stop the machine', onToggle: (running) => this.startOrStop(running) },
     });
     this.shell = shell;
@@ -69,18 +76,18 @@ export default class Hyper2000B extends MachineComponent {
       this.$cameraBar.append($button);
       return [$button, label];
     });
-    this.$note = el('p', { class: 'hyper-scene-note' }, 'Conceptual geometry. Motion is slowed for teaching.');
-    shell.$stage.append(this.$canvas, this.$fallback, this.$cameraBar, this.$note, this.$anchor);
+    shell.$stage.append(this.$canvas, this.$fallback, this.$cameraBar, this.$anchor);
     this.notes = new PartNotes({ $host: shell.$stage, lifecycle, ms: TIMING.noteMs });
     this.tips = new Tooltip({ $container: shell.$stage, lifecycle });
     this.cameraButtons.forEach(([$button, label]) => this.tips.attach($button, label));
 
-    // the toolbar: View inside, operating controls
-    this.$inside = el('button', { type: 'button', class: 'button button-ghost hyper-inside', 'aria-pressed': 'false', 'data-guide-target': 'inside' }, 'View inside');
-    shell.$operate.append(this.$inside);
+    // "View inside" and the maintenance link are guide tiles; the operating controls open inside the Start tile
+    this.$inside = shell.tile('inside').$button.addClass('hyper-inside').attr('aria-pressed', 'false');
     this.operate = new OperatePanel({
-      $host: shell.$operate,
+      $host: shell.tile('start').$body,
       lifecycle,
+      isOpen: () => shell.tiles.isExpanded('start'),
+      setOpen: (on) => shell.expandTile('start', on),
       onConnect: () => {
         this.assemble();
         this.act({ type: 'connect' });
@@ -152,7 +159,9 @@ export default class Hyper2000B extends MachineComponent {
       ctx: this.ctx,
       $host: this.shell.$guide,
       audioIndex: this.options.audioIndex ?? null,
-      targets: { canvas: this.$canvas.get(0), inside: this.$inside, startup: this.operate.$root },
+      targets: {
+        canvas: this.$canvas.get(0), inside: this.$inside, startup: this.shell.tile('start').$item, maintenance: this.shell.tile('maintenance').$button,
+      },
       onFrame: (frame, phase) => this.guideFrame(frame, phase),
       onTourStart: () => this.tourStart(),
       onTourEnd: (info) => this.tourEnd(info),

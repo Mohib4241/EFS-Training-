@@ -1,12 +1,17 @@
-/* Machine page controls: shell, toolbar, teardown, layer dock, parts, faults. Mobile first. */
-.machine-shell { display: grid; gap: 12px; padding: 0 16px; min-width: 0; }
+/* Machine page controls: shell, stage card, toolbar, teardown, layer dock, parts, faults. Mobile first. */
+.machine-shell { display: grid; gap: 12px; padding: 0; min-width: 0; }
 .machine-main { position: relative; min-width: 0; }
-.machine-stage { position: relative; min-height: 320px; height: 56vh; background: linear-gradient(180deg, var(--night-2), var(--night)); border-radius: var(--radius); overflow: hidden; touch-action: none; }
+/* The stage is one large rounded light card; the model fills it. The tiles (GuideTiles.css) and the caption float over it. */
+.machine-frame { position: relative; min-width: 0; }
+.machine-stage { position: relative; min-height: 380px; height: clamp(380px, 60vh, 560px); background: radial-gradient(120% 90% at 50% 58%, #fff, #fff 55%, #f3f5f7); border: 1px solid rgba(22, 40, 56, .13); border-radius: var(--radius); overflow: hidden; touch-action: none; }
 .machine-stage canvas { display: block; width: 100%; height: 100%; }
+.machine-caption { position: absolute; right: 16px; bottom: 12px; z-index: 2; margin: 0; max-width: calc(100% - 32px); color: #52626f; font: 400 9px/1.3 var(--font-mono); letter-spacing: .13em; text-align: right; text-transform: uppercase; pointer-events: none; }
 .machine-status { margin: 8px 0 0; min-height: 1.5em; color: var(--ink-soft); font-size: 14px; }
-.machine-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.machine-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
 .machine-operate { display: flex; flex-wrap: wrap; gap: 8px; flex: 1 1 auto; }
-.machine-start[aria-pressed='true'] { background: var(--danger); border-color: var(--danger); color: var(--white); }
+.machine-operate:empty { display: none; }
+.machine-toolbar .machine-parts-button { margin-left: auto; }
+.machine-start[aria-pressed='true'] { color: var(--danger); }
 .machine-parts-button[aria-expanded='true'] { background: var(--teal); color: var(--white); border-color: var(--teal); }
 .machine-guide { min-width: 0; }
 
@@ -17,7 +22,7 @@
 .machine-panels-close { min-height: 44px; min-width: 44px; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--white); color: var(--ink); font: 600 15px var(--font-body); cursor: pointer; }
 .machine-panels-body { min-width: 0; }
 .machine-shell[data-layout='phone'] .machine-panels { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; max-height: 58vh; overflow: auto; border-radius: var(--radius) var(--radius) 0 0; border-bottom: 0; padding-bottom: max(14px, env(safe-area-inset-bottom)); animation: machine-sheet-up .22s ease-out; }
-.machine-shell[data-layout='phone'][data-panels='open'] .machine-stage { height: 38vh; min-height: 220px; }
+.machine-shell[data-layout='phone'][data-panels='open'] .machine-stage { height: 38vh; min-height: 300px; }
 @keyframes machine-sheet-up { from { transform: translateY(24px); opacity: 0; } to { transform: none; opacity: 1; } }
 
 @media (min-width: 769px) {
@@ -27,7 +32,7 @@
   .machine-shell[data-panels='open'] .machine-toolbar,
   .machine-shell[data-panels='open'] .machine-guide { grid-column: 1; }
   .machine-shell[data-panels='open'] .machine-panels { grid-column: 2; grid-row: 1 / span 3; max-height: 80vh; overflow: auto; }
-  .machine-stage { height: 62vh; }
+  .machine-stage { height: clamp(440px, calc(100vh - 270px), 820px); }
 }
 
 /* Teardown: opening slider with four named stops. */

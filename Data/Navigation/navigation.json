@@ -43,7 +43,8 @@
                           "id": "junior-429",
                           "label": "Junior 429",
                           "route": "#/soft-services/equipment/junior-429",
-                          "machineId": "junior-429"
+                          "machineId": "junior-429",
+                          "tag": "Wet & dry"
                         }
                       ]
                     }

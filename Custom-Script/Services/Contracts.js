@@ -4,7 +4,7 @@ import { isId, isNonEmptyString, isPlainObject, missingFields } from '../Utils/V
  * The data shapes the frontend expects (the future DTOs of the ASP.NET Core MVC backend). Both the fixture source and the
  * API source go through these checks, so a fixture can never drift from what the backend must send.
  *
- * NavigationDto   { departments: [NavNode] }              NavNode { id, label, route?, machineId?, children?: [NavNode] }
+ * NavigationDto   { departments: [NavNode] }              NavNode { id, label, route?, machineId?, tag?, children?: [NavNode] }
  * MachineSummary  { id, department, name, short, brand, category, route, maintenanceRoute }
  * MachineDto      MachineSummary + { intro, principle, parts: [Part], faults: [Fault], sources: [{title,url}], ...machine-specific fields }
  * Part            { id, name, group, body, ... }
@@ -31,6 +31,9 @@ function checkNode(node, path, problems) {
   if (!isPlainObject(node) || !isNonEmptyString(node.label)) {
     problems.push(`${path} needs a label`);
     return;
+  }
+  if (node.tag !== undefined && !isNonEmptyString(node.tag)) {
+    problems.push(`${path} has a tag that is not text`);
   }
   (node.children ?? []).forEach((child, index) => checkNode(child, `${path}.children[${index}]`, problems));
 }

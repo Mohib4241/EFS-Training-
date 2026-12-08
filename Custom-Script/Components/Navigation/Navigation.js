@@ -114,9 +114,10 @@ export default class Navigation {
     const label = escapeHtml(node.label);
     if (node.children?.length) {
       const route = node.route ? ` data-route="${escapeHtml(node.route)}"` : '';
-      return `<details class="nav-group"${open ? ' open' : ''}${route}><summary aria-label="${label}" title="${label}"><span>${label}</span></summary>${node.children.map((child) => this.#branch(child, false)).join('')}</details>`;
+      return `<details class="nav-group" data-node="${escapeHtml(node.id)}"${open ? ' open' : ''}${route}><summary aria-label="${label}" title="${label}"><span>${label}</span></summary>${node.children.map((child) => this.#branch(child, false)).join('')}</details>`;
     }
-    return `<a class="nav-link" href="${escapeHtml(node.route ?? '#/home')}" data-route="${escapeHtml(node.route ?? '')}">${label}</a>`;
+    const tag = node.tag ? ` <span class="nav-tag">${escapeHtml(node.tag)}</span>` : '';
+    return `<a class="nav-link" href="${escapeHtml(node.route ?? '#/home')}" data-route="${escapeHtml(node.route ?? '')}">${label}${tag}</a>`;
   }
 
   /** Called on every route change. */

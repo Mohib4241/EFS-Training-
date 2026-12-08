@@ -1,30 +1,129 @@
-<section class="hero" aria-labelledby="home-title">
-  <div class="hero-copy">
-    <p class="eyebrow">TRAINING &amp; SIMULATION</p>
-    <h1 id="home-title">Practise on the machine<br>before you touch it<span class="dot">.</span></h1>
-    <p class="lead">3D simulations for Soft and Hard Services teams. Look inside each machine, run it safely, then rehearse its maintenance step by step, guided by voice.</p>
-    <div class="hero-actions">
-      <a class="button button-primary" data-start href="#/soft-services">Start your first simulation →</a>
-      <a class="button button-ghost" href="#/soft-services/maintenance">Practise a maintenance task →</a>
+<div class="home">
+  <section class="hero" aria-labelledby="home-title">
+    <div class="hero-copy">
+      <p class="eyebrow">TRAINING &amp; SIMULATION</p>
+      <h1 id="home-title">Practise on the machine<br>before you touch it<span class="dot">.</span></h1>
+      <p class="lead">3D simulations for Soft and Hard Services teams. Look inside each machine, run it safely, then rehearse its maintenance step by step, guided by voice.</p>
+      <div class="hero-actions">
+        <a class="button button-primary" data-start href="#/soft-services/equipment/junior-103">Start your first simulation <span aria-hidden="true">↗</span></a>
+        <a class="button button-ghost" href="#/soft-services/maintenance">Practise a maintenance task <span aria-hidden="true">→</span></a>
+      </div>
+      <ul class="hero-stats">
+        <li><b data-machine-count>9</b> machines in 3D</li>
+        <li><b data-line-count>2</b> service lines</li>
+        <li>Voice guide · English &amp; Hinglish</li>
+      </ul>
     </div>
-    <dl class="hero-stats">
-      <div><dt data-machine-count>9</dt><dd>machines in 3D</dd></div>
-      <div><dt>2</dt><dd>service lines</dd></div>
-      <div><dd>Voice guide · English &amp; Hinglish</dd></div>
-    </dl>
-  </div>
-</section>
-<section class="steps" aria-labelledby="steps-title">
-  <h2 id="steps-title">Learn it. Run it. Maintain it.</h2>
-  <p class="lead">Every machine follows the same four steps, so a new starter always knows what comes next.</p>
-  <ol class="step-grid">
-    <li class="step"><span class="step-no">01</span><h3>Explore</h3><p>Open the machine in 3D. Point at any part to see its name and what it does.</p></li>
-    <li class="step"><span class="step-no">02</span><h3>Operate</h3><p>Connect, switch on and watch it work. Dust reaches the bag, current reaches the winding.</p></li>
-    <li class="step"><span class="step-no">03</span><h3>Practise</h3><p>Watch a demonstration of the maintenance task, then do each step yourself.</p></li>
-    <li class="step"><span class="step-no">04</span><h3>Check</h3><p>Find the visible defect and choose the safe response: stop, isolate, report.</p></li>
-  </ol>
-</section>
-<section class="departments" aria-labelledby="departments-title">
-  <h2 id="departments-title">Choose a service line</h2>
-  <ul class="card-grid" data-departments></ul>
-</section>
+
+    <!-- A quiet picture of one training session. Decoration only: hidden from screen readers, nothing in it can be focused. -->
+    <div class="sim-card" data-sim-preview data-step="2" aria-hidden="true">
+      <div class="sim-head">
+        <span class="sim-title"><span class="sim-live"></span>SIMULATION · JUNIOR 103</span>
+        <b class="sim-count" data-sim-count>Step 2 of 4</b>
+      </div>
+      <ol class="sim-steps">
+        <li class="sim-step is-done" data-sim-step><span class="sim-mark" data-sim-mark>✓</span><span class="sim-name">Explore</span><small class="sim-detail">View inside, point to each part</small></li>
+        <li class="sim-step is-active" data-sim-step><span class="sim-mark" data-sim-mark>2</span><span class="sim-name">Operate</span><small class="sim-detail">Connect, switch on, watch the dust reach the bag</small></li>
+        <li class="sim-step" data-sim-step><span class="sim-mark" data-sim-mark>3</span><span class="sim-name">Maintain</span><small class="sim-detail">Wash the filter: watch it, then do it yourself</small></li>
+        <li class="sim-step" data-sim-step><span class="sim-mark" data-sim-mark>4</span><span class="sim-name">Check</span><small class="sim-detail">Spot the defect and choose the safe response</small></li>
+      </ol>
+      <div class="sim-bar"><span></span></div>
+      <div class="sim-foot">
+        <span class="sim-status">Isolate before maintenance</span>
+        <span class="sim-chip">Guide speaking</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="steps" aria-labelledby="steps-title">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">HOW A TRAINING SESSION WORKS</p>
+        <h2 id="steps-title">Learn it. Run it. Maintain it.</h2>
+      </div>
+      <p class="section-note">Every machine follows the same four steps, so a new starter always knows what comes next.</p>
+    </div>
+    <ol class="step-grid">
+      <li class="step"><span class="step-no">01</span><h3>Explore</h3><p>Open the machine in 3D. Point at any part to see its name and what it does.</p></li>
+      <li class="step"><span class="step-no">02</span><h3>Operate</h3><p>Connect, switch on and watch it work. Dust reaches the bag, current reaches the winding.</p></li>
+      <li class="step"><span class="step-no">03</span><h3>Practise</h3><p>Watch a demonstration of the maintenance task, then do each step yourself.</p></li>
+      <li class="step"><span class="step-no">04</span><h3>Check</h3><p>Find the visible defect and choose the safe response: stop, isolate, report.</p></li>
+    </ol>
+  </section>
+
+  <section class="tracks" aria-labelledby="tracks-title">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">TRAINING PROGRAMMES</p>
+        <h2 id="tracks-title">Choose your track.</h2>
+      </div>
+      <p class="section-note">Start with the machine you use on site. Each one opens on the same simple screen.</p>
+    </div>
+    <ul class="track-grid">
+      <li>
+        <article class="track" data-track="soft" aria-labelledby="track-soft-title">
+          <div class="track-head">
+            <span class="track-mark" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 3l9 9-9 9-9-9z"/><path d="M12 8l4 4-4 4-4-4z"/></svg></span>
+            <div class="track-title">
+              <p class="eyebrow">SOFT SERVICES</p>
+              <h3 id="track-soft-title">Cleaning equipment</h3>
+            </div>
+            <p class="track-count" data-track-count></p>
+          </div>
+          <p class="track-note">Vacuum cleaners and a scrubber dryer.</p>
+          <ul class="track-list" data-track-list></ul>
+        </article>
+      </li>
+      <li>
+        <article class="track" data-track="hard" aria-labelledby="track-hard-title">
+          <div class="track-head">
+            <span class="track-mark" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M13 3L5 13.5h6L10 21l8-10.5h-6z"/></svg></span>
+            <div class="track-title">
+              <p class="eyebrow">HARD SERVICES</p>
+              <h3 id="track-hard-title">Electrical &amp; MEP</h3>
+            </div>
+            <p class="track-count" data-track-count></p>
+          </div>
+          <p class="track-note">Motors, an alternator, test instruments and HVAC.</p>
+          <ul class="track-list" data-track-list></ul>
+          <a class="pill-link track-all" href="#/hard-services">See all Hard Services <span aria-hidden="true">→</span></a>
+        </article>
+      </li>
+    </ul>
+  </section>
+
+  <section class="tools" aria-labelledby="tools-title">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">SIMULATION TOOLS</p>
+        <h2 id="tools-title">Built for practice, not just viewing.</h2>
+      </div>
+    </div>
+    <ul class="tool-grid">
+      <li class="tool">
+        <span class="tool-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5" fill="currentColor" stroke="none"/></svg></span>
+        <h3>Guided by voice</h3>
+        <p>One Guide walks through each machine: View inside, then Start the machine. English or Hinglish.</p>
+      </li>
+      <li class="tool">
+        <span class="tool-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8.5 12.5l2.5 2.5 4.5-5.5"/></svg></span>
+        <h3>Hands-on practice</h3>
+        <p>Watch each maintenance step, then do it yourself with the mouse or touch. The voice reads the checklist and tells you the step to do.</p>
+        <a class="pill-link" href="#/soft-services/maintenance">Try a maintenance task <span aria-hidden="true">→</span></a>
+      </li>
+      <li class="tool">
+        <span class="tool-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="5.5" cy="12" r="2.5"/><path d="M9 12h10"/><path d="M15.5 8.5L19 12l-3.5 3.5"/></svg></span>
+        <h3>Cause and effect</h3>
+        <p>Switch the floor from tiles to carpet and watch the pickup change. Watch the scrubber clean a dirty floor lane by lane.</p>
+        <a class="pill-link" href="#/soft-services/equipment/junior-103">Try floor cleaning <span aria-hidden="true">→</span></a>
+      </li>
+      <li class="tool">
+        <span class="tool-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 4l9 16H3z"/><path d="M12 10v4"/><circle cx="12" cy="17" r="1" fill="currentColor" stroke="none"/></svg></span>
+        <h3>Safe by design</h3>
+        <p>Machines open isolated, and every maintenance task starts with switch off and unplug. Mistakes point back to the checklist.</p>
+      </li>
+    </ul>
+  </section>
+
+  <p class="home-note"><strong>Understand before you operate.</strong> <span>These are conceptual training exercises. Follow the correct equipment manual, your site procedures and the limits of your training.</span></p>
+</div>

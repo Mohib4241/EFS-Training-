@@ -7,6 +7,8 @@ import { findClip } from './GuideAudio.js';
 
 /**
  * The Guide toolbar of a machine page: Machine Guide, Page Guide, Guide, a sound toggle and an English / Hinglish choice.
+ * Built in the page heading (a host marked data-guide-slot) it is the compact form: sound, language and one Guide button that
+ * reads "Stop guide" while it plays, with Previous and Next. The numbered tiles over the 3D stage follow the steps.
  * There is no dialogue box. The Guide speaks, rings the element a step is about, and may trigger the action the step names.
  *
  *   const guide = new Guide({ machine, ctx, $host, targets, audioIndex, onFrame });
@@ -21,6 +23,9 @@ export const GUIDE_BUTTONS = Object.freeze([
   { kind: 'page', label: 'Page Guide' },
   { kind: 'guide', label: 'Guide' },
 ]);
+/** Events the Guide sends on its host, so the page shell can mark the tile a step belongs to without the machine wiring it. */
+export const GUIDE_FRAME_EVENT = 'guide-frame';
+export const GUIDE_END_EVENT = 'guide-end';
 const PART_SELECTOR = '[data-part],[data-hl-part],[data-soft-part]';
 const HOVER_MS = 110;
 const REPEAT_MS = 2500;
@@ -53,6 +58,7 @@ export default class Guide {
     this.mounted = false;
     this.destroyed = false;
     this.$toolbar = null;
+    this.compact = Boolean($host?.is?.('[data-guide-slot]'));
     this.activeKind = null;
     this.status = '';
     this.lastSaid = { name: null, at: -1e9 };
@@ -63,7 +69,10 @@ export default class Guide {
       narrator: this.narrator,
       resolveTarget: (name) => this.resolveTarget(name),
       clipFor: (frame, language) => findClip(this.audioIndex, language, frame),
-      onFrame: (frame, phase, kind) => this.onFrame(frame, phase, kind),
+      onFrame: (frame, phase, kind) => {
+        this.#announce(GUIDE_FRAME_EVENT, { frame, phase, kind });
+        this.onFrame(frame, phase, kind);
+      },
       onEnd: (info) => this.tourEnded(info),
     });
   }
@@ -122,7 +131,7 @@ export default class Guide {
     const $select = el('select', { class: 'guide-language', 'aria-label': 'Guide language' });
     GUIDE_LANGUAGES.forEach((language) => $select.append(el('option', { value: language }, language === 'hinglish' ? 'Hinglish' : 'English')));
     $toolbar.append($select);
-    GUIDE_BUTTONS.forEach(({ kind, label }) => $toolbar.append(button(`start-${kind}`, label, { 'aria-pressed': 'false' })));
+    this.buttons().forEach(({ kind, label }) => $toolbar.append(button(`start-${kind}`, label, { 'aria-pressed': 'false' })));
     $toolbar.append(button('previous', 'Previous', { hidden: true, 'aria-label': 'Previous guide step' }));
     $toolbar.append(button('next', 'Next', { hidden: true, 'aria-label': 'Next guide step' }));
     $toolbar.append(button('stop', 'Stop guide', { hidden: true }));
@@ -130,6 +139,15 @@ export default class Guide {
     this.$host.append($toolbar);
     this.$toolbar = $toolbar;
     this.lifecycle.add(() => $toolbar.remove());
+  }
+
+  /** The start buttons this toolbar shows: all three in a plain host, only "Guide" in the page heading. */
+  buttons() {
+    return this.compact ? GUIDE_BUTTONS.filter(({ kind }) => kind === 'guide') : GUIDE_BUTTONS;
+  }
+
+  #announce(type, detail) {
+    this.$host?.get?.(0)?.dispatchEvent(new window.CustomEvent(type, { detail }));
   }
 
   bindEvents() {
@@ -206,6 +224,7 @@ export default class Guide {
   tourEnded(info) {
     this.activeKind = null;
     this.sync();
+    this.#announce(GUIDE_END_EVENT, info ?? {});
     this.onTourEnd(info);
   }
 
@@ -294,12 +313,15 @@ export default class Guide {
     $sound.prop('disabled', !this.narrator.supported);
     this.$toolbar.find('select').val(this.language);
     const playing = this.tour.active;
-    GUIDE_BUTTONS.forEach(({ kind }) => {
+    this.buttons().forEach(({ kind, label }) => {
       const $button = this.$toolbar.find(`[data-guide-command="start-${kind}"]`);
       $button.attr('aria-pressed', String(playing && this.activeKind === kind));
       $button.prop('disabled', this.frames(kind).length === 0);
+      if (this.compact) {
+        $button.text(playing ? 'Stop guide' : label);
+      }
     });
-    ['previous', 'next', 'stop'].forEach((command) => this.$toolbar.find(`[data-guide-command="${command}"]`).prop('hidden', !playing));
+    ['previous', 'next', 'stop'].forEach((command) => this.$toolbar.find(`[data-guide-command="${command}"]`).prop('hidden', !playing || (this.compact && command === 'stop')));
   }
 
   destroy() {

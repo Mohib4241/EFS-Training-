@@ -13,7 +13,7 @@ import KeyboardShortcuts, { machineShortcuts } from '../Shared/KeyboardShortcuts
 import { layerList } from '../Shared/Layers.js';
 import { createReducer, createInitialState, faultParts } from './MultimeterState.js';
 import { connectionIssue } from './MultimeterModel.js';
-import { MOTION, STEP_PERCENT } from './MultimeterConfig.js';
+import { LOOK, MOTION, STEP_PERCENT } from './MultimeterConfig.js';
 import { createMultimeterStage } from './MultimeterStage.js';
 import MultimeterPanels from './MultimeterPanels.js';
 import MultimeterInspection from './MultimeterInspection.js';
@@ -46,6 +46,9 @@ const HELP_ROWS = Object.freeze([
  * guide (GuideDto) and narrator (Narrator overrides).
  */
 export default class Multimeter extends MachineComponent {
+  /** The page heading may take its own words from here (see EquipmentPage). */
+  static look = LOOK;
+
   stage = null;
   shell = null;
   panels = null;
@@ -74,12 +77,15 @@ export default class Multimeter extends MachineComponent {
       $host: this.$host,
       lifecycle,
       machine,
+      tiles: LOOK.tiles,
+      caption: LOOK.caption,
       start: { label: 'Start measuring', activeLabel: 'Stop measuring', onToggle: (running) => this.#toggleRun(running) },
     });
     const { shell } = this;
-    this.$viewInside = el('button', { type: 'button', class: 'button button-ghost mm-inside', 'aria-pressed': 'false' }, 'View inside');
+    // "View inside", the experiment and the maintenance link are guide tiles over the stage; Inspect stays in the slim row.
+    this.$viewInside = shell.tile('inside').$button.addClass('mm-inside').attr('aria-pressed', 'false');
     this.$inspect = el('button', { type: 'button', class: 'button button-ghost mm-inspect', 'aria-pressed': 'false' }, 'Inspect');
-    shell.$operate.append(this.$viewInside, this.$inspect);
+    shell.$operate.append(this.$inspect);
 
     this.$hover = el('div', { class: 'mm-hover', role: 'tooltip', hidden: true });
     this.$hover.append(el('strong', { class: 'mm-hover-name' }), el('span', { class: 'mm-hover-text' }));
@@ -172,8 +178,8 @@ export default class Multimeter extends MachineComponent {
       $host: this.shell.$guide,
       targets: {
         inside: () => this.$viewInside,
-        startup: () => this.shell.$operate,
-        maintenance: () => this.$inspect,
+        startup: () => this.shell.tile('start').$item,
+        maintenance: () => this.shell.tile('maintenance').$button,
         canvas: () => this.shell.$stage,
       },
       audioIndex: this.options.audioIndex ?? null,
